@@ -40,6 +40,6 @@ for (const name of await readdir(staged, { recursive: true })) {
   const file = await stat(join(staged, name))
   if (file.isFile()) bytes += file.size
 }
-const served = (await readdir(join(assets, PLAY), { recursive: true })).length
+const served = (await readdir(join(assets, PLAY), { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).length
 if (!(await stat(join(assets, PLAY, 'index.html'))).isFile()) throw new Error(`No play page in ${assets}`)
 console.log(`Staged ${libraries.length} parts, the skill with ${types.length} type files, and the card: ${(bytes / 1048576).toFixed(1)} MB; the play page, ${served} files, to serve`)
