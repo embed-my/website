@@ -3,7 +3,8 @@
 The app server of [`@missing-elements/h5p-mcp-app`](https://github.com/missing-elements/h5p-toolkit/tree/main/packages/mcp-app)
 as a Cloudflare Worker, at `https://mcp.embed-my.org/mcp`. It names itself EmbedMy Lesson, its card
 frames the play page it serves itself, at `/h5p/play/`, and a chat with no card is sent to the
-build page on missing-elements.github.io ([`src/options.mjs`](src/options.mjs)). It is built from the published
+build page on missing-elements.github.io. The card names `https://mcp.embed-my.org` as its own
+origin, which ChatGPT asks for to submit an app ([`src/options.mjs`](src/options.mjs)). It is built from the published
 packages, pinned exactly in `package.json`; a release of them moves the pin, then the Worker is
 deployed again.
 

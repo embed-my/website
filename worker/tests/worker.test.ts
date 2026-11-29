@@ -95,7 +95,10 @@ describe('the app server as a Worker', () => {
   it('serves the play page its card frames, and keeps its hashed files in the browser', async () => {
     const at = (path: string) => hosted(new Request(`https://host.example${path}`))
     // The card frames the page at this server's own address.
-    expect((await ask(hosted, 'resources/read', { uri: server.cardUri })).contents[0].text).toContain("const SITE = 'https://mcp.embed-my.org'")
+    const card = (await ask(hosted, 'resources/read', { uri: server.cardUri })).contents[0]
+    expect(card.text).toContain("const SITE = 'https://mcp.embed-my.org'")
+    // The origin ChatGPT asks for to submit an app, under both its names.
+    expect([card._meta.ui.domain, card._meta['openai/widgetDomain']]).toEqual(['https://mcp.embed-my.org', 'https://mcp.embed-my.org'])
     const page = await at('/h5p/play/')
     expect(page.status).toBe(200)
     expect(page.headers.get('content-type')).toContain('text/html')
