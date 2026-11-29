@@ -13,7 +13,7 @@ export default {
   // server (worker/).
   app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org" },
   // When the privacy and terms pages last changed what they say: the date they show.
-  legalUpdated: "27 November 2026",
+  legalUpdated: "29 November 2026",
   // What the site is, in a line: under the name in the top bar.
   tagline: "Authoring learning activities",
   url: "https://embed-my.org",

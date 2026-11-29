@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
-import { createApp } from '@missing-elements/h5p-mcp/app'
-import mcp from '@missing-elements/h5p-mcp/package.json' with { type: 'json' }
+import { createApp } from '@missing-elements/h5p-mcp-app'
+import mcp from '@missing-elements/h5p-mcp-app/package.json' with { type: 'json' }
 import { OPTIONS } from './options.mjs'
 
 /**
- * The app server of `@missing-elements/h5p-mcp` as a Worker: its files ride in under `/bundle`.
- * Tool calls carry an activity's source, never a file; it stores or logs nothing (`wrangler.jsonc`).
+ * The app server of `@missing-elements/h5p-mcp-app` as a Worker: its files ride in under `/bundle`,
+ * and its play page is served beside it as static assets, which never reach this code.
  */
 
 /** Where a Worker's modules are files. */

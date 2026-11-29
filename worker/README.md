@@ -1,9 +1,9 @@
 # The EmbedMy Lesson server
 
-The app server of [`@missing-elements/h5p-mcp`](https://github.com/missing-elements/h5p-toolkit/tree/main/packages/mcp)
+The app server of [`@missing-elements/h5p-mcp-app`](https://github.com/missing-elements/h5p-toolkit/tree/main/packages/mcp-app)
 as a Cloudflare Worker, at `https://mcp.embed-my.org/mcp`. It names itself EmbedMy Lesson, its card
-frames embed-my.org's play page, and a chat with no card is sent to the build page on
-missing-elements.github.io ([`src/options.mjs`](src/options.mjs)). It is built from the published
+frames the play page it serves itself, at `/h5p/play/`, and a chat with no card is sent to the
+build page on missing-elements.github.io ([`src/options.mjs`](src/options.mjs)). It is built from the published
 packages, pinned exactly in `package.json`; a release of them moves the pin, then the Worker is
 deployed again.
 
@@ -17,6 +17,14 @@ deployed again.
   `staged/` by `scripts/stage.mjs` and carried as modules (`find_additional_modules`), which the
   Worker's file system shows under `/bundle` (`nodejs_compat`). About 15 MB, as `pnpm stage` prints, of
   the 64 MiB a Worker may be. Modules, not static assets: nothing of them is served.
+- **The play page is served beside the code, as static assets.** `scripts/stage.mjs` gathers the
+  package's ready-built `dist/play/` into `assets/h5p/play/`, with what is in `public/`: its
+  `_headers` keeps the page's hashed files in the browser. Cloudflare answers a request for an
+  asset before the Worker is asked, free of the plan's request count, and the Worker has no binding
+  to read them. So the card and its page are one release, deployed together.
+- **A file for the domain's check goes in `public/`.** At submission ChatGPT asks for a token at
+  `/.well-known/openai-apps-challenge`: put it at `public/.well-known/openai-apps-challenge`, as
+  plain text, and deploy.
 - **It writes no log of a call and has nowhere to keep one.** `observability.enabled` is `false`,
   which switches off Workers Logs; no store is bound to it; it has one address, no `workers.dev`
   name and no preview addresses. What Cloudflare counts for any Worker, the requests, their
@@ -37,8 +45,9 @@ cd worker
 pnpm install
 pnpm exec wrangler login --use-keyring   # once per computer; the token stays in the Keychain
 pnpm test                                # the Worker in the Workers runtime, against the server on Node
-pnpm run deploy                          # gathers staged/, then uploads the Worker h5p-mcp (plain pnpm deploy is pnpm's own command)
+pnpm run deploy                          # gathers staged/ and assets/, then uploads the Worker h5p-mcp (plain pnpm deploy is pnpm's own command)
 curl https://mcp.embed-my.org/           # one line of text answers
+curl -I https://mcp.embed-my.org/h5p/play/   # the play page: 200, text/html
 ```
 
 Metrics: Dashboard → Workers & Pages → h5p-mcp. "Exceeded CPU Time Limits" under Invocation
