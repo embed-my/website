@@ -1,6 +1,8 @@
 node_modules/
 _site/
 .DS_Store
-# The Worker's carried files, gathered by its stage script, and wrangler's own state.
+# The Worker's carried files and the play page it serves, gathered by its stage script, and
+# wrangler's own state.
 worker/staged/
+worker/assets/
 .wrangler/

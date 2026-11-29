@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # The play page runs the H5P packages it builds with, so their releases arrive as their own PRs.
+  # The site's own tooling.
   - package-ecosystem: npm
     directory: /
     schedule:

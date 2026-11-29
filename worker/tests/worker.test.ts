@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { unstable_readConfig, unstable_startWorker } from 'wrangler'
-import { createApp } from '@missing-elements/h5p-mcp/app'
+import { createApp } from '@missing-elements/h5p-mcp-app'
 import { OPTIONS } from '../src/options.mjs'
 
 /**
@@ -92,7 +92,25 @@ describe('the app server as a Worker', () => {
     for (const { uri } of listed.skills[0].resources) expect(await ask(hosted, 'resources/read', { uri })).toEqual(await ask(local, 'resources/read', { uri }))
   })
 
-  it('answers the endpoint and nothing else, and no body over 1 MB', async () => {
+  it('serves the play page its card frames, and keeps its hashed files in the browser', async () => {
+    const at = (path: string) => hosted(new Request(`https://host.example${path}`))
+    // The card frames the page at this server's own address.
+    expect((await ask(hosted, 'resources/read', { uri: server.cardUri })).contents[0].text).toContain("const SITE = 'https://mcp.embed-my.org'")
+    const page = await at('/h5p/play/')
+    expect(page.status).toBe(200)
+    expect(page.headers.get('content-type')).toContain('text/html')
+    const html = await page.text()
+    expect(html).toContain('<title>Play an H5P activity</title>')
+    // Its script, by the address the page gives, and the notice of what is under which licence.
+    const script = /src="\.\/(assets\/[^"]+\.js)"/.exec(html)![1]
+    const asset = await at(`/h5p/play/${script}`)
+    expect(asset.status).toBe(200)
+    expect(asset.headers.get('cache-control')).toBe('public, max-age=31536000, immutable')
+    expect(await (await at('/h5p/play/NOTICE.txt')).text()).toContain('GPL-3.0-only')
+    expect((await at('/h5p/play/assets/missing.js')).status).toBe(404)
+  })
+
+  it('answers the endpoint and the play page, nothing else, and no body over 1 MB', async () => {
     const at = (path: string, init?: RequestInit) => hosted(new Request(`https://host.example${path}`, init))
     expect((await at('/')).status).toBe(200)
     // What it carries is not served: the files are the Worker's own.
@@ -103,6 +121,9 @@ describe('the app server as a Worker', () => {
 
   it('is configured to write no log of a call, with no store and one address', () => {
     const config = unstable_readConfig({ config: CONFIG })
+    // The play page is served beside the code, which is given no way to read it.
+    expect(config.assets).toMatchObject({ directory: expect.stringMatching(/assets$/) })
+    expect(config.assets?.binding).toBeUndefined()
     expect(config.observability).toMatchObject({ enabled: false })
     expect(config.workers_dev).toBe(false)
     expect(config.preview_urls).toBe(false)

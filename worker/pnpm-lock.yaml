@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@missing-elements/h5p-author':
-        specifier: 1.1.1
-        version: 1.1.1(@missing-elements/h5p-runtime@1.0.2)
+        specifier: 1.2.0
+        version: 1.2.0(@missing-elements/h5p-runtime@1.0.2)
       '@missing-elements/h5p-libraries':
         specifier: 1.1.1
         version: 1.1.1
-      '@missing-elements/h5p-mcp':
-        specifier: 0.10.0
-        version: 0.10.0(@missing-elements/h5p-runtime@1.0.2)
+      '@missing-elements/h5p-mcp-app':
+        specifier: 0.1.0
+        version: 0.1.0(@missing-elements/h5p-runtime@1.0.2)
     devDependencies:
       '@types/node':
         specifier: 26.6.6
@@ -406,8 +406,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
 
-  '@missing-elements/h5p-author@1.1.1':
-    resolution: {integrity: sha512-alk1chHnu1OhiGxIQPYhf24QM6PwsAhUaR9IF/pZ8QN8uiZJkWQ9Iu4QwOyoWYaiDkYDs8pDM0Eh98FyDlRKMQ==}
+  '@missing-elements/h5p-author@1.2.0':
+    resolution: {integrity: sha512-sss2aRuGTOEVfqT251tLX4xz+RwYYMkxW38mg9JJsBQdt1hDs25z3nsGDgnUV9jTsuy5rdo/xpsKkpWX9K3U+g==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -415,8 +415,13 @@ packages:
     resolution: {integrity: sha512-JS7sNI45exXa9Dgb7QBoNFMmzGnc21yw0RJMzW8ym9OCKMFOar6tdYfCp55O9RzLVHUhhtwO0Os2OhGLePzoww==}
     engines: {node: '>=20'}
 
-  '@missing-elements/h5p-mcp@0.10.0':
-    resolution: {integrity: sha512-IUVTr0MsuDdJ5S1hmgfhoKS9ckOgQaOMjaEUhaCAXbZawftl8+3SsgNxlO2bcqYp5RKt5Ihwkcdccxpb4pWrpA==}
+  '@missing-elements/h5p-mcp-app@0.1.0':
+    resolution: {integrity: sha512-8/QNDtmqTnzm9ebZWVxTIwYFQmn2Zlp/+ymfkUeqL9sSYV4rTGJ1HBuve9v9dMSlXlmyu1Ye9Im6bs3Ar3TfZQ==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  '@missing-elements/h5p-mcp@0.11.0':
+    resolution: {integrity: sha512-OfPsupSV10q+gcFkQOI5WImcBG7e+5L2VMwB7hH0hzVTLHolaB/ZGw37GR3CGTrCfyIf3bzi7adnjjSzqtg7cQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1474,7 +1479,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@missing-elements/h5p-author@1.1.1(@missing-elements/h5p-runtime@1.0.2)':
+  '@missing-elements/h5p-author@1.2.0(@missing-elements/h5p-runtime@1.0.2)':
     dependencies:
       '@missing-elements/h5p-libraries': 1.1.1
       '@missing-elements/h5p-normalize': 1.5.1
@@ -1486,9 +1491,18 @@ snapshots:
 
   '@missing-elements/h5p-libraries@1.1.1': {}
 
-  '@missing-elements/h5p-mcp@0.10.0(@missing-elements/h5p-runtime@1.0.2)':
+  '@missing-elements/h5p-mcp-app@0.1.0(@missing-elements/h5p-runtime@1.0.2)':
     dependencies:
-      '@missing-elements/h5p-author': 1.1.1(@missing-elements/h5p-runtime@1.0.2)
+      '@missing-elements/h5p-author': 1.2.0(@missing-elements/h5p-runtime@1.0.2)
+      '@missing-elements/h5p-mcp': 0.11.0(@missing-elements/h5p-runtime@1.0.2)
+      '@modelcontextprotocol/server': 2.4.0
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@missing-elements/h5p-runtime'
+
+  '@missing-elements/h5p-mcp@0.11.0(@missing-elements/h5p-runtime@1.0.2)':
+    dependencies:
+      '@missing-elements/h5p-author': 1.2.0(@missing-elements/h5p-runtime@1.0.2)
       '@missing-elements/h5p-verify': 1.7.1
       '@modelcontextprotocol/server': 2.4.0
       zod: 4.6.7
