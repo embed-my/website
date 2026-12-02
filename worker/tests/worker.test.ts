@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { unstable_readConfig, unstable_startWorker } from 'wrangler'
@@ -15,6 +16,12 @@ const QUIZ = { ...META, type: 'H5P.TrueFalse', title: 'Boiling point', params: {
 
 type Asked = (request: Request) => Promise<Response>
 
+/** The card's own origin in Claude's form, for a connector's address (h5p-toolkit#329). */
+const claude = (connector: string) => `${createHash('sha256').update(connector).digest('hex').slice(0, 32)}.claudemcpcontent.com`
+
+/** The address the Worker sees here: wrangler's dev server hands it the route's host, over http. */
+const DEV = 'http://mcp.embed-my.org/mcp'
+
 let worker: Awaited<ReturnType<typeof unstable_startWorker>>
 /** The Worker, and the server as Node runs it, each asked the same way. */
 let hosted: Asked
@@ -22,8 +29,8 @@ let local: Asked
 let server: Awaited<ReturnType<typeof createApp>>
 
 /** One call of the protocol's, answered: its result, or the error it came back with. */
-async function ask(asked: Asked, method: string, params: unknown = {}) {
-  const response = await asked(new Request('https://host.example/mcp', {
+async function ask(asked: Asked, method: string, params: unknown = {}, url = 'https://host.example/mcp') {
+  const response = await asked(new Request(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params })
@@ -78,7 +85,12 @@ describe('the app server as a Worker', () => {
   it('serves the same card at the same address, so a chat keeps one', async () => {
     const { resources } = await ask(hosted, 'resources/list')
     expect(resources[0].uri).toBe(server.cardUri)
-    expect(await ask(hosted, 'resources/read', { uri: server.cardUri })).toEqual(await ask(local, 'resources/read', { uri: server.cardUri }))
+    // The same card but for Claude's origin, which each computes from the address it was asked at.
+    const [one, two] = [await ask(hosted, 'resources/read', { uri: server.cardUri }), await ask(local, 'resources/read', { uri: server.cardUri })]
+    expect(one.contents[0]._meta.ui.domain).toBe(claude(DEV))
+    expect(two.contents[0]._meta.ui.domain).toBe(claude('https://host.example/mcp'))
+    const aside = (read: { contents: Array<{ _meta: { ui: object } }> }) => read.contents.map((content) => ({ ...content, _meta: { ...content._meta, ui: { ...content._meta.ui, domain: null } } }))
+    expect(aside(one)).toEqual(aside(two))
     // And an earlier card's address, for a chat that kept one from before a change (#278).
     const earlier = 'ui://h5p-play/card-df8ccbdd2aa8.html'
     expect((await ask(hosted, 'resources/read', { uri: earlier })).contents[0].text).toBe((await ask(local, 'resources/read', { uri: server.cardUri })).contents[0].text)
@@ -97,8 +109,13 @@ describe('the app server as a Worker', () => {
     // The card frames the page at this server's own address.
     const card = (await ask(hosted, 'resources/read', { uri: server.cardUri })).contents[0]
     expect(card.text).toContain("const SITE = 'https://mcp.embed-my.org'")
-    // The origin ChatGPT asks for to submit an app, under both its names.
-    expect([card._meta.ui.domain, card._meta['openai/widgetDomain']]).toEqual(['https://mcp.embed-my.org', 'https://mcp.embed-my.org'])
+    // The origin ChatGPT asks for to submit an app, under its own name; Claude's in its own form.
+    expect(card._meta['openai/widgetDomain']).toBe('https://mcp.embed-my.org')
+    expect(card._meta.ui.domain).toBe(claude(DEV))
+    // Asked at the connector's address, the value Claude expects for it: Claude shows an error in
+    // place of a card with any other (h5p-toolkit#329).
+    const live = await ask(local, 'resources/read', { uri: server.cardUri }, 'https://mcp.embed-my.org/mcp')
+    expect(live.contents[0]._meta.ui.domain).toBe('06a8cb4ce3aebe505de6c949d14a548d.claudemcpcontent.com')
     const page = await at('/h5p/play/')
     expect(page.status).toBe(200)
     expect(page.headers.get('content-type')).toContain('text/html')
