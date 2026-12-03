@@ -2,8 +2,10 @@
 
 The site of Embed My, at <https://embed-my.org>: a hub for apps that make and play H5P activities
 with no H5P server, built on Missing Elements' open-source [player and tools](https://github.com/missing-elements/h5p-toolkit).
-The first app is **EmbedMy Lesson**, an app for ChatGPT. This repository holds its pages and, in
-[`worker/`](worker/), its server.
+The first app is **EmbedMy Lesson**, a connector (an MCP server) for chat apps: a chat adds
+`https://mcp.embed-my.org/mcp` in its settings, with no sign-in. Its card has played in ChatGPT,
+Claude and Grok (first seen 2026-11-25). This repository holds its pages and, in [`worker/`](worker/),
+its server.
 
 ## What it serves
 

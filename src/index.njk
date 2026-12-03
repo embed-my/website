@@ -4,7 +4,7 @@ title: Embed My
 # No script but the site's: base.njk writes the policy first in <head>, and the color-scheme script
 # is added to script-src by its hash at build (eleventy.config.js).
 csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'"
-description: Apps that make and play H5P activities with no H5P server, built on an open-source player. The first, EmbedMy Lesson, turns a lesson you describe in ChatGPT into an activity you can play and download.
+description: Apps that make and play H5P activities with no H5P server, built on an open-source player. The first, EmbedMy Lesson, is a connector for chat apps that turns a lesson you describe into an activity you can play and download.
 ---
 {% include "topbar.njk" %}
 
@@ -49,7 +49,39 @@ description: Apps that make and play H5P activities with no H5P server, built on
     </div>
   </section>
 
-  <section class="band band-tint" aria-labelledby="player-heading">
+  {#- The connector, by what a chat has: a card that plays, a card that opens a tab, or no card. The
+      text names the chats whose card has played, and nothing a chat lacks. The dates stay here: the
+      card played in ChatGPT, Claude and Grok on 2026-11-25 (Claude in the card itself 2026-12-02);
+      Grok's free web plan added the connector on 2026-12-03; Gemini's free web app added it that day
+      and its call to play failed, under investigation, so it is not listed. -#}
+  <section class="band band-tint" id="connector" aria-labelledby="connector-heading">
+    <div class="wrap">
+      <header class="band-head">
+        <h2 id="connector-heading">Add the connector</h2>
+        <p>
+          In your chat app's settings, add a connector (an MCP server: some chats call it a custom
+          connector or an app) with the address <code>{{ site.app.url }}</code>. There is no
+          sign-in. Then ask for an activity. It has played in ChatGPT, Claude and Grok.
+        </p>
+      </header>
+      <ul class="cards" role="list">
+        <li><article>
+          <h3>A card in the reply</h3>
+          <p>The chat's reply plays the activity in a card, and its <code>.h5p</code> downloads from there.</p>
+        </article></li>
+        <li><article>
+          <h3>A card that opens a new tab</h3>
+          <p>Where a chat does not play a card's frame, the card says “The activity opens in a new tab”, and its button, “Open the activity”, opens it there.</p>
+        </article></li>
+        <li><article>
+          <h3>No card: the source</h3>
+          <p>Where a chat shows no card, it hands you the activity's source for the <a href="{{ site.guides }}/h5p/build/">build page</a>, which builds and plays it in your browser.</p>
+        </article></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="player-heading">
     <div class="wrap">
       <header class="band-head">
         <h2 id="player-heading">Built on an open-source player</h2>
