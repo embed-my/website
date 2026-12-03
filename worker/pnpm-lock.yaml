@@ -15,8 +15,8 @@ importers:
         specifier: 1.1.2
         version: 1.1.2
       '@missing-elements/h5p-mcp-app':
-        specifier: 0.3.0
-        version: 0.3.0(@missing-elements/h5p-runtime@1.0.3)
+        specifier: 0.3.1
+        version: 0.3.1(@missing-elements/h5p-runtime@1.0.3)
     devDependencies:
       '@types/node':
         specifier: 26.6.11
@@ -431,8 +431,8 @@ packages:
     resolution: {integrity: sha512-xbdSexAyD4Hnmrr2dusYol29Ri9KheheYNmxfcCz5REw/dyfYC54X/LL1+Brcw6eeui/Y8cDmR67BPRDhDCQbQ==}
     engines: {node: '>=20'}
 
-  '@missing-elements/h5p-mcp-app@0.3.0':
-    resolution: {integrity: sha512-3O8HM1NMtjhQCWkGkC6lTk+Qmop7l9VjkyJKQP7L+KC6wzfMUxcDWCgYrNqGoFmH7VCW3zg0tPiH2ZE4LkRW0w==}
+  '@missing-elements/h5p-mcp-app@0.3.1':
+    resolution: {integrity: sha512-uAfPuCj5yZDlLIhtb3FSRPZ2+h04thNWYHZXTXL4/NHJOeh+WhfLJpn9uuPgN1ceidZlZghEC72XpAQvEwVUZQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1517,7 +1517,7 @@ snapshots:
 
   '@missing-elements/h5p-libraries@1.1.2': {}
 
-  '@missing-elements/h5p-mcp-app@0.3.0(@missing-elements/h5p-runtime@1.0.3)':
+  '@missing-elements/h5p-mcp-app@0.3.1(@missing-elements/h5p-runtime@1.0.3)':
     dependencies:
       '@missing-elements/h5p-author': 1.4.0(@missing-elements/h5p-runtime@1.0.3)
       '@missing-elements/h5p-mcp': 0.12.0(@missing-elements/h5p-runtime@1.0.3)
