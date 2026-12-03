@@ -9,11 +9,11 @@ export default {
   // Embed My is an organisation on GitHub, not a company: the person who runs it is the one the
   // privacy and terms pages name as responsible (the owner, 2026-11-24). No postal address.
   operator: "Oleksandr Shevchuk",
-  // The app in ChatGPT, as the privacy, terms and support pages name it, and the address of its
-  // server (worker/).
-  app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org" },
+  // The app, as the privacy, terms and support pages name it, and the address of its server
+  // (worker/): the connector a chat app adds at https://mcp.embed-my.org/mcp.
+  app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org", url: "https://mcp.embed-my.org/mcp" },
   // When the privacy and terms pages last changed what they say: the date they show.
-  legalUpdated: "29 November 2026",
+  legalUpdated: "3 December 2026",
   // What the site is, in a line: under the name in the top bar.
   tagline: "Authoring learning activities",
   url: "https://embed-my.org",
@@ -28,8 +28,9 @@ export default {
     {
       name: "EmbedMy Lesson",
       href: null,
-      kind: "App for ChatGPT",
-      description: "Describe a lesson in ChatGPT and get an H5P activity in the reply, from a quiz to a branching scenario: play it there, and download a .h5p file for Moodle or any other H5P site.",
+      // The card has played in ChatGPT, Claude and Grok (2026-11-25; Claude in the card itself 2026-12-02).
+      kind: "Connector for chat apps",
+      description: "Describe a lesson in your chat app and get an H5P activity, from a quiz to a branching scenario: play it in the reply or in your browser, and download a .h5p file for Moodle or any other H5P site.",
       links: [
         { text: "Support", href: "/support/" },
         { text: "Privacy", href: "/privacy/" },

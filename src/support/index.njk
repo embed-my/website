@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Support · Embed My
-description: How to get help with EmbedMy Lesson, the app in ChatGPT, and what to do when an activity does not play or save.
+description: How to get help with EmbedMy Lesson, the app in your chat app, and what to do when an activity does not play or save.
 # No script but the site's: base.njk writes the policy first in <head>, and the color-scheme script
 # is added to script-src by its hash at build (eleventy.config.js).
 csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'"
@@ -13,7 +13,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
 <main class="guide legal wrap" id="main">
   <header class="docs-header">
     <h1>Support</h1>
-    <p class="lead">How to get help with this site's tools and the app {{ site.app.name }} in ChatGPT.</p>
+    <p class="lead">How to get help with this site's tools and the app {{ site.app.name }} in your chat app.</p>
   </header>
 
   <section aria-labelledby="contact">
@@ -30,6 +30,10 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <dl class="legal-list">
       <dt>The chat shows no activity</dt>
       <dd>Ask the chat to show it again. A card that says “No activity arrived” got nothing from the chat to play.</dd>
+      <dt>The card says “The activity opens in a new tab”</dt>
+      <dd>Your chat does not play the activity inside a reply. Choose “Open the activity”: it is built and played in your browser all the same.</dd>
+      <dt>The chat shows no card</dt>
+      <dd>The chat hands you the activity's source instead. Paste it, or open it, on the <a href="{{ site.guides }}/h5p/build/">build page</a>, which builds and plays it in your browser.</dd>
       <dt>“Your video could not be fetched from the chat”</dt>
       <dd>Its address in the chat may have run out. Choose the file from your computer when the page asks: it stays in your browser.</dd>
       {#- Measured: ChatGPT saved 8 MB and silently refused 16 MB (2026-11-24). -#}
@@ -45,6 +49,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
   <section aria-labelledby="more">
     <h2 id="more">More</h2>
     <p>
+      How to add the app to your chat app: <a href="/#connector">Add the connector</a>.
       How to make activities with a chat: <a href="{{ site.guides }}/h5p/create-with-ai/">Create H5P content with AI</a>.
       What the app receives and keeps: <a href="/privacy/">Privacy</a>.
     </p>

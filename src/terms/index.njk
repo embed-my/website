@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Terms of use · Embed My
-description: The terms for using the Embed My site and its app EmbedMy Lesson in ChatGPT.
+description: The terms for using the Embed My site and its app EmbedMy Lesson, used from a chat app.
 # No script but the site's: base.njk writes the policy first in <head>, and the color-scheme script
 # is added to script-src by its hash at build (eleventy.config.js).
 csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'"
@@ -13,7 +13,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
 <main class="guide legal wrap" id="main">
   <header class="docs-header">
     <h1>Terms of use</h1>
-    <p class="lead">The terms for using this site, its tools and the app {{ site.app.name }} in ChatGPT.</p>
+    <p class="lead">The terms for using this site, its tools and the app {{ site.app.name }} in your chat app.</p>
     <p class="legal-date">Updated {{ site.legalUpdated }}</p>
   </header>
 
@@ -33,7 +33,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <ul>
       <li>You may use them for any lawful purpose.</li>
       <li>What you make with them is yours, and so is the responsibility for it: you need the right to use the texts, pictures and videos you put in an activity.</li>
-      <li>In ChatGPT, OpenAI's terms and usage policies apply as well.</li>
+      <li>The terms and usage policies of your chat app apply as well.</li>
       <li>Do not use them to harm others, or to overload or attack the app's server.</li>
     </ul>
   </section>
@@ -59,8 +59,9 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
   <section aria-labelledby="names">
     <h2 id="names">Names</h2>
     <p>
-      {{ site.name }} is not affiliated with H5P Group or with OpenAI. H5P is a registered
-      trademark of H5P Group AS. ChatGPT is a trademark of OpenAI.
+      {{ site.name }} is not affiliated with H5P Group, OpenAI, Anthropic or xAI. H5P is a
+      registered trademark of H5P Group AS. ChatGPT is a trademark of OpenAI. Claude is a
+      trademark of Anthropic. Grok is a trademark of xAI.
     </p>
   </section>
 
