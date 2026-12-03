@@ -62,10 +62,10 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
         data included, can be in it.
       </li>
       <li>
-        <strong>For a file you attached, the chat's reference to it:</strong> an id, the file's name
-        and type, and an address in the chat's file store. Our server reads the id, the name and the
-        type, and hands them to the app's card in your chat. It never opens the address and never
-        receives the file.
+        <strong>For a file you attached, the chat's reference to it, where the chat sends one:</strong>
+        an id, the file's name and type, and an address in the chat's file store. Our server reads
+        the id, the name and the type, and hands them to the app's card in your chat. It never opens
+        the address and never receives the file.
       </li>
       <li>
         <strong>Details the chat may add to each request,</strong> such as your language, an
@@ -89,7 +89,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <h2 id="play">Playing and saving the activity</h2>
     <p>The app's card in your chat shows the play page our server serves, at {{ site.app.server }}, or opens it in a new tab where the chat does not show it. The page builds the activity and plays it in your browser. Your browser asks Cloudflare for the page's files, as it asks any web host, so Cloudflare sees your IP address. The activity is not in that request: it travels in the part of the address that a browser never sends.</p>
     <ul>
-      <li>A file you attached is fetched by your browser straight from the chat's file store, and goes nowhere else.</li>
+      <li>Where the chat sent a reference to a file you attached, your browser fetches the file straight from the chat's file store, and it goes nowhere else.</li>
       {#- ChatGPT saved 8 MB and silently refused 16 MB (2026-11-24). -#}
       <li>The chat saves an activity's <code>.h5p</code> up to a size it sets. For a bigger one whose file plays from the chat, Download opens a tab of that page, which fetches the file again, builds the <code>.h5p</code> and saves it to your computer. Where the file is already in the page, the page says how to open Download in a new tab, which saves it the same way.</li>
       <li>Where a chat shows no card, it hands you the activity's source for the <a href="{{ site.guides }}/h5p/build/">build page</a>, which builds and plays it in your browser. That page is on another site, whose <a href="{{ site.guides }}/privacy/">privacy page</a> covers it.</li>
