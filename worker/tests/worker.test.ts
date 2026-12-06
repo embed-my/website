@@ -129,7 +129,7 @@ describe('the app server as a Worker', () => {
     // A licence list there keeps its name across releases, so a browser asks for it again.
     const licences = await at('/h5p/assets/runtime-LICENSE.txt')
     expect(licences.status).toBe(200)
-    expect(licences.headers.get('cache-control') ?? '').not.toContain('immutable')
+    expect(licences.headers.get('cache-control')).toBe('no-cache')
     expect(await (await at('/h5p/NOTICE.txt')).text()).toContain('GPL-3.0-only')
     expect((await at('/h5p/assets/missing.js')).status).toBe(404)
     // The build page beside it, as the package serves it.
