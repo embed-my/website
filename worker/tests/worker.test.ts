@@ -104,7 +104,7 @@ describe('the app server as a Worker', () => {
     for (const { uri } of listed.skills[0].resources) expect(await ask(hosted, 'resources/read', { uri })).toEqual(await ask(local, 'resources/read', { uri }))
   })
 
-  it('serves the play page its card frames, and keeps its hashed files in the browser', async () => {
+  it('serves the pages, the play page its card frames among them, and keeps their hashed files in the browser', async () => {
     const at = (path: string) => hosted(new Request(`https://host.example${path}`))
     // The card frames the page at this server's own address.
     const card = (await ask(hosted, 'resources/read', { uri: server.cardUri })).contents[0]
@@ -121,13 +121,19 @@ describe('the app server as a Worker', () => {
     expect(page.headers.get('content-type')).toContain('text/html')
     const html = await page.text()
     expect(html).toContain('<title>Play an H5P activity</title>')
-    // Its script, by the address the page gives, and the notice of what is under which licence.
-    const script = /src="\.\/(assets\/[^"]+\.js)"/.exec(html)![1]
-    const asset = await at(`/h5p/play/${script}`)
+    // Its script, in the assets the pages share, and the notice of what is under which licence.
+    const script = /src="\.\.\/(assets\/[^"]+\.js)"/.exec(html)![1]
+    const asset = await at(`/h5p/${script}`)
     expect(asset.status).toBe(200)
     expect(asset.headers.get('cache-control')).toBe('public, max-age=31536000, immutable')
-    expect(await (await at('/h5p/play/NOTICE.txt')).text()).toContain('GPL-3.0-only')
-    expect((await at('/h5p/play/assets/missing.js')).status).toBe(404)
+    // A licence list there keeps its name across releases, so a browser asks for it again.
+    const licences = await at('/h5p/assets/runtime-LICENSE.txt')
+    expect(licences.status).toBe(200)
+    expect(licences.headers.get('cache-control')).toBe('no-cache')
+    expect(await (await at('/h5p/NOTICE.txt')).text()).toContain('GPL-3.0-only')
+    expect((await at('/h5p/assets/missing.js')).status).toBe(404)
+    // The build page beside it, as the package serves it.
+    expect(await (await at('/h5p/build/')).text()).toContain('<title>Build an H5P activity</title>')
   })
 
   it('answers the endpoint and the play page, nothing else, and no body over 1 MB', async () => {
@@ -141,7 +147,7 @@ describe('the app server as a Worker', () => {
 
   it('is configured to write no log of a call, with no store and one address', () => {
     const config = unstable_readConfig({ config: CONFIG })
-    // The play page is served beside the code, which is given no way to read it.
+    // The pages are served beside the code, which is given no way to read them.
     expect(config.assets).toMatchObject({ directory: expect.stringMatching(/assets$/) })
     expect(config.assets?.binding).toBeUndefined()
     expect(config.observability).toMatchObject({ enabled: false })

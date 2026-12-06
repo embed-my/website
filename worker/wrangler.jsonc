@@ -13,8 +13,8 @@
     { "type": "Data", "globs": ["parts/*.h5p"], "fallthrough": true },
     { "type": "Text", "globs": ["parts/index.json", "references/**/*.md", "SKILL.md", "LICENSE"], "fallthrough": true }
   ],
-  // The play page the card frames, served at /h5p/play/ before this code is asked: scripts/stage.mjs
-  // gathers it into assets/. No binding: the Worker never reads it.
+  // The package's pages (the card frames /h5p/play/), served before this code is asked:
+  // scripts/stage.mjs gathers them into assets/. No binding: the Worker never reads them.
   "assets": { "directory": "assets" },
   // Workers Logs off: no invocation log and no trace of a call is stored. The test holds the
   // file to it. What Cloudflare counts for any Worker is not this setting's (README.md).

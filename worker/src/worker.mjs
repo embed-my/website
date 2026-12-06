@@ -5,7 +5,7 @@ import { OPTIONS } from './options.mjs'
 
 /**
  * The app server of `@missing-elements/h5p-mcp-app` as a Worker: its files ride in under `/bundle`,
- * and its play page is served beside it as static assets, which never reach this code.
+ * and its pages are served beside it as static assets, which never reach this code.
  */
 
 /** Where a Worker's modules are files. */
