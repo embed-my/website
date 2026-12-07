@@ -709,6 +709,9 @@ tbody th a:hover code { text-decoration: underline; }
 .hero-grid { display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
 @media (width >= 62rem) {
   :root:not(.linked) .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+  /* The home page's demo, a recording of a chat, is read at half the row, and its title then
+     breaks in three lines, not four. */
+  :root:not(.linked) .home .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 .hero h1 {
   margin: 0 0 1.25rem;
