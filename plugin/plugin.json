@@ -61,16 +61,16 @@
               "expected_behavior": "Calls h5p_types for Fill in the Blanks, then h5p_play. The card plays the given text with some of its words as blanks, such as glucose, photosynthesis and chloroplasts, and Check marks the answers. No fact outside the text is added."
             },
             {
-              "description": "One true/false question with feedback",
-              "prompt": "Make a true/false question: \"Sound travels faster in water than in air.\" It is true. Add a short explanation as feedback.",
+              "description": "An interactive video from a YouTube address",
+              "prompt": "Make an Interactive Video from https://www.youtube.com/watch?v=jNQXAC9IVRw, which is 19 seconds long, with two True/False questions inside it.",
               "tools_triggered": "h5p_types, h5p_play",
-              "expected_behavior": "Calls h5p_types for True/False Question, then h5p_play. The card plays the statement with True and False to choose from; True is marked correct and the explanation shows after Check."
+              "expected_behavior": "Calls h5p_types for Interactive Video, then h5p_play. The card plays the YouTube video and pauses it twice within its 19 seconds, each time for a True/False question about what is said. At the end a summary lists both answers with their scores."
             },
             {
-              "description": "A branching scenario",
-              "prompt": "Make a branching scenario for new shop staff: a customer wants to return a product without a receipt. Give two choices at each of two steps.",
+              "description": "A course presentation with a question",
+              "prompt": "Make a course presentation of three slides about the solar system: a title slide, a slide of facts, and a slide with one multiple choice question.",
               "tools_triggered": "h5p_types, h5p_play",
-              "expected_behavior": "Calls h5p_types for Branching Scenario, then h5p_play. The card plays the scenario from its start screen: each step offers two choices, and different choices lead to different endings."
+              "expected_behavior": "Calls h5p_types for Course Presentation, then h5p_play. The card plays the three slides with arrows between them; on the third, Check marks the multiple choice answer. H5P then adds a fourth slide with the score."
             },
             {
               "description": "Listing what it can make",
@@ -94,6 +94,7 @@
             }
           ]
         },
+        "demo_recording_url": "https://embed-my.org/demo/EmbedMy_Lesson_Demo.mp4",
         "commerce": false
       },
       "publication": {
