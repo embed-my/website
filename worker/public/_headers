@@ -5,3 +5,6 @@
 /h5p/assets/*.txt
   ! Cache-Control
   Cache-Control: no-cache
+# The domain check's token, as plain text: a file with no extension is sent with no type.
+/.well-known/openai-apps-challenge
+  Content-Type: text/plain; charset=utf-8
