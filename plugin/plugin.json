@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "embedmy-lesson",
   "version": "1.0.0",
-  "description": "Turns a lesson you describe into an H5P activity, from a quiz to a branching scenario: played in the reply, built in your browser, with a .h5p file to download.",
+  "description": "Turns a topic, your own text, a document or a video into an H5P activity, from a quiz to an interactive video: played in the reply, built in your browser, with a .h5p file to download.",
   "author": {
     "name": "Embed My",
     "url": "https://embed-my.org"
@@ -15,6 +15,7 @@
     "education",
     "lesson",
     "quiz",
+    "interactive-video",
     "e-learning",
     "interactive-content",
     "moodle"
@@ -24,7 +25,7 @@
       "interface": {
         "displayName": "EmbedMy Lesson",
         "shortDescription": "Playable H5P lessons in chat",
-        "longDescription": "EmbedMy Lesson makes an interactive learning activity from what you describe, and plays it in the reply.\n\nAsk for a quiz, dialog cards, fill in the blanks, drag the words, a course presentation, an interactive book, a branching scenario or another of the 55 H5P content types it knows. ChatGPT writes the activity, EmbedMy Lesson checks it, and the card builds and plays it in your browser. From the card you download a .h5p file for Moodle or any other site that plays H5P.\n\n- No account and no sign-in.\n- Videos, recordings and pictures you attach stay on your device and in ChatGPT: they never reach our server.\n- Our server checks the text of the activity and keeps nothing of it.\n\nCheck an activity before you use it with learners.\n\nEmbedMy Lesson is built on the open-source H5P Offline Player by Missing Elements. H5P is a registered trademark of H5P Group AS; Embed My is not affiliated with H5P Group.",
+        "longDescription": "EmbedMy Lesson makes an interactive learning activity from what you give it, and plays it in the reply.\n\nStart from a topic, a text you paste, a PDF or another document you attach, or a video. Ask for a quiz, dialog cards, fill in the blanks, drag the words, a course presentation, an interactive book, a branching scenario, an interactive video or another of the 55 H5P content types it knows. ChatGPT writes the activity, EmbedMy Lesson checks it, and the card builds and plays it in your browser. From the card you download a .h5p file for Moodle or any other site that plays H5P.\n\n- An interactive video takes a video you attach, or the address of one on YouTube or Vimeo, and shows questions at the times you give.\n- Pictures can be ones you attach or ones ChatGPT draws.\n- Ask for a change, and a new card plays the changed activity.\n- No account and no sign-in.\n- Documents, videos, recordings and pictures you attach stay on your device and in ChatGPT: they never reach our server. A video on YouTube or Vimeo plays from there.\n- Our server checks the text of the activity and keeps nothing of it.\n\nCheck an activity before you use it with learners.\n\nEmbedMy Lesson is built on the open-source H5P Offline Player by Missing Elements. H5P is a registered trademark of H5P Group AS; Embed My is not affiliated with H5P Group.",
         "developerName": "Embed My",
         "category": "Education & Research",
         "capabilities": [
@@ -96,7 +97,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "First release: makes an H5P activity from a description and plays it in the reply, with a .h5p file to download."
+        "release_notes": "First release: makes an H5P activity from a topic, a text, a document or a video, and plays it in the reply, with a .h5p file to download."
       }
     }
   }
