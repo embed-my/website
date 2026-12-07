@@ -8,11 +8,16 @@ export default function (eleventyConfig) {
 
   // The home page's video player, Video.js 10: its player and its default skin, bundled into one
   // file of the site's own before each build, since the page's policy takes scripts from here only
-  // and the package's modules import each other by name.
+  // and the package's modules import each other by name. The video's own controls, there for a
+  // browser that runs no script or fails to load this one, are taken off once the skin has them.
   eleventyConfig.on("eleventy.before", ({ directories }) =>
     build({
       stdin: {
-        contents: 'import "@videojs/html/video/player";\nimport "@videojs/html/video/skin";\n',
+        contents: [
+          'import "@videojs/html/video/player";',
+          'import "@videojs/html/video/skin";',
+          'for (const video of document.querySelectorAll("video-player video[controls]")) video.removeAttribute("controls");',
+        ].join("\n"),
         resolveDir: import.meta.dirname,
       },
       bundle: true,

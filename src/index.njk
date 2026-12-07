@@ -27,11 +27,13 @@ description: Apps that make and play H5P activities with no H5P server, built on
       {#- The demo, a recording of EmbedMy Lesson in a chat, in Video.js's player (the script at the
           page's foot). Nothing of the video is fetched before it is played: the poster is its frame
           at 36 seconds, set on the player for its skin and on the video for the moment before the
-          script has loaded. The video's width and height are the recording's, for its box. -#}
+          script has loaded. The video's width and height are the recording's, for its box. Its own
+          controls are for a browser that runs no script, which Firefox and Safari do not give it
+          unasked; the script takes them off. -#}
       <div class="hero-video">
         <video-player poster="/demo/EmbedMy_Lesson_Demo.webp">
           <video-skin>
-            <video src="/demo/EmbedMy_Lesson_Demo.mp4" poster="/demo/EmbedMy_Lesson_Demo.webp" preload="none" playsinline width="2464" height="1794" aria-label="EmbedMy Lesson demo: activities made and played in a chat"><a href="/demo/EmbedMy_Lesson_Demo.mp4">Watch the EmbedMy Lesson demo</a></video>
+            <video src="/demo/EmbedMy_Lesson_Demo.mp4" poster="/demo/EmbedMy_Lesson_Demo.webp" preload="none" playsinline controls width="2464" height="1794" aria-label="EmbedMy Lesson demo: activities made and played in a chat"><a href="/demo/EmbedMy_Lesson_Demo.mp4">Watch the EmbedMy Lesson demo</a></video>
           </video-skin>
         </video-player>
       </div>
