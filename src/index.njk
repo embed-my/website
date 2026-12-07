@@ -2,8 +2,9 @@
 layout: base.njk
 title: Embed My
 # No script but the site's: base.njk writes the policy first in <head>, and the color-scheme script
-# is added to script-src by its hash at build (eleventy.config.js).
-csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'"
+# is added to script-src by its hash at build (eleventy.config.js). Styles written in the page are
+# allowed for the hero's player, Video.js, which styles its own parts so.
+csp: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'self'"
 description: Apps that make and play H5P activities with no H5P server, built on an open-source player. The first, EmbedMy Lesson, is a connector for chat apps that turns a lesson you describe into an activity you can play and download.
 ---
 {% include "topbar.njk" %}
@@ -14,7 +15,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
     card: "Privacy, EmbedMy Lesson". -#}
 <main class="home" id="main">
   <section class="hero" aria-labelledby="page-title">
-    <div class="wrap">
+    <div class="wrap hero-grid">
       <div class="hero-words">
         <h1 id="page-title">H5P activities, made and played with no H5P server</h1>
         <p class="lead">
@@ -22,6 +23,19 @@ description: Apps that make and play H5P activities with no H5P server, built on
           your browser, with a <code>.h5p</code> file for Moodle or any other H5P site. Free, with
           no account, and nothing you make is kept by us.
         </p>
+      </div>
+      {#- The demo, a recording of EmbedMy Lesson in a chat, in Video.js's player (the script at the
+          page's foot). Nothing of the video is fetched before it is played: the poster is its frame
+          at 36 seconds, set on the player for its skin and on the video for the moment before the
+          script has loaded. The video's width and height are the recording's, for its box. Its own
+          controls are for a browser that runs no script, which Firefox and Safari do not give it
+          unasked; the script takes them off. -#}
+      <div class="hero-video">
+        <video-player poster="/demo/EmbedMy_Lesson_Demo.webp">
+          <video-skin>
+            <video src="/demo/EmbedMy_Lesson_Demo.mp4" poster="/demo/EmbedMy_Lesson_Demo.webp" preload="none" playsinline controls width="2464" height="1794" aria-label="EmbedMy Lesson demo: activities made and played in a chat"><a href="/demo/EmbedMy_Lesson_Demo.mp4">Watch the EmbedMy Lesson demo</a></video>
+          </video-skin>
+        </video-player>
       </div>
     </div>
   </section>
@@ -104,3 +118,5 @@ description: Apps that make and play H5P activities with no H5P server, built on
 </main>
 
 {% include "site-foot.njk" %}
+{#- Video.js, for the hero's demo: built into the site's assets by eleventy.config.js. -#}
+<script type="module" src="/assets/video-player.js"></script>

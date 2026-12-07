@@ -563,6 +563,11 @@ tbody th a:hover code { text-decoration: underline; }
 
 /* Org home: the build page's bands, its first screen's words no wider than a heading of two lines. */
 .home .hero-words { max-inline-size: 46rem; }
+/* Its demo, a recording of a screen in Video.js's player, beside the words where the hero's grid
+   has two columns: the skin takes the recording's proportions, so its box is the same before the
+   player's script has loaded as after. */
+.hero-video video-skin { display: block; aspect-ratio: 2464 / 1794; }
+.hero-video video { display: block; inline-size: 100%; block-size: auto; }
 /* Its one action, support for the work: a heart before the words, masked as the site's icons are,
    in the warm red the code's tags take. */
 .button-support::before {
@@ -704,6 +709,9 @@ tbody th a:hover code { text-decoration: underline; }
 .hero-grid { display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
 @media (width >= 62rem) {
   :root:not(.linked) .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+  /* The home page's demo, a recording of a chat, is read at half the row, and its title then
+     breaks in three lines, not four. */
+  :root:not(.linked) .home .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 .hero h1 {
   margin: 0 0 1.25rem;

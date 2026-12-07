@@ -1,9 +1,31 @@
 import { createHash } from "node:crypto";
+import { build } from "esbuild";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   // `CNAME` keeps the custom domain, embed-my.org, on every deploy from GitHub Actions.
   eleventyConfig.addPassthroughCopy({ public: "/" });
+
+  // The home page's video player, Video.js 10: its player and its default skin, bundled into one
+  // file of the site's own before each build, since the page's policy takes scripts from here only
+  // and the package's modules import each other by name. The video's own controls, there for a
+  // browser that runs no script or fails to load this one, are taken off once the skin has them.
+  eleventyConfig.on("eleventy.before", ({ directories }) =>
+    build({
+      stdin: {
+        contents: [
+          'import "@videojs/html/video/player";',
+          'import "@videojs/html/video/skin";',
+          'for (const video of document.querySelectorAll("video-player video[controls]")) video.removeAttribute("controls");',
+        ].join("\n"),
+        resolveDir: import.meta.dirname,
+      },
+      bundle: true,
+      format: "esm",
+      minify: true,
+      outfile: `${directories.output}assets/video-player.js`,
+    }),
+  );
 
   // A page with a Content-Security-Policy (`csp` in its front matter, written first in <head> by
   // base.njk, and holding no double quote) allows its inline scripts by hash, as they are written:
