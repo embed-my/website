@@ -1,0 +1,103 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "embedmy-lesson",
+  "version": "1.0.0",
+  "description": "Turns a lesson you describe into an H5P activity, from a quiz to a branching scenario: played in the reply, built in your browser, with a .h5p file to download.",
+  "author": {
+    "name": "Embed My",
+    "url": "https://embed-my.org"
+  },
+  "homepage": "https://embed-my.org",
+  "repository": "https://github.com/embed-my/website",
+  "license": "MIT",
+  "keywords": [
+    "h5p",
+    "education",
+    "lesson",
+    "quiz",
+    "e-learning",
+    "interactive-content",
+    "moodle"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "EmbedMy Lesson",
+        "shortDescription": "Playable H5P lessons in chat",
+        "longDescription": "EmbedMy Lesson makes an interactive learning activity from what you describe, and plays it in the reply.\n\nAsk for a quiz, dialog cards, fill in the blanks, drag the words, a course presentation, an interactive book, a branching scenario or another of the 55 H5P content types it knows. ChatGPT writes the activity, EmbedMy Lesson checks it, and the card builds and plays it in your browser. From the card you download a .h5p file for Moodle or any other site that plays H5P.\n\n- No account and no sign-in.\n- Videos, recordings and pictures you attach stay on your device and in ChatGPT: they never reach our server.\n- Our server checks the text of the activity and keeps nothing of it.\n\nCheck an activity before you use it with learners.\n\nEmbedMy Lesson is built on the open-source H5P Offline Player by Missing Elements. H5P is a registered trademark of H5P Group AS; Embed My is not affiliated with H5P Group.",
+        "developerName": "Embed My",
+        "category": "Education & Research",
+        "capabilities": [
+          "Interactive"
+        ],
+        "websiteURL": "https://embed-my.org/",
+        "supportURL": "https://embed-my.org/support/",
+        "privacyPolicyURL": "https://embed-my.org/privacy/",
+        "termsOfServiceURL": "https://embed-my.org/terms/",
+        "defaultPrompt": [
+          "Make a question set with five multiple choice questions about the water cycle.",
+          "Make dialog cards for these terms: photosynthesis, chlorophyll, stomata, glucose.",
+          "Make a branching scenario where new shop staff handle a return without a receipt."
+        ],
+        "brandColor": "#2D69ED",
+        "brandColorDark": "#7AA2FF",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "A quiz from a topic",
+              "prompt": "Make a question set with five multiple choice questions about the water cycle.",
+              "tools_triggered": "h5p_types, h5p_play",
+              "expected_behavior": "Calls h5p_types for the Question Set type, then h5p_play with the source. The reply shows a card that plays five multiple choice questions about the water cycle, with a score at the end and a button that downloads the .h5p file."
+            },
+            {
+              "description": "Fill in the blanks from the person's own text",
+              "prompt": "Make a fill in the blanks exercise from this text: Plants make glucose from carbon dioxide and water, using light. The process is called photosynthesis and happens in the chloroplasts.",
+              "tools_triggered": "h5p_types, h5p_play",
+              "expected_behavior": "Calls h5p_types for Fill in the Blanks, then h5p_play. The card plays the given text with some of its words as blanks, such as glucose, photosynthesis and chloroplasts, and Check marks the answers. No fact outside the text is added."
+            },
+            {
+              "description": "One true/false question with feedback",
+              "prompt": "Make a true/false question: \"Sound travels faster in water than in air.\" It is true. Add a short explanation as feedback.",
+              "tools_triggered": "h5p_types, h5p_play",
+              "expected_behavior": "Calls h5p_types for True/False Question, then h5p_play. The card plays the statement with True and False to choose from; True is marked correct and the explanation shows after Check."
+            },
+            {
+              "description": "A branching scenario",
+              "prompt": "Make a branching scenario for new shop staff: a customer wants to return a product without a receipt. Give two choices at each of two steps.",
+              "tools_triggered": "h5p_types, h5p_play",
+              "expected_behavior": "Calls h5p_types for Branching Scenario, then h5p_play. The card plays the scenario from its start screen: each step offers two choices, and different choices lead to different endings."
+            },
+            {
+              "description": "Listing what it can make",
+              "prompt": "Which kinds of H5P activities can EmbedMy Lesson make?",
+              "tools_triggered": "h5p_types",
+              "expected_behavior": "Calls h5p_types with no type and answers with the content types it lists, such as Multiple Choice, Dialog Cards, Course Presentation and Interactive Book. No card is shown, since no activity was asked for."
+            }
+          ],
+          "negative": [
+            {
+              "description": "An unrelated question: EmbedMy Lesson should not be called.",
+              "prompt": "What is the weather in Lisbon this weekend?"
+            },
+            {
+              "description": "Writing that is not an activity: ChatGPT should answer in text and not call EmbedMy Lesson.",
+              "prompt": "Write a 300-word summary of the causes of the First World War."
+            },
+            {
+              "description": "Something it cannot do: EmbedMy Lesson stores no activities and no results, so ChatGPT should say it has no scores and not call h5p_play.",
+              "prompt": "Show me my students' scores on the quiz I made yesterday."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: makes an H5P activity from a description and plays it in the reply, with a .h5p file to download."
+      }
+    }
+  }
+}
