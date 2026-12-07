@@ -15,8 +15,8 @@ importers:
         specifier: 1.1.2
         version: 1.1.2
       '@missing-elements/h5p-mcp-app':
-        specifier: 0.5.0
-        version: 0.5.0(@missing-elements/h5p-runtime@1.0.4)
+        specifier: 0.5.1
+        version: 0.5.1(@missing-elements/h5p-runtime@1.0.4)
     devDependencies:
       '@types/node':
         specifier: 26.6.11
@@ -415,13 +415,13 @@ packages:
     resolution: {integrity: sha512-xbdSexAyD4Hnmrr2dusYol29Ri9KheheYNmxfcCz5REw/dyfYC54X/LL1+Brcw6eeui/Y8cDmR67BPRDhDCQbQ==}
     engines: {node: '>=20'}
 
-  '@missing-elements/h5p-mcp-app@0.5.0':
-    resolution: {integrity: sha512-hHwxP0vfNMKA8YC4CSLVmTEfddpFVj1jItuReDhfo00epnbAG+I7AZoD4+Kj9sooyGkJfmjLnHW2YSl7ZnOWMg==}
+  '@missing-elements/h5p-mcp-app@0.5.1':
+    resolution: {integrity: sha512-RxUWNjSWtn1MO3bVD4vJKHMY8npYC7Qx9J/oT+er1cfHAkHfH+jcW/++49U/NzOCYHUgxwHilVGnfAbA1YKqnw==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@missing-elements/h5p-mcp@0.13.0':
-    resolution: {integrity: sha512-YHJVnM4IG/lkBCcKk/LCLllO3EO0abzCDyTYY7YzhIeEkXQGU5AwGFNl4wjFeM5o36btzCPO/zt1wQAXd57R+A==}
+  '@missing-elements/h5p-mcp@0.13.1':
+    resolution: {integrity: sha512-HA+FqqzXNKFxHHx6VsArpUkIT1Y18gm7BTW2jQzQtqf9nAv5oU/xlmWW/0A5OdKhmABVnj/IWeetbI4sRjQx7w==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1491,16 +1491,16 @@ snapshots:
 
   '@missing-elements/h5p-libraries@1.1.2': {}
 
-  '@missing-elements/h5p-mcp-app@0.5.0(@missing-elements/h5p-runtime@1.0.4)':
+  '@missing-elements/h5p-mcp-app@0.5.1(@missing-elements/h5p-runtime@1.0.4)':
     dependencies:
       '@missing-elements/h5p-author': 1.4.1(@missing-elements/h5p-runtime@1.0.4)
-      '@missing-elements/h5p-mcp': 0.13.0(@missing-elements/h5p-runtime@1.0.4)
+      '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.4)
       '@modelcontextprotocol/server': 2.4.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
 
-  '@missing-elements/h5p-mcp@0.13.0(@missing-elements/h5p-runtime@1.0.4)':
+  '@missing-elements/h5p-mcp@0.13.1(@missing-elements/h5p-runtime@1.0.4)':
     dependencies:
       '@missing-elements/h5p-author': 1.4.1(@missing-elements/h5p-runtime@1.0.4)
       '@missing-elements/h5p-verify': 2.0.1
