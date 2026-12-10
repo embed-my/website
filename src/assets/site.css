@@ -1450,10 +1450,12 @@ html[data-standalone] .play { padding: 1rem; }
   .fin-hotspot { translate: -32% -44%; }
 }
 
-/* More of the content types, by name, each after a dot in one of the four colours. Standing still
-   they are a list that wraps, every name in view: so they are without the script, where motion is
-   asked to be reduced, on paper, and once the button has stopped them. The dot is a border, which
-   forced colors keep. */
+/* More of the content types, by name, each after its own icon. Standing still they are a list
+   that wraps, every name in view: so they are without the script, where motion is asked to be
+   reduced, on paper, and once the button has stopped them. An icon is drawn for a white page, in
+   its own colours, so it stands on a pale tile in both themes: on the dark page itself the darker
+   of them would be hard to make out. It is an image, which forced colors leave as it is, and
+   its tile is kept there for the same reason. */
 .more-types { margin-block-start: clamp(2.5rem, 5vw, 4rem); }
 .more-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-block-end: 1.25rem; }
 .more-head h3 { margin: 0; font-size: 1.0625rem; }
@@ -1464,18 +1466,24 @@ html[data-standalone] .play { padding: 1rem; }
 .ticker li {
   display: flex;
   align-items: center;
+  gap: 0.55em;
   margin: 0;
-  padding-inline-end: 1.5em;
+  padding-inline-end: 1.6em;
   font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.5rem);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
-.ticker li::before { content: ""; flex: none; margin-inline-end: 0.6em; border: 0.2em solid var(--hue); border-radius: 50%; }
-.ticker li:nth-child(4n + 1) { --hue: var(--hue-blue); }
-.ticker li:nth-child(4n + 2) { --hue: var(--hue-teal); }
-.ticker li:nth-child(4n + 3) { --hue: var(--hue-amber); }
-.ticker li:nth-child(4n) { --hue: var(--hue-violet); }
+.ticker img {
+  flex: none;
+  inline-size: 2em;
+  block-size: 2em;
+  padding: 0.14em;
+  border: 1px solid var(--border);
+  border-radius: 0.45em;
+  background: light-dark(#ffffff, #e9ecf1);
+  forced-color-adjust: none;
+}
 /* The button that stops them and starts them again (site.js shows it): the bars while they move,
    the arrowhead once they stand. Nothing moves where motion is asked to be reduced, so there it
    has nothing to stop. */

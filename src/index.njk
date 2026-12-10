@@ -137,7 +137,9 @@ description: Apps that make and play H5P activities with no H5P server, built on
           {%- endfor %}
         </div>
       </div>
-      {#- More of what it knows, by name, in two rows. They drift across the page, one each way,
+      {#- More of what it knows, by name, in two rows, each name after its content type's own icon:
+          the picture H5P's hub and h5p.org show for it (assets/types). The name is beside it, so
+          the icon has no text of its own. They drift across the page, one each way,
           only where site.js has shown the button that stops them and motion is not asked to be
           reduced (site.css); anywhere else, and once stopped, they are a list that wraps, every
           name in view. A row is written twice so that it has no end as it moves: the second
@@ -155,13 +157,13 @@ description: Apps that make and play H5P activities with no H5P server, built on
           {%- for row in home.moreTypes | batch(10) %}
           <div class="ticker-track">
             <ul role="list">
-              {%- for name in row %}
-              <li>{{ name }}</li>
+              {%- for type in row %}
+              <li><img src="/assets/types/{{ type.library }}.svg" alt="" width="40" height="40" loading="lazy" decoding="async">{{ type.name }}</li>
               {%- endfor %}
             </ul>
             <ul aria-hidden="true">
-              {%- for name in row %}
-              <li>{{ name }}</li>
+              {%- for type in row %}
+              <li><img src="/assets/types/{{ type.library }}.svg" alt="" width="40" height="40" loading="lazy" decoding="async">{{ type.name }}</li>
               {%- endfor %}
             </ul>
           </div>

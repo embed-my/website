@@ -1,0 +1,47 @@
+The icons in this folder are the H5P content types' own: the pictures H5P's hub shows for them,
+and h5p.org on https://h5p.org/content-types-and-applications. Each is icon.svg from its library's
+folder, as the hub ships the library (https://hub-api.h5p.org/v1/content-types/<content type>),
+taken on 2026-12-11 from @missing-elements/h5p-libraries 1.1.3. One thing is changed in each: its
+viewBox is drawn in to a square about the picture, which stands in the middle of a 16:9 sheet in
+the library, so that it fills a small box on the home page.
+
+They are not this site's work, and the site's own licence does not cover them. Each is under its
+library's licence, which for all twenty is MIT (the library's library.json):
+
+H5P.Accordion             1.0.47   Joubel
+H5P.Dictation             1.3.3    Oliver Tacke
+H5P.DragQuestion          1.15.37  Joubel
+H5P.DragText              1.10.50  Joubel
+H5P.Essay                 1.5.20   Oliver Tacke
+H5P.GameMap               1.5.4    Oliver Tacke
+H5P.ImageHotspotQuestion  1.8.34   Joubel
+H5P.ImageHotspots         1.11.6   Joubel
+H5P.ImagePair             1.4.0    JithinSpace
+H5P.ImageSequencing       1.1.0    Jithin Thankachan
+H5P.InteractiveBook       1.15.1   Joubel
+H5P.MarkTheWords          1.11.24  Joubel
+H5P.MemoryGame            1.3.53   Joubel
+H5P.MultiChoice           1.16.27  Joubel
+H5P.Questionnaire         1.3.11   Joubel
+H5P.SingleChoiceSet       1.11.89  Joubel
+H5P.SortParagraphs        0.11.9   Oliver Tacke
+H5P.Summary               1.10.32  Joubel
+H5P.Timeline              1.1.27   Joubel
+H5P.TrueFalse             1.8.21   Joubel
+
+The MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

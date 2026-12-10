@@ -50,5 +50,7 @@ packages back three days ([.github/dependabot.yml](.github/dependabot.yml)).
 ## Licence
 
 MIT. The H5P runtime the server's play page loads is GPL-3.0 and each H5P library keeps its own
-licence; their texts are served beside them, as the page's `NOTICE.txt` lists. H5P is a registered trademark of H5P Group AS;
+licence; their texts are served beside them, as the page's `NOTICE.txt` lists. The content types'
+icons on the home page are their libraries' own, each under its library's licence
+([src/assets/types/NOTICE.txt](src/assets/types/NOTICE.txt)). H5P is a registered trademark of H5P Group AS;
 Embed My is not affiliated with H5P Group.
