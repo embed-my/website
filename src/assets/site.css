@@ -350,9 +350,9 @@ tbody th a:hover code { text-decoration: underline; }
    the name alone, which a line on the link itself would not let the subline out of. */
 .brand { display: inline-flex; align-items: center; gap: 0.625rem; min-inline-size: 0; color: var(--text); text-decoration: none; }
 .brand img { flex: none; width: 2rem; height: 2rem; }
-.brand-text { display: grid; min-inline-size: 0; line-height: 1.25; }
-.brand-name { font-weight: 600; }
-.brand-tagline { color: var(--muted); font-size: 0.8125rem; text-wrap: balance; }
+.brand-text { display: grid; min-inline-size: 0; line-height: 1.2; }
+.brand-name { font-size: 0.9375rem; font-weight: 600; }
+.brand-tagline { color: var(--muted); font-size: 0.75rem; text-wrap: balance; }
 .brand:hover .brand-name { text-decoration: underline; }
 .toc ol, .toc-inline ol { margin: 0; padding: 0; list-style: none; }
 .toc li + li, .toc-inline li + li { margin-top: 0; }
@@ -723,7 +723,12 @@ tbody th a:hover code { text-decoration: underline; }
 .hero .lead { margin: 0 0 2rem; font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem); text-wrap: pretty; }
 .hero-words > :last-child { margin-block-end: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-actions [hidden] { display: none; }
 .hero .button-large { padding: 0.8rem 1.1rem; font-size: 1rem; }
+/* The hero's button icons, ChatGPT's mark and the copy sign: painted in the words' color
+   (currentColor in the markup), so they follow the theme and forced colors. Not .button-icon, the
+   play page's, which strokes and does not fill. */
+.hero-icon { flex: none; inline-size: 1.25em; block-size: 1.25em; }
 /* A visitor a chat sent: the title and two lines, and the build right under them. */
 .linked .hero { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem); }
 .linked .hero h1 { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); }

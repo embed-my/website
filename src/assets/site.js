@@ -113,6 +113,30 @@ for (const pre of document.querySelectorAll('pre[class*="language-"]')) {
   wrapper.append(bar, pre)
 }
 
+// Buttons that copy the text they hold (data-copy), as the connector's address on the home page:
+// hidden in the markup, shown only where the clipboard can be written. What the button says is in
+// its [data-copy-state], which says Copied for a moment and then what it said before.
+if (navigator.clipboard) {
+  for (const button of document.querySelectorAll('button[data-copy]')) {
+    const state = button.querySelector('[data-copy-state]')
+    const idle = state.textContent
+    let timer
+    button.hidden = false
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy)
+        state.textContent = 'Copied'
+        announce('Copied to clipboard')
+      } catch {
+        state.textContent = 'Copy failed'
+        announce('Copy failed')
+      }
+      clearTimeout(timer)
+      timer = setTimeout(() => (state.textContent = idle), 1500)
+    })
+  }
+}
+
 // Scrollspy for the sidebar table of contents.
 const tocLinks = [...document.querySelectorAll('.toc a[href^="#"]')]
 
