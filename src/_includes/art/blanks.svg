@@ -1,0 +1,18 @@
+<svg class="art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+  <rect class="a-panel" x="40" y="20" width="240" height="160" rx="10"/>
+  <rect class="a-ink" x="58" y="38" width="96" height="8" rx="4"/>
+  <rect class="a-soft" x="58" y="68" width="62" height="6" rx="3"/>
+  <rect class="a-pick" x="128" y="60" width="62" height="22" rx="6"/>
+  <rect class="a-ink" x="138" y="68" width="30" height="6" rx="3"/>
+  <path class="a-check" d="m174.5 71 2.5 2.5 5-5.5"/>
+  <rect class="a-soft" x="198" y="68" width="62" height="6" rx="3"/>
+  <rect class="a-soft" x="58" y="100" width="34" height="6" rx="3"/>
+  <rect class="a-soft" x="100" y="100" width="56" height="6" rx="3"/>
+  <rect class="a-blank" x="164" y="92" width="70" height="22" rx="6"/>
+  <path class="a-caret" d="M174 97v12"/>
+  <rect class="a-soft" x="242" y="100" width="20" height="6" rx="3"/>
+  <rect class="a-blank" x="58" y="124" width="56" height="22" rx="6"/>
+  <rect class="a-soft" x="122" y="132" width="88" height="6" rx="3"/>
+  <rect class="a-hue" x="58" y="154" width="56" height="16" rx="6"/>
+  <rect class="a-on" x="70" y="159.5" width="32" height="5" rx="2.5"/>
+</svg>

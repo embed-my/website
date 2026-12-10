@@ -137,6 +137,23 @@ if (navigator.clipboard) {
   }
 }
 
+// Lists that drift across the page (data-ticker), as the content types on the home page do.
+// site.css moves one only once it is marked "moving" here, so it never moves without the button
+// that stops it: the button is hidden in the markup and shown here. It says Pause while the list
+// moves and Play once it is stopped, when the list stands as one that wraps, every name in view.
+// What it says is its state, so it has no aria-pressed to say it twice.
+for (const ticker of document.querySelectorAll('[data-ticker]')) {
+  const toggle = ticker.querySelector('[data-ticker-toggle]')
+  const state = toggle.querySelector('[data-ticker-state]')
+  ticker.dataset.ticker = 'moving'
+  toggle.hidden = false
+  toggle.addEventListener('click', () => {
+    const moving = ticker.dataset.ticker !== 'moving'
+    ticker.dataset.ticker = moving ? 'moving' : 'paused'
+    state.textContent = moving ? 'Pause' : 'Play'
+  })
+}
+
 // Scrollspy for the sidebar table of contents.
 const tocLinks = [...document.querySelectorAll('.toc a[href^="#"]')]
 

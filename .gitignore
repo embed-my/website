@@ -6,3 +6,7 @@ _site/
 worker/staged/
 worker/assets/
 .wrangler/
+.github/agents/
+.github/skills/
+.github/hooks/
+.impeccable

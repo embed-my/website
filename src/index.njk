@@ -5,14 +5,41 @@ title: Embed My
 # is added to script-src by its hash at build (eleventy.config.js). Styles written in the page are
 # allowed for the hero's player, Video.js, which styles its own parts so.
 csp: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'self'"
+# The page's sections, in the top bar where it is wide enough for them (topbar.njk).
+topbarLinks:
+  - { href: "#activities", text: "What you can make" }
+  - { href: "#how", text: "How it works" }
+  - { href: "#apps", text: "Add it" }
+  - { href: "#faq", text: "FAQ" }
 description: Apps that make and play H5P activities with no H5P server, built on an open-source player. The first, EmbedMy Lesson, is a connector for chat apps that turns a lesson you describe into an activity you can play and download.
 ---
+{#- The page's icons, drawn in the page as the theme switch's are, since the policy loads no image
+    but the site's (a mask from a data: address is an image to it). Each is painted in the words'
+    color (currentColor), so it follows the theme and forced colors, and says nothing to a screen
+    reader: the words beside it do. ChatGPT's mark is filled; the others are lines. -#}
+{%- macro chatgptMark(class="hero-icon") -%}
+<svg class="{{ class }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
+{%- endmacro -%}
+{%- macro icon(name, class="icon") -%}
+<svg class="{{ class }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- if name == "copy" %}<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  {%- elif name == "arrow" %}<path d="M5 12h14M13 6l6 6-6 6"/>
+  {%- elif name == "pause" %}<path d="M9 5v14M15 5v14"/>
+  {%- elif name == "play" %}<path d="M8 5l11 7-11 7z"/>
+  {%- elif name == "message" %}<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+  {%- endif %}
+</svg>
+{%- endmacro -%}
 {% include "topbar.njk" %}
 
-{#- The hub: what Embed My is, then its apps and the player they are built on, as cards. The cards
-    and links are lists drawn without bullets, and Safari then reads one as a list only if it is
-    told. A card's links say whose they are to a screen reader, which may list them apart from the
-    card: "Privacy, EmbedMy Lesson". -#}
+{#- The home page, EmbedMy Lesson's landing page: the promise and the demo, then in the order a
+    teacher asks: what it makes (a request and the activity it made, as a chat shows them), what
+    it takes (three steps), why this way and not an H5P site, how to add it, what it is built on,
+    and the questions left. No section has a label over its title, and none is a row of like
+    cards: each is laid out as what it holds is, a chat, a sequence, a list of questions. Its
+    lists are drawn without bullets, and Safari then reads one as a list only if it is told
+    (role="list"). A drawing or an icon is hidden from a screen reader: the words beside it say
+    what it shows. -#}
 <main class="home" id="main">
   <section class="hero" aria-labelledby="page-title">
     <div class="wrap hero-grid">
@@ -26,14 +53,14 @@ description: Apps that make and play H5P activities with no H5P server, built on
         {#- In the first screen, the two ways to add the app: its page in ChatGPT, and the connector's
             address to copy for another chat. Their icons are drawn in the page as the theme switch's
             are, since the policy loads no image but the site's. The copy button shows only where
-            site.js finds a clipboard to write to; without it, the address is under "Add the connector". -#}
+            site.js finds a clipboard to write to; without it, the address is under "Add it to your chat". -#}
         <p class="hero-actions">
           <a class="button button-primary button-large" href="{{ site.app.chatgpt }}">
-            <svg class="hero-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
+            {{ chatgptMark() }}
             Add in ChatGPT
           </a>
           <button class="button button-large" type="button" data-copy="{{ site.app.url }}" hidden>
-            <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            {{ icon("copy", "hero-icon") }}
             <span data-copy-state>Copy MCP URL</span>
           </button>
         </p>
@@ -54,81 +81,316 @@ description: Apps that make and play H5P activities with no H5P server, built on
     </div>
   </section>
 
-  <section class="band" id="apps" aria-labelledby="apps-heading">
+  {#- What it makes, shown as the product shows it: a chat. The visitor picks one of six content
+      types (_data/home.js) and the thread beside the list holds that exchange: the request that
+      made one, and the reply's card, drawn. The list is a group of radio buttons, so the arrow
+      keys move through it and a screen reader says how many there are; site.css shows the
+      exchange of the one checked, by :has(), and shows all six, one under another, to a browser
+      without it. Each exchange has a button that copies its request, named for its type, since
+      a screen reader may list the six apart from their exchanges; the buttons show only where
+      site.js finds a clipboard. Under it, more of the types by name. 55 is the count the app's
+      listing gives (plugin/plugin.json). -#}
+  <section class="band" id="activities" aria-labelledby="activities-heading">
     <div class="wrap">
-      <header class="band-head">
-        <h2 id="apps-heading">Apps</h2>
-        <p>Where you already work: in a chat app, which writes the activity from your request.</p>
-      </header>
-      <ul class="cards" role="list">
-        {%- for app in site.apps %}
-        <li><article>
-          <h3>{% if app.href %}<a href="{{ app.href }}">{{ app.name }}</a>{% else %}{{ app.name }}{% endif %}</h3>
-          <p class="card-tag">{{ app.kind }}</p>
-          <p>{{ app.description }}</p>
-          <footer class="links">
-            {%- for link in app.links %}
-            <a href="{{ link.href }}">{{ link.text }}<span class="visually-hidden">, {{ app.name }}</span></a>
+      <div class="maker">
+        <div class="maker-words">
+          <header class="band-head">
+            <h2 id="activities-heading">What you can make</h2>
+            <p>Ask for a content type by name, or describe the lesson and let the chat choose. Each request here made the activity under it.</p>
+          </header>
+          <fieldset class="picks">
+            <legend class="visually-hidden">Choose a content type to see a request that makes one</legend>
+            {%- for item in home.activities %}
+            <label class="pick hue-{{ item.hue }}">
+              <input type="radio" name="activity" value="{{ item.art }}"{% if loop.first %} checked{% endif %}>
+              <span class="pick-mark" aria-hidden="true"></span>
+              <span class="pick-name">{{ item.name }}</span>
+            </label>
             {%- endfor %}
-          </footer>
-        </article></li>
-        {%- endfor %}
-      </ul>
+          </fieldset>
+        </div>
+        <div class="thread">
+          {%- for item in home.activities %}
+          <article class="exchange hue-{{ item.hue }}">
+            <div class="said">
+              <p class="bubble"><span class="visually-hidden">You ask: </span>{{ item.prompt }}</p>
+              <button class="button" type="button" data-copy="{{ item.prompt }}" hidden>
+                {{ icon("copy") }}
+                <span data-copy-state>Copy the request</span><span class="visually-hidden"> for {{ item.name }}</span>
+              </button>
+            </div>
+            <div class="reply">
+              <div class="reply-art">{% include "art/" + item.art + ".svg" %}</div>
+              <div class="reply-words">
+                <h3><span class="visually-hidden">The reply plays: </span>{{ item.name }}</h3>
+                <p>{{ item.text }}</p>
+              </div>
+            </div>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+      {#- More of what it knows, by name, in two rows. They drift across the page, one each way,
+          only where site.js has shown the button that stops them and motion is not asked to be
+          reduced (site.css); anywhere else, and once stopped, they are a list that wraps, every
+          name in view. A row is written twice so that it has no end as it moves: the second
+          writing is hidden from a screen reader, and not shown while the list stands still. The
+          link under them is to H5P's own page, which shows what each type is. -#}
+      <div class="more-types" data-ticker>
+        <div class="more-head">
+          <h3 id="more-types-heading">It knows 55 H5P content types. Among the others:</h3>
+          <button class="button ticker-toggle" type="button" data-ticker-toggle hidden>
+            {{ icon("pause", "icon ticker-pause") }}{{ icon("play", "icon ticker-play") }}
+            <span data-ticker-state>Pause</span><span class="visually-hidden"> the moving list</span>
+          </button>
+        </div>
+        <div class="ticker">
+          {%- for row in home.moreTypes | batch(10) %}
+          <div class="ticker-track">
+            <ul role="list">
+              {%- for name in row %}
+              <li>{{ name }}</li>
+              {%- endfor %}
+            </ul>
+            <ul aria-hidden="true">
+              {%- for name in row %}
+              <li>{{ name }}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+          {%- endfor %}
+        </div>
+        <p class="more-ref"><a class="more-link" href="https://h5p.org/content-types-and-applications">What each content type does, on h5p.org {{ icon("arrow") }}</a></p>
+      </div>
     </div>
   </section>
 
-  {#- The connector, by what a chat has: a card that plays, a card that opens a tab, or no card. The
-      text names the chats whose card has played, and nothing a chat lacks. The dates stay here: the
-      card played in ChatGPT, Claude and Grok on 2026-11-25 (Claude in the card itself 2026-12-02);
-      Grok's free web plan added the connector on 2026-12-03; Gemini's free web app added it that day
-      and its call to play failed, under investigation, so it is not listed. ChatGPT lists the
-      app since 2026-12-10: its page there adds it, with no address to copy. -#}
-  <section class="band band-tint" id="connector" aria-labelledby="connector-heading">
+  {#- Three steps, in the order they are taken, so the list is numbered and site.css draws its
+      numbers on a line that runs from one to the next. -#}
+  <section class="band band-tint" id="how" aria-labelledby="how-heading">
     <div class="wrap">
       <header class="band-head">
-        <h2 id="connector-heading">Add the connector</h2>
-        <p>
-          In ChatGPT, add <a href="{{ site.app.chatgpt }}">{{ site.app.name }} from its page there</a>.
-          In another chat app's settings, add a connector (an MCP server: some chats call it a
-          custom connector or an app) with the address <code>{{ site.app.url }}</code>. There is no
-          sign-in. Then ask for an activity. It has played in ChatGPT, Claude and Grok.
-        </p>
+        <h2 id="how-heading">Three steps, all in your chat</h2>
+        <p>There is no H5P server to set up and nothing to install: the chat writes the activity, and your browser builds and plays it.</p>
       </header>
-      <ul class="cards" role="list">
-        <li><article>
-          <h3>A card in the reply</h3>
-          <p>The chat's reply plays the activity in a card, and its <code>.h5p</code> downloads from there.</p>
-        </article></li>
-        <li><article>
-          <h3>A card that opens a new tab</h3>
-          <p>Where a chat does not play a card's frame, the card says “The activity opens in a new tab”, and its button, “Open the activity”, opens it there.</p>
-        </article></li>
-        <li><article>
-          <h3>No card: the source</h3>
-          <p>Where a chat shows no card, it hands you the activity's source for the <a href="{{ site.guides }}/h5p/build/">build page</a>, which builds and plays it in your browser.</p>
-        </article></li>
-      </ul>
+      <ol class="rail" role="list">
+        <li>
+          <h3>Add it to your chat</h3>
+          <p>In ChatGPT, from its page there. In another chat app, as a connector, by its address. There is no sign-in.</p>
+          <p><a class="more-link" href="#apps">How to add it {{ icon("arrow") }}</a></p>
+        </li>
+        <li>
+          <h3>Describe the lesson</h3>
+          <p>Give a topic, a text of your own, a document or a video, and say which activity you want from it.</p>
+        </li>
+        <li>
+          <h3>Play it, then take it with you</h3>
+          <p>The activity plays in the reply. Ask for a change, or download its <code>.h5p</code> file for Moodle or any other H5P site.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="player-heading">
+  {#- Why this way, as a visitor would ask it: a question in a few words, and its answer beside
+      it. What it says of files and the server is the privacy page's, in short. -#}
+  <section class="band" id="why" aria-labelledby="why-heading">
     <div class="wrap">
       <header class="band-head">
-        <h2 id="player-heading">Built on an open-source player</h2>
+        <h2 id="why-heading">Made in a chat, yours to keep</h2>
+        <p>An H5P activity used to need an H5P site to make it on. This one needs a sentence.</p>
+      </header>
+      <dl class="ledger">
+        <div>
+          <dt>What you start from</dt>
+          <dd>A topic, a text you paste, a PDF or another document, or a video: one you attach, or its address on YouTube or Vimeo.</dd>
+        </div>
+        <div>
+          <dt>Where it is built</dt>
+          <dd>In your browser, in the chat's reply. There is no H5P server, nothing to install and nothing to host.</dd>
+        </div>
+        <div>
+          <dt>Where your files go</dt>
+          <dd>Nowhere. A file you add stays on your device and in your chat app. Our server checks the activity's text and keeps nothing of it: the <a href="/privacy/">privacy page</a> has it in full.</dd>
+        </div>
+        <div>
+          <dt>What you keep</dt>
+          <dd>A <code>.h5p</code> file, for Moodle, for WordPress or for any other site that plays H5P.</dd>
+        </div>
+        <div>
+          <dt>How you change it</dt>
+          <dd>By asking: for another question, a simpler text or a different order. A new card plays the changed activity.</dd>
+        </div>
+        <div>
+          <dt>What it costs</dt>
+          <dd>Nothing. It is open source, under the MIT license, with no account, no cookies and no advertising.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  {#- How to add it, by chat: ChatGPT lists the app, and another chat takes the connector's
+      address. Under them, what the reply holds by what a chat has: a card that plays, a card that
+      opens a tab, or no card. The text names the chats whose card has played, and nothing a chat
+      lacks. The dates stay here: the card played in ChatGPT, Claude and Grok on 2026-11-25 (Claude
+      in the card itself 2026-12-02); Grok's free web plan added the connector on 2026-12-03;
+      Gemini's free web app added it that day and its call to play failed, under investigation, so
+      it is not listed. ChatGPT lists the app since 2026-12-10: its page there adds it, with no
+      address to copy. The section is #apps, where the footer sends a visitor for an app with no
+      listing of its own, and its second way is #connector, where the support page does. -#}
+  <section class="band band-tint" id="apps" aria-labelledby="apps-heading">
+    <div class="wrap">
+      <header class="band-head">
+        <h2 id="apps-heading">Add it to your chat</h2>
+        <p>{{ site.app.name }} is a connector for chat apps, with no sign-in. It has played in ChatGPT, Claude and Grok.</p>
+      </header>
+      <div class="ways">
+        <article class="way">
+          <h3>In ChatGPT</h3>
+          <p>{{ site.app.name }} is listed in ChatGPT. Add it from its page there: there is no address to copy.</p>
+          <p class="way-action">
+            <a class="button button-solid button-large" href="{{ site.app.chatgpt }}">{{ chatgptMark("icon") }} Add in ChatGPT</a>
+          </p>
+        </article>
+        <article class="way" id="connector">
+          <h3>In another chat app</h3>
+          <p>In the chat's settings, add a connector (an MCP server: some chats call it a custom connector or an app) with this address.</p>
+          <p class="way-action address">
+            <code>{{ site.app.url }}</code>
+            <button class="button button-large" type="button" data-copy="{{ site.app.url }}" hidden>
+              {{ icon("copy") }}
+              <span data-copy-state>Copy</span><span class="visually-hidden"> the connector's address</span>
+            </button>
+          </p>
+        </article>
+      </div>
+      <h3 class="reach-head">Then ask for an activity. The reply holds it in one of three ways.</h3>
+      <dl class="ledger">
+        <div>
+          <dt>A card in the reply</dt>
+          <dd>The chat's reply plays the activity in a card, and its <code>.h5p</code> downloads from there.</dd>
+        </div>
+        <div>
+          <dt>A card that opens a new tab</dt>
+          <dd>Where a chat does not play a card's frame, the card says “The activity opens in a new tab”, and its button, “Open the activity”, opens it there.</dd>
+        </div>
+        <div>
+          <dt>No card: the source</dt>
+          <dd>Where a chat shows no card, it hands you the activity's source for the <a href="{{ site.guides }}/h5p/build/">build page</a>, which builds and plays it in your browser.</dd>
+        </div>
+      </dl>
+      {#- Each app's own pages, whose links say whose they are to a screen reader, which may list
+          them apart from the section: "Privacy, EmbedMy Lesson". The way in is the button above. -#}
+      {%- for app in site.apps %}
+      <p class="app-links">
+        <span>{{ app.name }}:</span>
+        {%- for link in app.links %}{% if link.href != site.app.chatgpt %}
+        <a href="{{ link.href }}">{{ link.text }}<span class="visually-hidden">, {{ app.name }}</span></a>
+        {%- endif %}{% endfor %}
+      </p>
+      {%- endfor %}
+    </div>
+  </section>
+
+  {#- What the apps are built on, for a developer: the player's name and what it does, with the
+      command that installs it. site.js gives the command a bar and a Copy button, as it does any
+      code block. -#}
+  <section class="band" id="player" aria-labelledby="player-heading">
+    <div class="wrap split">
+      <header class="band-head">
+        <h2 id="player-heading">Built on an open&#8209;source player</h2>
         <p>The apps play H5P with Missing Elements' player and tools, which you can host yourself.</p>
       </header>
-      <ul class="cards" role="list">
-        <li><article>
-          <h3><a href="{{ site.player.links[0].href }}">{{ site.player.name }}</a></h3>
-          <p class="card-tag"><code>{{ site.player.package }}</code></p>
-          <p>{{ site.player.description }}</p>
-          <footer class="links">
-            {%- for link in site.player.links %}
-            <a href="{{ link.href }}">{{ link.text }}<span class="visually-hidden">, {{ site.player.name }}</span></a>
-            {%- endfor %}
-          </footer>
-        </article></li>
-      </ul>
+      <article class="spec">
+        <h3><a href="{{ site.player.links[0].href }}">{{ site.player.name }}</a></h3>
+        <p>{{ site.player.description }}</p>
+        <pre class="language-bash" data-copy-name="the install command"><code>npm install {{ site.player.package }}</code></pre>
+        <footer class="links">
+          {%- for link in site.player.links %}
+          <a href="{{ link.href }}">{{ link.text }}<span class="visually-hidden">, {{ site.player.name }}</span></a>
+          {%- endfor %}
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  {#- The questions left, each a <details>: closed, its answer is still found by the browser's
+      search. Several can be open at once, to read one answer beside another. No heading inside a
+      <summary>: a screen reader reads it as a button and drops the heading. The answers are the
+      support page's, in short; the versions an H5P site needs are its too. Under them, for a
+      visitor who has tried the app, the way to its feedback form. The form is the app's server's
+      own page (worker/public/feedback/), which takes a message from no other page, so this is a
+      link to it and not a form here; ?from=home is mailed with the message, as the support
+      page's ?from=support is. -#}
+  <section class="band band-tint" id="faq" aria-labelledby="faq-heading">
+    <div class="wrap split">
+      <header class="band-head">
+        <h2 id="faq-heading">Before you ask</h2>
+        <p>What is not answered here is on the <a href="/support/">support page</a>, with how to reach us.</p>
+      </header>
+      <div class="faq-side">
+      <div class="faq">
+        <details>
+          <summary>Which chat apps does it work in?</summary>
+          <div class="faq-answer">
+            <p>It has played in ChatGPT, Claude and Grok. ChatGPT lists it: <a href="{{ site.app.chatgpt }}">add it from its page there</a>. Another chat app takes it as a connector, <a href="#connector">by its address</a>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Do I need Moodle or an H5P site?</summary>
+          <div class="faq-answer">
+            <p>Not to make an activity or to play it: both happen in your browser. To give it to learners, download the <code>.h5p</code> file and add it to Moodle or any other site that plays H5P.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Do I pay for anything?</summary>
+          <div class="faq-answer">
+            <p>Not to us: {{ site.app.name }} is free, and it needs no account. You need a chat app that takes connectors, and what that costs is the chat's own.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can I trust what the chat writes?</summary>
+          <div class="faq-answer">
+            <p>Check an activity before you use it with learners. The chat writes its questions and answers, and a chat can be wrong. Ask for a change, and a new card plays the changed activity.</p>
+          </div>
+        </details>
+        <details>
+          <summary>The chat shows no card. What now?</summary>
+          <div class="faq-answer">
+            <p>Ask the chat to show the activity again. If it hands you the activity's source, paste it on the <a href="{{ site.guides }}/h5p/build/">build page</a>, which builds and plays it in your browser. If the card says “The activity opens in a new tab”, choose “Open the activity”.</p>
+          </div>
+        </details>
+        <details>
+          <summary>My H5P site refuses the file. Why?</summary>
+          <div class="faq-answer">
+            <p>The activity is built with current H5P libraries, which need an up-to-date site: Moodle 4.5.11, 5.0.7, 5.1.4 or later, or the WordPress H5P plugin 1.17 or later. If the site says the file needs a newer H5P, update it, or ask whoever runs it to.</p>
+          </div>
+        </details>
+      </div>
+      <article class="tell">
+        <div class="tell-words">
+          <h3>Tried it? Tell us how it went</h3>
+          <p>The feedback form needs no account, and your email only if you want an answer.</p>
+        </div>
+        <a class="button button-large button-primary" href="{{ site.app.feedback }}?from=home">{{ icon("message") }} Give feedback</a>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  {#- The last screen: the first screen's two ways in again, for a visitor who read to the end, on
+      the logo's blue from edge to edge. Its colours are its own in both themes: white words on a
+      blue darker than the light theme's accent. -#}
+  <section class="band finale" aria-labelledby="finale-heading">
+    <div class="wrap">
+      <h2 id="finale-heading">Make your first activity</h2>
+      <p>Add {{ site.app.name }} to your chat and ask for a quiz. It is free, and there is no account to make.</p>
+      <p class="hero-actions">
+        <a class="button button-large" href="{{ site.app.chatgpt }}">{{ chatgptMark("icon") }} Add in ChatGPT</a>
+        <button class="button button-large button-ghost" type="button" data-copy="{{ site.app.url }}" hidden>
+          {{ icon("copy") }}
+          <span data-copy-state>Copy MCP URL</span>
+        </button>
+      </p>
     </div>
   </section>
 </main>

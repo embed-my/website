@@ -1,0 +1,18 @@
+<svg class="art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+  <rect class="a-panel" x="40" y="20" width="240" height="160" rx="10"/>
+  <rect class="a-screen" x="48" y="28" width="224" height="118" rx="6"/>
+  <circle class="a-hue" cx="212" cy="96" r="18"/>
+  <path class="a-on" d="M206.5 87.5v17l14.5-8.5Z"/>
+  <rect class="a-card" x="60" y="40" width="112" height="70" rx="8"/>
+  <rect class="a-ink" x="72" y="53" width="84" height="6" rx="3"/>
+  <rect class="a-soft" x="72" y="65" width="60" height="6" rx="3"/>
+  <rect class="a-hue" x="72" y="84" width="40" height="16" rx="8"/>
+  <rect class="a-on" x="82" y="89.5" width="20" height="5" rx="2.5"/>
+  <rect class="a-chip" x="118" y="84" width="40" height="16" rx="8"/>
+  <rect class="a-soft" x="128" y="89.5" width="20" height="5" rx="2.5"/>
+  <rect class="a-soft" x="58" y="160" width="204" height="5" rx="2.5"/>
+  <rect class="a-hue" x="58" y="160" width="74" height="5" rx="2.5"/>
+  <circle class="a-hue" cx="132" cy="162.5" r="6.5"/>
+  <circle class="a-knot" cx="132" cy="162.5" r="2.5"/>
+  <circle class="a-pin" cx="198" cy="162.5" r="5"/>
+</svg>
