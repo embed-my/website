@@ -67,14 +67,16 @@ description: Apps that make and play H5P activities with no H5P server, built on
       text names the chats whose card has played, and nothing a chat lacks. The dates stay here: the
       card played in ChatGPT, Claude and Grok on 2026-11-25 (Claude in the card itself 2026-12-02);
       Grok's free web plan added the connector on 2026-12-03; Gemini's free web app added it that day
-      and its call to play failed, under investigation, so it is not listed. -#}
+      and its call to play failed, under investigation, so it is not listed. ChatGPT lists the
+      app since 2026-12-10: its page there adds it, with no address to copy. -#}
   <section class="band band-tint" id="connector" aria-labelledby="connector-heading">
     <div class="wrap">
       <header class="band-head">
         <h2 id="connector-heading">Add the connector</h2>
         <p>
-          In your chat app's settings, add a connector (an MCP server: some chats call it a custom
-          connector or an app) with the address <code>{{ site.app.url }}</code>. There is no
+          In ChatGPT, add <a href="{{ site.app.chatgpt }}">{{ site.app.name }} from its page there</a>.
+          In another chat app's settings, add a connector (an MCP server: some chats call it a
+          custom connector or an app) with the address <code>{{ site.app.url }}</code>. There is no
           sign-in. Then ask for an activity. It has played in ChatGPT, Claude and Grok.
         </p>
       </header>
