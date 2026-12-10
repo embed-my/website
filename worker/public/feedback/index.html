@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>Feedback · EmbedMy Lesson</title>
+  <link rel="icon" href="/feedback/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/feedback/feedback.css">
+  <script type="module" src="/feedback/feedback.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://embed-my.org/"><img src="/feedback/logo.svg" alt="" width="32" height="32">Embed My</a>
+  </header>
+  <main>
+    <h1>Feedback on EmbedMy Lesson</h1>
+    <p class="lead">Tell us what worked and what did not. No account is needed.</p>
+    <!-- Sent to the Worker (src/feedback.mjs), which mails it and sends the browser on to sent/ or failed/. -->
+    <form action="/feedback/send" method="post">
+      <div class="field">
+        <label for="asked">What did you ask the chat for? <span class="optional">(optional)</span></label>
+        <input id="asked" name="asked" type="text" maxlength="300" autocomplete="off" aria-describedby="asked-hint">
+        <p class="hint" id="asked-hint">For example: a five-question quiz on the water cycle.</p>
+      </div>
+      <div class="field">
+        <label for="message">What happened, or what should be better?</label>
+        <textarea id="message" name="message" rows="6" maxlength="4000" required></textarea>
+      </div>
+      <div class="field">
+        <label for="email">Your email <span class="optional">(optional)</span></label>
+        <input id="email" name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="email-hint">
+        <p class="hint" id="email-hint">Only if you want an answer. We use it for nothing else.</p>
+      </div>
+      <!-- No person sees or reaches this field: a script that fills every field fills it, and is not mailed. -->
+      <div class="trap" aria-hidden="true">
+        <label for="topic">Leave this field empty</label>
+        <input id="topic" name="topic" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="from" value="">
+      <button type="submit">Send feedback</button>
+    </form>
+    <p class="note">Your message is mailed to us and kept in our mailbox; this server keeps no copy. Leave out other people's personal data.</p>
+  </main>
+  <footer>
+    <ul>
+      <li><a href="https://embed-my.org/support/">Support</a></li>
+      <li><a href="https://embed-my.org/privacy/#feedback">Privacy</a></li>
+      <li><a href="https://embed-my.org/">embed-my.org</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

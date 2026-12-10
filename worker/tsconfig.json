@@ -17,5 +17,5 @@
     // the app imports, with nothing deeper (a dependency's own JavaScript does not check strictly).
     "maxNodeModuleJsDepth": 2
   },
-  "include": ["src/**/*.mjs", "scripts/**/*.mjs", "tests/**/*.ts", "vitest.config.ts"]
+  "include": ["src/**/*.mjs", "src/**/*.d.ts", "scripts/**/*.mjs", "tests/**/*.ts", "vitest.config.ts"]
 }

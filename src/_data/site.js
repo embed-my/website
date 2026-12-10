@@ -11,11 +11,12 @@ export default {
   // Embed My is an organisation on GitHub, not a company: the person who runs it is the one the
   // privacy and terms pages name as responsible (the owner, 2026-11-24). No postal address.
   operator: "Oleksandr Shevchuk",
-  // The app, as the privacy, terms and support pages name it, and the address of its server
-  // (worker/): the connector a chat app adds at https://mcp.embed-my.org/mcp.
-  app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org", url: "https://mcp.embed-my.org/mcp", chatgpt },
+  // The app, as the privacy, terms and support pages name it, the address of its server
+  // (worker/): the connector a chat app adds at https://mcp.embed-my.org/mcp, and its feedback
+  // form, which that server serves and mails to `contact`.
+  app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org", url: "https://mcp.embed-my.org/mcp", feedback: "https://mcp.embed-my.org/feedback/", chatgpt },
   // When the privacy and terms pages last changed what they say: the date they show.
-  legalUpdated: "3 December 2026",
+  legalUpdated: "10 December 2026",
   // What the site is, in a line: under the name in the top bar.
   tagline: "Authoring learning activities",
   url: "https://embed-my.org",
