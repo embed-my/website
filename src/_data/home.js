@@ -31,7 +31,11 @@ export default {
       name: "Interactive Video",
       art: "video",
       hue: "violet",
-      text: "Your video, or one on YouTube or Vimeo, paused for questions at the times you give.",
+      // The chat is told the video's length and what it says: asked for a little-known YouTube
+      // video without them, Claude made nothing and asked for both (four chats in two models,
+      // 2026-12-11). The request below gives the length alone, which is enough for a clip the
+      // chat knows.
+      text: "Your video, or one on YouTube or Vimeo, paused for questions. The chat does not watch it, so say how long it is and what it says.",
       prompt: "Make an Interactive Video from https://www.youtube.com/watch?v=jNQXAC9IVRw, which is 19 seconds long, with two True/False questions inside it.",
     },
     {
