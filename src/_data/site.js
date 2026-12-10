@@ -19,8 +19,10 @@ export default {
   app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org", url: "https://mcp.embed-my.org/mcp", feedback: "https://mcp.embed-my.org/feedback/", chatgpt },
   // When the privacy page and the terms page each last changed what they say: the date they show.
   legalUpdated: { privacy: "10 December 2026", terms: "3 December 2026" },
-  // What the site is, in a line: under the name in the top bar.
-  tagline: "Authoring learning activities",
+  // What the site is, in a line: under the name in the top bar. It is the app's line in ChatGPT's
+  // listing (plugin/plugin.json, shortDescription), with "your AI" added for a reader who is not
+  // in a chat as they read it.
+  tagline: "Playable H5P lessons in your AI chat",
   url: "https://embed-my.org",
   github: "https://github.com/embed-my",
   // The organization's discussions on GitHub, open since 2026-12-10: questions and what people made.
@@ -40,7 +42,7 @@ export default {
       kind: "Connector for chat apps",
       description: "Describe a lesson in your chat app and get an H5P activity, from a quiz to a branching scenario: play it in the reply or in your browser, and download a .h5p file for Moodle or any other H5P site.",
       links: [
-        { text: "Add in ChatGPT", href: chatgpt },
+        { text: "Add to ChatGPT", href: chatgpt },
         { text: "Support", href: "/support/" },
         { text: "Privacy", href: "/privacy/" },
         { text: "Terms", href: "/terms/" },

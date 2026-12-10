@@ -1,4 +1,4 @@
-// What a chat writes for one activity, under "The chat writes less than a third": the two counts
+// What a chat writes for one activity, under "A shorter wait. Less of your chat limit used.": the two counts
 // on the build page (missing-elements.github.io/h5p/build/#cost, read 2026-12-11), made there on
 // its sample, a course presentation of six slides, as JSON on one line. A token is taken as four
 // characters, as there, and said to the nearest ten.
@@ -24,7 +24,7 @@ export default {
       name: "Question Set",
       art: "quiz",
       hue: "blue",
-      text: "A run of questions, one to a screen, with a score at the end.",
+      text: "A quiz: questions one to a screen, with a score at the end.",
       prompt: "Make a question set with five multiple choice questions about the water cycle.",
     },
     {
@@ -38,7 +38,7 @@ export default {
       name: "Course Presentation",
       art: "slides",
       hue: "amber",
-      text: "Slides of text and pictures with questions on them, and the score on a last slide.",
+      text: "Slides of text and pictures with questions on them, and a score on the last slide.",
       prompt: "Make a course presentation of three slides about the solar system: a title slide, a slide of facts, and a slide with one multiple choice question.",
     },
     {

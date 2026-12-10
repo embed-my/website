@@ -1,17 +1,26 @@
 # embed-my.org
 
-The site of Embed My, at <https://embed-my.org>: a hub for apps that make and play H5P activities
-with no H5P server, built on Missing Elements' open-source [player and tools](https://github.com/missing-elements/h5p-toolkit).
-The first app is **EmbedMy Lesson**, a connector (an MCP server) for chat apps: a chat adds
-`https://mcp.embed-my.org/mcp` in its settings, with no sign-in. Its card has played in ChatGPT,
-Claude and Grok (first seen 2026-11-25). This repository holds its pages and, in [`worker/`](worker/),
-its server.
+**EmbedMy Lesson** makes interactive H5P activities in an AI chat. Describe a lesson in ChatGPT,
+Claude or Grok, and the reply plays a quiz, an interactive video or another of 55 H5P content
+types, with a `.h5p` file to download for Moodle or any other H5P site. It is free, has no
+sign-in, and keeps nothing.
+
+- **In ChatGPT:** add it from [its page there](https://chatgpt.com/plugins/plugin_asdk_app_6b169c1925188191a988533a39b4f51e),
+  which lists it since 2026-12-10.
+- **In another chat app:** add it as a connector (an MCP server) by its address,
+  `https://mcp.embed-my.org/mcp`.
+- **See it first:** <https://embed-my.org> has a demo and requests to copy.
+
+This repository holds the site of Embed My, at <https://embed-my.org>, and, in [`worker/`](worker/),
+the app's server. Both are built on Missing Elements' open-source
+[H5P Toolkit](https://github.com/missing-elements/h5p-toolkit). The app's card has played in
+ChatGPT, Claude and Grok (first seen 2026-11-25).
 
 ## What it serves
 
 | Path | What it is | Source |
 | --- | --- | --- |
-| `/` | The apps and the player they are built on | [src/index.njk](src/index.njk); the lists are in [src/_data/site.js](src/_data/site.js) |
+| `/` | EmbedMy Lesson's landing page: what it makes, how to add it, and the toolkit it is built on | [src/index.njk](src/index.njk); the lists are in [src/_data/site.js](src/_data/site.js) |
 | `/h5p/play/` | Where the play page was: a link someone kept is sent on to the server's page, `https://mcp.embed-my.org/h5p/play/`, with what it carried. No page links to it | [src/h5p/play/](src/h5p/play/) |
 | `/privacy/`, `/terms/`, `/support/` | The privacy policy, the terms and the support page of the site and of EmbedMy Lesson, which OpenAI's listing asks for. Not legal advice: a lawyer is to confirm the policy and the terms before the app is submitted | [src/privacy/](src/privacy/), [src/terms/](src/terms/), [src/support/](src/support/) |
 
@@ -33,8 +42,10 @@ pnpm build      # Eleventy writes _site/
 ## How it is built and deployed
 
 - **Eleventy** writes the pages from `src/` into `_site/`, with `public/CNAME`, which keeps the
-  custom domain. They ship no framework: their one script is the theme toggle
-  ([src/assets/site.js](src/assets/site.js)).
+  custom domain. They ship no framework: one script of their own
+  ([src/assets/site.js](src/assets/site.js): the theme switch, the copy buttons and the button
+  that stops the moving list), and on the home page Video.js for the demo, bundled at build
+  ([eleventy.config.js](eleventy.config.js)).
 - A push to `main` deploys through [deploy.yml](.github/workflows/deploy.yml); a pull request is
   built by it too.
 - **The server** in `worker/` is deployed by hand: [worker/README.md](worker/README.md).

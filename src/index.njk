@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Embed My
+title: "AI H5P Generator for ChatGPT and Claude | EmbedMy Lesson"
 # No script but the site's: base.njk writes the policy first in <head>, and the color-scheme script
 # is added to script-src by its hash at build (eleventy.config.js). Styles written in the page are
 # allowed for the hero's player, Video.js, which styles its own parts so.
@@ -11,7 +11,8 @@ topbarLinks:
   - { href: "#how", text: "How it works" }
   - { href: "#apps", text: "Add it" }
   - { href: "#faq", text: "FAQ" }
-description: Apps that make and play H5P activities with no H5P server, built on an open-source toolkit. The first, EmbedMy Lesson, is a connector for chat apps that turns a lesson you describe into an activity you can play and download.
+# What a search result shows under the title: 155 characters at most, or it is cut.
+description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interactive video or any of 55 H5P content types, with a .h5p file for Moodle. Free, no account."
 ---
 {#- The page's icons, drawn in the page as the theme switch's are, since the policy loads no image
     but the site's (a mask from a data: address is an image to it). Each is painted in the words'
@@ -46,27 +47,31 @@ description: Apps that make and play H5P activities with no H5P server, built on
   <section class="hero" aria-labelledby="page-title">
     <div class="wrap hero-grid">
       <div class="hero-words">
-        <h1 id="page-title">H5P activities, made and played with no H5P server</h1>
+        <h1 id="page-title">Create interactive H5P activities in ChatGPT or Claude</h1>
         <p class="lead">
-          Apps that turn what you describe into an interactive activity, in any of
-          <a href="{{ home.types.href }}">{{ home.types.count }}&nbsp;H5P content types</a>, built and
-          played in your browser, with a <code>.h5p</code> file for Moodle or any other H5P site.
-          Free, with no account, and nothing you make is kept by us.
+          {{ site.app.name }} is a free, open-source app for ChatGPT, Claude and other AI chats.
+          Describe a lesson and get a quiz, an interactive video or any of
+          <a href="{{ home.types.href }}">{{ home.types.count }}&nbsp;H5P content types</a>, playing
+          right in the reply, with a <code>.h5p</code> file for Moodle or any other H5P site.
+          No account, and we keep nothing you make.
         </p>
         {#- In the first screen, the two ways to add the app: its page in ChatGPT, and the connector's
             address to copy for another chat. Their icons are drawn in the page as the theme switch's
             are, since the policy loads no image but the site's. The copy button shows only where
-            site.js finds a clipboard to write to; without it, the address is under "Add it to your chat". -#}
+            site.js finds a clipboard to write to; without it, the address is under "Add it to ChatGPT,
+            Claude or another AI chat", where the line under the buttons sends someone whose chat is not
+            ChatGPT. -#}
         <p class="hero-actions">
           <a class="button button-primary button-large" href="{{ site.app.chatgpt }}">
             {{ chatgptMark() }}
-            Add in ChatGPT
+            Add to ChatGPT
           </a>
           <button class="button button-large" type="button" data-copy="{{ site.app.url }}" hidden>
             {{ icon("copy", "hero-icon") }}
             <span data-copy-state>Copy MCP URL</span>
           </button>
         </p>
+        <p class="hero-note">Using Claude or Grok? <a href="#connector">Add it as a connector</a>.</p>
       </div>
       {#- The demo, a recording of EmbedMy Lesson in a chat, in Video.js's player (the script at the
           page's foot). Nothing of the video is fetched before it is played: the poster is its frame
@@ -103,7 +108,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
         <div class="maker-words">
           <header class="band-head">
             <h2 id="activities-heading">What you can make</h2>
-            <p>Ask for a content type by name, or describe the lesson and let the chat choose. Each request here made the activity under it.</p>
+            <p>Quizzes, interactive videos, presentations, branching scenarios and more. Ask for a content type by name, or describe the lesson and let the chat choose. Each request here made the activity under it.</p>
           </header>
           <fieldset class="picks">
             <legend class="visually-hidden">Choose a content type to see a request that makes one</legend>
@@ -147,7 +152,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
           link under them is to H5P's own page, which shows what each type is. -#}
       <div class="more-types" data-ticker>
         <div class="more-head">
-          <h3 id="more-types-heading">It knows {{ home.types.count }} H5P content types. Among the others:</h3>
+          <h3 id="more-types-heading">It knows {{ home.types.count }} H5P content types. Some of the others:</h3>
           <button class="button ticker-toggle" type="button" data-ticker-toggle hidden>
             {{ icon("pause", "icon ticker-pause") }}{{ icon("play", "icon ticker-play") }}
             <span data-ticker-state>Pause</span><span class="visually-hidden"> the moving list</span>
@@ -179,22 +184,22 @@ description: Apps that make and play H5P activities with no H5P server, built on
   <section class="band band-tint" id="how" aria-labelledby="how-heading">
     <div class="wrap">
       <header class="band-head">
-        <h2 id="how-heading">Three steps, all in your chat</h2>
-        <p>There is no H5P server to set up and nothing to install: the chat writes the activity, and your browser builds and plays it.</p>
+        <h2 id="how-heading">How it works: three steps, all in your chat</h2>
+        <p>No H5P server to set up and nothing to install. Your AI chat writes the activity, and your browser builds and plays it.</p>
       </header>
       <ol class="rail" role="list">
         <li>
           <h3>Add it to your chat</h3>
-          <p>In ChatGPT, from its page there. In another chat app, as a connector, by its address. There is no sign-in.</p>
+          <p>In ChatGPT, add it from its listing. In Claude, Grok or another chat app, add it as a connector by its address. No sign-in either way.</p>
           <p><a class="more-link" href="#apps">How to add it {{ icon("arrow") }}</a></p>
         </li>
         <li>
           <h3>Describe the lesson</h3>
-          <p>Give a topic, a text of your own, a document or a video, and say which activity you want from it.</p>
+          <p>Give it a topic, your own text, a PDF or a video, and say which activity you want. Not sure which? Let the chat choose.</p>
         </li>
         <li>
           <h3>Play it, then take it with you</h3>
-          <p>The activity plays in the reply. Ask for a change, or download its <code>.h5p</code> file for Moodle or any other H5P site.</p>
+          <p>The activity plays right in the reply. Ask for changes until it is right, then download its <code>.h5p</code> file for Moodle, WordPress or any other H5P site.</p>
         </li>
       </ol>
     </div>
@@ -203,7 +208,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
   {#- The numbers: what a chat writes for one activity, as the build page counted it on its sample
       (home.js `cost`), on the same band as the three steps, whose second it measures. One figure
       leads, the share the chat does not write, and two bars from one edge say what it is a share
-      of. Each bar has its name over it and its count in words at its end, so nothing is said by
+      of. The title says what that is worth to the person waiting, and the figure under it is why. Each bar has its name over it and its count in words at its end, so nothing is said by
       colour or by length alone, and a screen reader reads a list of two names and two counts.
       The bars are drawn from the counts. Under them two more counts, laid out as the ledger is:
       the quiz's are the build page's, and the notes' are the sizes of h5p-author 1.4.3's
@@ -211,8 +216,8 @@ description: Apps that make and play H5P activities with no H5P server, built on
   <section class="band band-tint numbers" id="numbers" aria-labelledby="numbers-heading">
     <div class="wrap">
       <header class="band-head">
-        <h2 id="numbers-heading"><span class="line">The chat writes less than a third.</span> <span class="line">The build writes the rest.</span></h2>
-        <p>A chat counts its work in tokens, about four characters each. Asked plainly for an H5P activity, it writes every setting and button text that H5P's editor saves. With {{ site.app.name }} it writes only what an author knows, and the build in your browser writes the rest: a shorter wait, and less of your chat's limit used.</p>
+        <h2 id="numbers-heading"><span class="line">A shorter wait.</span> <span class="line">Less of your chat limit used.</span></h2>
+        <p>An AI chat counts its work in tokens, about four characters each. Asked plainly for an H5P activity, it has to write every setting and button label that H5P's editor saves. With {{ site.app.name }} it writes only the lesson itself, and the build in your browser adds the rest.</p>
       </header>
       <figure class="tally">
         <p class="tally-lead"><strong>{{ home.cost.built }}%</strong> <span>of an activity is written by the build, not by the chat</span></p>
@@ -232,7 +237,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
           <dd>1,000 to 1,800 tokens of source. Written out as H5P stores it, the same quiz is about 3,470.</dd>
         </div>
         <div>
-          <dt>What it reads first</dt>
+          <dt>What the chat reads first</dt>
           <dd>To write a content type by hand, a chat first reads how H5P builds it: 3,900 to 9,500 tokens. The app's notes on a type are 200 to 3,100.</dd>
         </div>
       </dl>
@@ -263,7 +268,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
         </div>
         <div>
           <dt>What you keep</dt>
-          <dd>A <code>.h5p</code> file, for Moodle, for WordPress or for any other site that plays H5P.</dd>
+          <dd>A standard <code>.h5p</code> file, for Moodle, WordPress or any other site that plays H5P.</dd>
         </div>
         <div>
           <dt>How you change it</dt>
@@ -271,7 +276,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
         </div>
         <div>
           <dt>What it costs</dt>
-          <dd>Nothing. It is open source, under the MIT license, with no account, no cookies and no advertising.</dd>
+          <dd>Nothing. It is open source, under the MIT License, with no account, no cookies and no advertising.</dd>
         </div>
       </dl>
       {#- Beside the list where there is room, the title drawn: a request said in a chat, the
@@ -293,19 +298,19 @@ description: Apps that make and play H5P activities with no H5P server, built on
   <section class="band band-tint" id="apps" aria-labelledby="apps-heading">
     <div class="wrap">
       <header class="band-head">
-        <h2 id="apps-heading">Add it to your chat</h2>
-        <p>{{ site.app.name }} is a connector for chat apps, with no sign-in. It has played in ChatGPT, Claude and Grok.</p>
+        <h2 id="apps-heading">Add it to ChatGPT, Claude or another AI chat</h2>
+        <p>{{ site.app.name }} is a connector for AI chat apps, with no sign-in. It works in ChatGPT, Claude and Grok.</p>
       </header>
       <div class="ways">
         <article class="way">
           <h3>In ChatGPT</h3>
-          <p>{{ site.app.name }} is listed in ChatGPT. Add it from its page there: there is no address to copy.</p>
+          <p>{{ site.app.name }} is listed in ChatGPT. Open its page there and add it: there is no address to copy.</p>
           <p class="way-action">
-            <a class="button button-solid button-large" href="{{ site.app.chatgpt }}">{{ chatgptMark("icon") }} Add in ChatGPT</a>
+            <a class="button button-solid button-large" href="{{ site.app.chatgpt }}">{{ chatgptMark("icon") }} Add to ChatGPT</a>
           </p>
         </article>
         <article class="way" id="connector">
-          <h3>In another chat app</h3>
+          <h3>In Claude, Grok or another chat app</h3>
           <p>In the chat's settings, add a connector (an MCP server: some chats call it a custom connector or an app) with this address.</p>
           <p class="way-action address">
             <code>{{ site.app.url }}</code>
@@ -316,11 +321,11 @@ description: Apps that make and play H5P activities with no H5P server, built on
           </p>
         </article>
       </div>
-      <h3 class="reach-head">Then ask for an activity. The reply holds it in one of three ways.</h3>
+      <h3 class="reach-head">Then ask for an activity. How it reaches you depends on your chat app.</h3>
       <dl class="ledger">
         <div>
           <dt>A card in the reply</dt>
-          <dd>The chat's reply plays the activity in a card, and its <code>.h5p</code> downloads from there.</dd>
+          <dd>The reply shows a card that plays the activity, with a button that downloads its <code>.h5p</code> file.</dd>
         </div>
         <div>
           <dt>A card that opens a new tab</dt>
@@ -389,33 +394,33 @@ description: Apps that make and play H5P activities with no H5P server, built on
   <section class="band band-tint" id="faq" aria-labelledby="faq-heading">
     <div class="wrap split">
       <header class="band-head">
-        <h2 id="faq-heading">Before you ask</h2>
-        <p>What is not answered here is on the <a href="/support/">support page</a>, with how to reach us.</p>
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <p>More answers, and how to reach us, are on the <a href="/support/">support page</a>.</p>
       </header>
       <div class="faq-side">
       <div class="faq">
         <details>
-          <summary>Which chat apps does it work in?</summary>
+          <summary>Does it work in ChatGPT, Claude and other AI chats?</summary>
           <div class="faq-answer">
-            <p>It has played in ChatGPT, Claude and Grok. ChatGPT lists it: <a href="{{ site.app.chatgpt }}">add it from its page there</a>. Another chat app takes it as a connector, <a href="#connector">by its address</a>.</p>
+            <p>Yes. It works in ChatGPT, Claude and Grok. ChatGPT lists it, so you <a href="{{ site.app.chatgpt }}">add it from its page there</a>. Another chat app takes it as a connector, <a href="#connector">by its address</a>.</p>
           </div>
         </details>
         <details>
-          <summary>Do I need Moodle or an H5P site?</summary>
+          <summary>Do I need Moodle or an H5P site to make an activity?</summary>
           <div class="faq-answer">
-            <p>Not to make an activity or to play it: both happen in your browser. To give it to learners, download the <code>.h5p</code> file and add it to Moodle or any other site that plays H5P.</p>
+            <p>No. An activity is made and played in your browser. To give it to learners, download the <code>.h5p</code> file and add it to Moodle or any other site that plays H5P.</p>
           </div>
         </details>
         <details>
-          <summary>Do I pay for anything?</summary>
+          <summary>Is {{ site.app.name }} free?</summary>
           <div class="faq-answer">
-            <p>Not to us: {{ site.app.name }} is free, and it needs no account. You need a chat app that takes connectors, and what that costs is the chat's own.</p>
+            <p>Yes. It is free and open source, and it needs no account. You do need a chat app that takes connectors, and what that costs is the chat app's own.</p>
           </div>
         </details>
         <details>
-          <summary>Can I trust what the chat writes?</summary>
+          <summary>How accurate is what the AI writes?</summary>
           <div class="faq-answer">
-            <p>Check an activity before you use it with learners. The chat writes its questions and answers, and a chat can be wrong. Ask for a change, and a new card plays the changed activity.</p>
+            <p>Check every activity before you use it with learners. The chat writes its questions and answers, and an AI chat can be wrong. Ask for a change, and a new card plays the changed activity.</p>
           </div>
         </details>
         <details>
@@ -425,7 +430,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
           </div>
         </details>
         <details>
-          <summary>My H5P site refuses the file. Why?</summary>
+          <summary>Why does my Moodle or WordPress site refuse the file?</summary>
           <div class="faq-answer">
             <p>The activity is built with current H5P libraries, which need an up-to-date site: Moodle 4.5.11, 5.0.7, 5.1.4 or later, or the WordPress H5P plugin 1.17 or later. If the site says the file needs a newer H5P, update it, or ask whoever runs it to.</p>
           </div>
@@ -451,10 +456,10 @@ description: Apps that make and play H5P activities with no H5P server, built on
     <span class="deco fin-cards">{{ piece("cards", "blue") }}</span>
     <span class="deco fin-check">{{ piece("check", "blue") }}</span>
     <div class="wrap">
-      <h2 id="finale-heading">Make your first activity</h2>
-      <p>Add {{ site.app.name }} to your chat and ask for a quiz. It is free, and there is no account to make.</p>
+      <h2 id="finale-heading">Make your first H5P activity</h2>
+      <p>Add {{ site.app.name }} to your AI chat and ask for a quiz. It is free, with no account to create.</p>
       <p class="hero-actions">
-        <a class="button button-large" href="{{ site.app.chatgpt }}">{{ chatgptMark("icon") }} Add in ChatGPT</a>
+        <a class="button button-large" href="{{ site.app.chatgpt }}">{{ chatgptMark("icon") }} Add to ChatGPT</a>
         <button class="button button-large button-ghost" type="button" data-copy="{{ site.app.url }}" hidden>
           {{ icon("copy") }}
           <span data-copy-state>Copy MCP URL</span>
