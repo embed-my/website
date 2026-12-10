@@ -29,8 +29,8 @@ deployed again.
   `/.well-known/openai-apps-challenge`: put it at `public/.well-known/openai-apps-challenge`, as
   plain text, and deploy.
 - **It writes no log of a call and has nowhere to keep one.** `observability.enabled` is `false`,
-  which switches off Workers Logs; no store is bound to it, and the form's message is mailed on,
-  not kept; it has one address, no `workers.dev`
+  which switches off Workers Logs; no store is bound to it, and the form's message is mailed on: the
+  Worker keeps no copy; it has one address, no `workers.dev`
   name and no preview addresses. What Cloudflare counts for any Worker, the requests, their
   statuses, the CPU time, is outside that setting: the privacy page says so.
 - **The feedback form is its own pages and one address.** `public/feedback/` holds the form and its
@@ -38,8 +38,8 @@ deployed again.
   ([`src/feedback.mjs`](src/feedback.mjs)), then sends the browser on to `sent/` or `failed/`. The
   mail goes through the domain's Email Routing, from `feedback@embed-my.org` to the one mailbox
   `wrangler.jsonc` binds, which has to be a verified destination address of the account. A field no
-  person sees stops a script that fills every field, and a limit of five a minute for one
-  Cloudflare location keeps the mailbox from a flood. `public/h5p/host.json` names the form to the
+  person sees stops a script that fills every field, and a limit of about five a minute for
+  one Cloudflare location, which counts loosely, keeps the mailbox from a flood. `public/h5p/host.json` names the form to the
   play page, which links it once the pinned h5p-mcp-app is a release that reads that file
   (h5p-toolkit#390).
 - **Tested in the Workers runtime.** `tests/worker.test.ts` has wrangler bundle the Worker and start

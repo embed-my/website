@@ -197,7 +197,7 @@ describe('the feedback form beside it', () => {
     expect([answer.status, answer.headers.get('location')]).toEqual([303, '/feedback/sent/'])
     expect((await send({ message: 'm' }, 'https://other.example')).status).toBe(403)
     expect((await at('/feedback/send')).status).toBe(405)
-    // Five a minute: of six more, the last is not mailed.
+    // Five a minute, which the runtime here counts exactly: of six more, the last is not mailed.
     const pages: Array<string | null> = []
     for (let count = 0; count < 6; count++) pages.push((await send({ message: `Message ${count}` })).headers.get('location'))
     expect(pages.at(0)).toBe('/feedback/sent/')

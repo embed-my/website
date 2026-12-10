@@ -9,10 +9,12 @@ if (form) {
   addEventListener('pageshow', () => { send.disabled = false })
 }
 
-// The way back from a refusal is the browser's own, which keeps what was written; the link's
-// address, a fresh form, is for a page opened by itself.
+// The way back from a refusal is the browser's own, which keeps what was written. Only where the
+// form is the page before: opened by itself, the link goes to a fresh form.
 document.querySelector('[data-back]')?.addEventListener('click', (event) => {
-  if (history.length < 2) return
+  if (!URL.canParse(document.referrer)) return
+  const before = new URL(document.referrer)
+  if (before.origin !== location.origin || before.pathname !== '/feedback/') return
   event.preventDefault()
   history.back()
 })

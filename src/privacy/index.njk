@@ -23,7 +23,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <p class="lead">
       What this site and our app, used from your chat app, receive, what they keep, and who else takes part.
     </p>
-    <p class="legal-date">Updated {{ site.legalUpdated }}</p>
+    <p class="legal-date">Updated {{ site.legalUpdated.privacy }}</p>
   </header>
 
   <section aria-labelledby="short">
@@ -104,7 +104,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
   <section aria-labelledby="feedback">
     <h2 id="feedback">The feedback form</h2>
     <p>
-      The form at {{ site.app.server }}/feedback/ sends what you write in it to our server: your
+      The form at {{ site.app.feedback | replace("https://", "") }} sends what you write in it to our server: your
       message, what you asked the chat for and your email address, where you give them, and which
       of our pages linked you to the form. The activity you played is not sent with it. Your
       browser asks Cloudflare for the form's page, so Cloudflare sees your IP address.

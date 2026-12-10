@@ -14,8 +14,8 @@ const FAILED = '/feedback/failed/'
 const LONGEST = { asked: 300, message: 4000, email: 254 }
 /** The most a form may weigh: its fields at their longest, in the writing a form encodes largest. */
 const BODY = 65536
-/** An address safe as a header's value: nothing that ends a line or opens another address. */
-const ADDRESS = /^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+$/i
+/** An address as mail writes one, safe as a header's value: a name of 64 at most, its dots between words. */
+const ADDRESS = /^(?=[^@]{1,64}@)[\w!#$%&'*+/=?^`{|}~-]+(?:\.[\w!#$%&'*+/=?^`{|}~-]+)*@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+$/i
 /** Where the link to the form was pressed, as its pages name themselves: `play`, `support`. */
 const PLACE = /^[a-z\d-]{1,20}$/
 
@@ -105,11 +105,11 @@ export async function receive(request, mail) {
   if (field('topic')) return on(SENT)
   const [asked, message, email] = [line(field('asked')), lines(field('message')), line(field('email'))]
   if (!message || message.length > LONGEST.message || asked.length > LONGEST.asked || email.length > LONGEST.email) return on(FAILED)
-  if (!(await mail.allowed())) return on(FAILED)
   try {
+    if (!(await mail.allowed())) return on(FAILED)
     await mail.send(compose({ asked, message, email, place: PLACE.test(field('from')) ? field('from') : '' }, { name: mail.name, from: mail.from, to: mail.to, id: crypto.randomUUID(), date: new Date() }))
   } catch (error) {
-    // To `wrangler tail` only, as logs are off, and the mail service's own words: nothing of the message.
+    // To `wrangler tail` only, as logs are off, and the service's own words: nothing of the message.
     console.error('Feedback could not be mailed:', error instanceof Error ? error.message : error)
     return on(FAILED)
   }

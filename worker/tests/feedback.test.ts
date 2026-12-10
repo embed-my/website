@@ -11,7 +11,7 @@ const SITE = 'https://mcp.embed-my.org'
 const MAIL = { name: 'Some App', from: 'feedback@embed-my.org', to: 'us@mailbox.example' }
 
 /** A form as a browser sends it from the site's own page, and what the answer mailed. */
-async function sent(fields: Record<string, string>, { headers = {}, allowed = true, fails = false }: { headers?: Record<string, string>, allowed?: boolean, fails?: boolean } = {}) {
+async function sent(fields: Record<string, string>, { headers = {}, allowed = true, fails = false, uncounted = false }: { headers?: Record<string, string>, allowed?: boolean, fails?: boolean, uncounted?: boolean } = {}) {
   const body = new URLSearchParams(fields).toString()
   const mails: string[] = []
   let asked = 0
@@ -21,7 +21,10 @@ async function sent(fields: Record<string, string>, { headers = {}, allowed = tr
       if (fails) throw new Error('the mail service is down')
       mails.push(raw)
     },
-    allowed: async () => (asked++, allowed)
+    allowed: async () => {
+      if (uncounted) throw new Error('the limit is down')
+      return (asked++, allowed)
+    }
   })
   return { status: answer.status, page: answer.headers.get('location'), mails, asked }
 }
@@ -61,7 +64,7 @@ describe('the feedback form', () => {
     expect(text).toContain('Answer to: a@b.example Bcc: all@list.example')
     expect(text).toContain('Came from: (not said)')
     // An address with a name, or two of them, is no address to answer.
-    for (const email of ['Teacher <t@school.example>', 't@school.example, u@school.example', 'teacher@localhost']) expect(read(compose({ asked: '', message: 'm', email, place: '' }, { ...MAIL, id: 'id', date: new Date(0) })).headers['reply-to']).toBeUndefined()
+    for (const email of ['Teacher <t@school.example>', 't@school.example, u@school.example', 'teacher@localhost', '.t@school.example', 't..t@school.example', 't.@school.example', `${'t'.repeat(65)}@school.example`]) expect(read(compose({ asked: '', message: 'm', email, place: '' }, { ...MAIL, id: 'id', date: new Date(0) })).headers['reply-to']).toBeUndefined()
   })
 
   it('takes a message of the form\'s longest, whose line ends a browser sends as two characters', async () => {
@@ -79,7 +82,9 @@ describe('the feedback form', () => {
     // The field no person sees, filled: answered as a person is, and not counted against the limit.
     expect(await sent({ message: 'Buy now', topic: 'offers' })).toMatchObject({ status: 303, page: '/feedback/sent/', mails: [], asked: 0 })
     expect(await sent({ message: 'm' }, { allowed: false })).toMatchObject({ page: '/feedback/failed/', mails: [], asked: 1 })
+    // A service that fails, the mail's or the limit's, is a message not sent, and said so.
     expect(await sent({ message: 'm' }, { fails: true })).toMatchObject({ status: 303, page: '/feedback/failed/', mails: [] })
+    expect(await sent({ message: 'm' }, { uncounted: true })).toMatchObject({ status: 303, page: '/feedback/failed/', mails: [] })
   })
 
   it('takes only the form on its own site, sent as a form of a form\'s size', async () => {

@@ -15,8 +15,8 @@ export default {
   // (worker/): the connector a chat app adds at https://mcp.embed-my.org/mcp, and its feedback
   // form, which that server serves and mails to `contact`.
   app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org", url: "https://mcp.embed-my.org/mcp", feedback: "https://mcp.embed-my.org/feedback/", chatgpt },
-  // When the privacy and terms pages last changed what they say: the date they show.
-  legalUpdated: "10 December 2026",
+  // When the privacy page and the terms page each last changed what they say: the date they show.
+  legalUpdated: { privacy: "10 December 2026", terms: "3 December 2026" },
   // What the site is, in a line: under the name in the top bar.
   tagline: "Authoring learning activities",
   url: "https://embed-my.org",
