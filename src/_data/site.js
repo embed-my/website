@@ -20,6 +20,8 @@ export default {
   tagline: "Authoring learning activities",
   url: "https://embed-my.org",
   github: "https://github.com/embed-my",
+  // The organization's discussions on GitHub, open since 2026-12-10: questions and what people made.
+  discussions: "https://github.com/orgs/embed-my/discussions",
   // Where to give to the project's development: the footer.
   support: "https://donatello.to/OleksandrShevchuk",
   // Where the guides and the h5p-author skill stay: missing-elements.github.io.
