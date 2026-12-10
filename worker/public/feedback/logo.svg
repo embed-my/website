@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bf" gradientUnits="userSpaceOnUse" x1="182" y1="52" x2="44" y2="191"><stop offset="0" stop-color="#7cdfea"/><stop offset="1" stop-color="#5f94dc"/></linearGradient>
+    <linearGradient id="bs" gradientUnits="userSpaceOnUse" x1="182" y1="52" x2="44" y2="191"><stop offset="0" stop-color="#46a2c7"/><stop offset="1" stop-color="#125dab"/></linearGradient>
+    <linearGradient id="gf" gradientUnits="userSpaceOnUse" x1="356" y1="52" x2="200" y2="191"><stop offset="0" stop-color="#a9ec9c"/><stop offset="1" stop-color="#62b9aa"/></linearGradient>
+    <linearGradient id="gs" gradientUnits="userSpaceOnUse" x1="356" y1="52" x2="200" y2="191"><stop offset="0" stop-color="#66bb8c"/><stop offset="1" stop-color="#3a8796"/></linearGradient>
+    <linearGradient id="of" gradientUnits="userSpaceOnUse" x1="44" y1="209" x2="200" y2="351"><stop offset="0" stop-color="#ffd060"/><stop offset="1" stop-color="#f28b6d"/></linearGradient>
+    <linearGradient id="pf" gradientUnits="userSpaceOnUse" x1="356" y1="209" x2="218" y2="351"><stop offset="0" stop-color="#e18bd6"/><stop offset="1" stop-color="#937fe2"/></linearGradient>
+    <linearGradient id="ar" gradientUnits="userSpaceOnUse" x1="0" y1="145" x2="0" y2="234"><stop offset="0" stop-color="#3f8c95"/><stop offset="1" stop-color="#3a749f"/></linearGradient>
+    <clipPath id="tab"><rect x="191" y="60" width="50" height="70"/></clipPath>
+  </defs>
+  <g stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M200 140.5V233M176.5 209.5 200 233 223.5 209.5" fill="none" stroke="url(#ar)"/>
+    <path d="M205 51.5L341.5 51.5A15 15 0 0 1 356.5 66.5L356.5 186.5A5 5 0 0 1 351.5 191.5L330.5 191.5A1.5 1.5 0 0 0 329 193L329 215.75A17.25 17.25 0 0 1 311.75 233L311.75 233A17.25 17.25 0 0 1 294.5 215.75L294.5 193A1.5 1.5 0 0 0 293 191.5L272.5 191.5A5 5 0 0 1 267.5 186.5L267.5 142A1.5 1.5 0 0 0 266 140.5L201.5 140.5A1.5 1.5 0 0 1 200 139L200 56.5A5 5 0 0 1 205 51.5Z" fill="url(#gf)" stroke="url(#gs)"/>
+    <path d="M244.5 96H303.5A8 8 0 0 1 311.5 104V214.5" fill="none" stroke="url(#gs)" stroke-width="9"/>
+    <path d="M59 51.5L181 51.5A1.5 1.5 0 0 1 182.5 53L182.5 76A1.5 1.5 0 0 0 184 77.5L205.5 77.5A18 18 0 0 1 223.5 95.5L223.5 95.5A18 18 0 0 1 205.5 113.5L184 113.5A1.5 1.5 0 0 0 182.5 115L182.5 135.5A5 5 0 0 1 177.5 140.5L134 140.5A1.5 1.5 0 0 0 132.5 142L132.5 186.5A5 5 0 0 1 127.5 191.5L49 191.5A5 5 0 0 1 44 186.5L44 66.5A15 15 0 0 1 59 51.5Z" fill="url(#bf)" stroke="url(#bs)"/>
+    <path d="M59 51.5L181 51.5A1.5 1.5 0 0 1 182.5 53L182.5 76A1.5 1.5 0 0 0 184 77.5L205.5 77.5A18 18 0 0 1 223.5 95.5L223.5 95.5A18 18 0 0 1 205.5 113.5L184 113.5A1.5 1.5 0 0 0 182.5 115L182.5 135.5A5 5 0 0 1 177.5 140.5L134 140.5A1.5 1.5 0 0 0 132.5 142L132.5 186.5A5 5 0 0 1 127.5 191.5L49 191.5A5 5 0 0 1 44 186.5L44 66.5A15 15 0 0 1 59 51.5Z" fill="none" stroke="#2b76b1" clip-path="url(#tab)"/>
+    <path d="M206.5 96H98A10 10 0 0 0 88 106V147.5" fill="none" stroke="#2b76b1" stroke-width="9"/>
+    <path d="M48.5 209L69.5 209A1.5 1.5 0 0 0 71 207.5L71 187A17.5 17.5 0 0 1 88.5 169.5L88.5 169.5A17.5 17.5 0 0 1 106 187L106 207.5A1.5 1.5 0 0 0 107.5 209L127.5 209A5 5 0 0 1 132.5 214L132.5 260.5A1.5 1.5 0 0 0 134 262L195.5 262A5 5 0 0 1 200.5 267L200.5 346.5A5 5 0 0 1 195.5 351.5L58.5 351.5A15 15 0 0 1 43.5 336.5L43.5 214A5 5 0 0 1 48.5 209Z" fill="url(#of)" stroke="#cc7636"/>
+    <path d="M88 186.5V297.5A10 10 0 0 0 98 307.5H155.5" fill="none" stroke="#cc7636" stroke-width="9"/>
+    <path d="M273 209L293 209A1.5 1.5 0 0 1 294.5 210.5L294.5 215.75A17.25 17.25 0 0 0 311.75 233L311.75 233A17.25 17.25 0 0 0 329 215.75L329 210.5A1.5 1.5 0 0 1 330.5 209L351 209A5 5 0 0 1 356 214L356 336.5A15 15 0 0 1 341 351.5L223.5 351.5A5 5 0 0 1 218.5 346.5L218.5 325.5A1.5 1.5 0 0 0 217 324L193.5 324A16.5 16.5 0 0 1 177 307.5L177 307.5A16.5 16.5 0 0 1 193.5 291L217 291A1.5 1.5 0 0 0 218.5 289.5L218.5 267A5 5 0 0 1 223.5 262L266.5 262A1.5 1.5 0 0 0 268 260.5L268 214A5 5 0 0 1 273 209Z" fill="url(#pf)" stroke="#7847a0"/>
+    <path d="M194.5 307.5H302.5A10 10 0 0 0 312.5 297.5V251.5" fill="none" stroke="#7847a0" stroke-width="9"/>
+  </g>
+</svg>

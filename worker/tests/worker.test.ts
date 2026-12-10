@@ -3,7 +3,8 @@ import { resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { unstable_readConfig, unstable_startWorker } from 'wrangler'
 import { createApp } from '@missing-elements/h5p-mcp-app'
-import { OPTIONS } from '../src/options.mjs'
+import site from '../../src/_data/site.js'
+import { FEEDBACK, OPTIONS } from '../src/options.mjs'
 
 /**
  * The Worker as Cloudflare runs it, bundled by wrangler and asked over HTTP in the Workers runtime:
@@ -41,7 +42,8 @@ async function ask(asked: Asked, method: string, params: unknown = {}, url = 'ht
 }
 
 beforeAll(async () => {
-  worker = await unstable_startWorker({ config: CONFIG, dev: { server: { hostname: '127.0.0.1', port: 0 }, inspector: false, logLevel: 'error', watch: false } })
+  // Nothing of a run is kept on disk: the form's limit would count an earlier run's messages.
+  worker = await unstable_startWorker({ config: CONFIG, dev: { server: { hostname: '127.0.0.1', port: 0 }, inspector: false, logLevel: 'error', watch: false, persist: false } })
   await worker.ready
   const origin = await worker.url
   hosted = (request) => fetch(new Request(new URL(new URL(request.url).pathname, origin), request))
@@ -159,5 +161,53 @@ describe('the app server as a Worker', () => {
       const bound = (config as unknown as Record<string, unknown>)[store]
       expect(Array.isArray(bound) ? bound : Object.values((bound ?? {}) as object).flat(), store).toHaveLength(0)
     }
+  })
+})
+
+describe('the feedback form beside it', () => {
+  const at = (path: string, init?: RequestInit) => hosted(new Request(`https://host.example${path}`, { redirect: 'manual', ...init }))
+  /** The form as a browser sends it from the form's own page: the Worker here is asked at DEV's origin. */
+  const send = (fields: Record<string, string>, origin = new URL(DEV).origin) => at('/feedback/send', { method: 'POST', headers: { origin, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fields).toString() })
+
+  it('serves the form and its two answers, with their own files and no other', async () => {
+    const page = await at('/feedback/')
+    expect(page.status).toBe(200)
+    expect(page.headers.get('content-security-policy')).toBe("default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+    const html = await page.text()
+    expect(html).toContain('<form action="/feedback/send" method="post">')
+    // The pages are files, so the app's name is written out in them: the same the server gives.
+    expect(html).toContain(`<h1>Feedback on ${OPTIONS.title}</h1>`)
+    for (const path of ['/feedback/', '/feedback/sent/', '/feedback/failed/']) expect(await (await at(path)).text(), path).toMatch(new RegExp(`<title>[^<]+ · ${OPTIONS.title}</title>`))
+    const named = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(([, address]) => address)
+    for (const address of named.filter((address) => address.startsWith('/'))) expect((await at(address)).status, address).toBe(200)
+    expect(named.filter((address) => !address.startsWith('/')).every((address) => address.startsWith(`${site.url}/`))).toBe(true)
+    // A message that could not be sent is sent on to the address the site gives.
+    expect(await (await at('/feedback/failed/')).text()).toContain(`href="mailto:${site.contact}"`)
+  })
+
+  it('names the form to the play page, which links it', async () => {
+    const { feedback } = await (await at('/h5p/host.json')).json() as { feedback: string }
+    expect(feedback).toBe('/feedback/?from=play')
+    expect((await at(new URL(feedback, 'https://host.example').pathname)).status).toBe(200)
+  })
+
+  it('mails a message to the one mailbox the config binds, and sends the browser on', async () => {
+    // The local runtime holds the mail to the binding's address, and to a mail's form.
+    const answer = await send({ asked: 'A quiz', message: 'The second question had no picture.', email: 'teacher@school.example', from: 'play' })
+    expect([answer.status, answer.headers.get('location')]).toEqual([303, '/feedback/sent/'])
+    expect((await send({ message: 'm' }, 'https://other.example')).status).toBe(403)
+    expect((await at('/feedback/send')).status).toBe(405)
+    // Five a minute, which the runtime here counts exactly: of six more, the last is not mailed.
+    const pages: Array<string | null> = []
+    for (let count = 0; count < 6; count++) pages.push((await send({ message: `Message ${count}` })).headers.get('location'))
+    expect(pages.at(0)).toBe('/feedback/sent/')
+    expect(pages.at(-1)).toBe('/feedback/failed/')
+  })
+
+  it('is bound to the site\'s own mailbox and to a limit, and to no store', () => {
+    const config = unstable_readConfig({ config: CONFIG })
+    expect(FEEDBACK.to).toBe(site.contact)
+    expect(config.send_email).toEqual([{ name: 'MAIL', destination_address: FEEDBACK.to }])
+    expect(config.ratelimits).toEqual([{ name: 'FEEDBACK_LIMIT', namespace_id: '1001', simple: { limit: 5, period: 60 } }])
   })
 })

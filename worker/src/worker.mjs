@@ -1,11 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { createApp } from '@missing-elements/h5p-mcp-app'
 import mcp from '@missing-elements/h5p-mcp-app/package.json' with { type: 'json' }
-import { OPTIONS } from './options.mjs'
+import { EmailMessage } from 'cloudflare:email'
+import { receive, SEND } from './feedback.mjs'
+import { FEEDBACK, OPTIONS } from './options.mjs'
 
 /**
  * The app server of `@missing-elements/h5p-mcp-app` as a Worker: its files ride in under `/bundle`,
- * and its pages are served beside it as static assets, which never reach this code.
+ * and its pages are served beside it as static assets, which never reach this code. Beside it, the
+ * feedback form's one address, which mails what a visitor wrote (`feedback.mjs`).
  */
 
 /** Where a Worker's modules are files. */
@@ -17,9 +20,20 @@ let app
 export default {
   /**
    * @param {Request} request
+   * @param {{ MAIL: { send(message: EmailMessage): Promise<unknown> }, FEEDBACK_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> } }} env
    * @returns {Promise<Response>}
    */
-  async fetch(request) {
+  async fetch(request, env) {
+    // The form's message, before the server is started: it needs none of what the server carries.
+    if (new URL(request.url).pathname === SEND) {
+      return receive(request, {
+        ...FEEDBACK,
+        name: OPTIONS.title,
+        send: (raw) => env.MAIL.send(new EmailMessage(FEEDBACK.from, FEEDBACK.to, raw)),
+        // One count for every sender: it is the mailbox that is kept from a flood.
+        allowed: async () => (await env.FEEDBACK_LIMIT.limit({ key: 'feedback' })).success
+      })
+    }
     let server
     try {
       // Started by the first call and kept while the Worker lives. One that failed to start is

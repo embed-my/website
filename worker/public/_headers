@@ -8,3 +8,8 @@
 # The domain check's token, as plain text: a file with no extension is sent with no type.
 /.well-known/openai-apps-challenge
   Content-Type: text/plain; charset=utf-8
+# The feedback form's pages: their own files and no other, sent to this address only, in no frame.
+/feedback/*
+  Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Referrer-Policy: same-origin
+  X-Content-Type-Options: nosniff

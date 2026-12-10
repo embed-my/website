@@ -1,0 +1,91 @@
+/* The site's colours and type (embed-my.org's site.css), so the form reads as one of its pages. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --border: #c9d0d9;
+  --text: #15171c;
+  --muted: #5b6370;
+  --accent: #2d69ed;
+  --control: #7a8494;
+  --wrong: #b4232a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1114;
+    --border: #363d47;
+    --text: #e8eaee;
+    --muted: #98a1ae;
+    --accent: #7aa2ff;
+    --control: #6b7482;
+    --wrong: #ff8f8f;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* One column, the width a line of the form reads well at. */
+.top, main, footer { padding-inline: max(1rem, (100% - 40rem) / 2); }
+.top { padding-block: 1rem; border-block-end: 1px solid var(--border); }
+.brand { display: inline-flex; align-items: center; gap: 0.625rem; color: var(--text); font-weight: 600; text-decoration: none; }
+.brand:hover { text-decoration: underline; }
+
+main { padding-block: 2.5rem 3.5rem; }
+h1 { margin: 0; font-size: clamp(1.75rem, 1.2rem + 3vw, 2.25rem); line-height: 1.25; text-wrap: balance; }
+p { margin: 0 0 1rem; }
+.lead { margin: 0.5rem 0 2rem; color: var(--muted); font-size: 1.125rem; }
+
+/* A label sits closer to its own field than to the field before it. */
+.field { display: grid; gap: 0.25rem; margin-block-end: 1.5rem; }
+label { font-weight: 600; }
+.optional { color: var(--muted); font-weight: 400; }
+.hint { margin: 0; color: var(--muted); font-size: 0.875rem; }
+
+/* 16px at least: a phone zooms the page in on a smaller field. */
+input, textarea {
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+textarea { display: block; resize: vertical; }
+/* Marked once the visitor has left the field or pressed Send, not while it is still empty. */
+:is(input, textarea):user-invalid { border-color: var(--wrong); box-shadow: 0 0 0 1px var(--wrong); }
+
+button {
+  min-block-size: 3rem;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: color-mix(in oklab, var(--accent) 85%, var(--text)); }
+button:disabled { opacity: 0.6; cursor: progress; }
+
+/* Out of sight and out of the page's flow, yet a field a script still finds. */
+.trap { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.note { margin: 2rem 0 0; color: var(--muted); font-size: 0.875rem; }
+
+footer { padding-block: 1.5rem 2.5rem; border-block-start: 1px solid var(--border); font-size: 0.875rem; }
+footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
