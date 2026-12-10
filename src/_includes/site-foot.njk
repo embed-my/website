@@ -1,5 +1,5 @@
 {#- The foot of every page: what the site is, beside where else to go, in columns: the apps and the
-    player (site.js), the guides, and where the source is. Under them what the page says of itself
+    toolkit they are built on (site.js), the guides, and where the source is. Under them what the page says of itself
     where it says something (`footNote`, captured before the include with
     {% set footNote %}…{% endset %}), the notice H5P's name needs, and where to fix the page: its
     source here, and the issues of what it is about (`footIssues`, else this site's). -#}
@@ -24,9 +24,9 @@
           </ul>
         </div>
         <div>
-          <h2>The player</h2>
+          <h2>The toolkit</h2>
           <ul role="list">
-            {%- for link in site.player.links %}
+            {%- for link in site.toolkit.links %}
             <li><a href="{{ link.href }}">{{ link.text }}</a></li>
             {%- endfor %}
           </ul>

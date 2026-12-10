@@ -1,5 +1,19 @@
+// What a chat writes for one activity, under "The chat writes less than a third": the two counts
+// on the build page (missing-elements.github.io/h5p/build/#cost, read 2026-12-11), made there on
+// its sample, a course presentation of six slides, as JSON on one line. A token is taken as four
+// characters, as there, and said to the nearest ten.
+const written = [
+  { name: "Asked plainly", characters: 22701 },
+  { name: "With EmbedMy Lesson", characters: 6907, ours: true },
+].map((row) => ({ ...row, tokens: Math.round(row.characters / 40) * 10 }));
+const most = Math.max(...written.map((row) => row.tokens));
+
 // The home page's own lists.
 export default {
+  // How many H5P content types the app knows, as its listing says (plugin/plugin.json), and
+  // h5p.org's page of them, which says what each does: in the first screen and over the names
+  // under "What you can make".
+  types: { count: 55, href: "https://h5p.org/content-types-and-applications" },
   // What EmbedMy Lesson makes, under "What you can make": six of its content types, each with a
   // request that makes one, what it is in a line, and the drawing of its card
   // (_includes/art/<art>.svg) in one of the logo's four colours (`hue`: site.css's --hue-*). The
@@ -49,6 +63,18 @@ export default {
       prompt: "Make a fill in the blanks exercise from this text: Plants make glucose from carbon dioxide and water, using light. The process is called photosynthesis and happens in the chloroplasts.",
     },
   ],
+  // The counts as the page shows them: each row's bar is as long as its tokens are of the larger
+  // count (`share`, of 1), and `built` is the part of the larger that the chat does not write,
+  // in percent.
+  cost: {
+    rows: written.map((row) => ({
+      ...row,
+      shown: row.tokens.toLocaleString("en-US"),
+      charactersShown: row.characters.toLocaleString("en-US"),
+      share: Number((row.tokens / most).toFixed(4)),
+    })),
+    built: Math.round((1 - Math.min(...written.map((row) => row.characters)) / Math.max(...written.map((row) => row.characters))) * 100),
+  },
   // More of the content types it knows, by H5P's own names for them
   // (h5p.org/content-types-and-applications, read 2026-12-10): each has a reference in h5p-author
   // (references/types), which the app's server carries.

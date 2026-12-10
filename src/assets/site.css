@@ -1372,6 +1372,84 @@ html[data-standalone] .play { padding: 1rem; }
   .art { --raised: Canvas; --surface: Canvas; --border: CanvasText; --text: CanvasText; --control: CanvasText; --hue: Highlight; }
 }
 
+/* The graphic pieces (_includes/pieces.njk) and the drawings made of them: flat shapes from what
+   an activity shows, a ticked answer, a pair of cards, an answer's row, a hotspot. They are
+   painted brighter than --hue-*, which is dark enough for a word: a piece is a filled shape and
+   carries no text, so its colour is the logo's own in the light theme and the hue's in the dark
+   one. --on-paint draws on a filled piece. A piece is decoration: it takes no click and stands
+   outside the page's flow. */
+:root {
+  --paint-blue: var(--accent);
+  --paint-teal: light-dark(#1ea896, #5fd4c4);
+  --paint-amber: light-dark(#f2a738, #f5b85c);
+  --paint-violet: light-dark(#8c6cf0, #c0a6ff);
+  --on-paint: light-dark(#ffffff, #0f1114);
+}
+.paint-blue { --paint: var(--paint-blue); }
+.paint-teal { --paint: var(--paint-teal); }
+.paint-amber { --paint: var(--paint-amber); }
+.paint-violet { --paint: var(--paint-violet); }
+:is(.paint-blue, .paint-teal, .paint-amber, .paint-violet) { --paint-soft: color-mix(in oklab, var(--paint) 26%, var(--raised)); }
+.deco { position: absolute; display: block; pointer-events: none; }
+.piece { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+.p-fill { fill: var(--paint); }
+.p-soft { fill: var(--paint-soft); }
+.p-pick { fill: var(--paint-soft); stroke: var(--paint); stroke-width: 1.5; }
+.p-ring { fill: none; stroke: var(--paint-soft); stroke-width: 14; }
+.p-on-fill { fill: var(--on-paint); }
+.p-on { fill: none; stroke: var(--on-paint); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.p-on.p-thin { stroke-width: 4; }
+.p-on.p-fine { stroke-width: 2; }
+.p-on.p-solid { fill: var(--on-paint); stroke-width: 5; }
+/* Forced colors leave a drawing's own colours as they are: the pieces take the system's. */
+@media (forced-colors: active) {
+  :is(.paint-blue, .paint-teal, .paint-amber, .paint-violet) { --paint: CanvasText; --paint-soft: GrayText; --on-paint: Canvas; }
+}
+
+/* The hero's two pieces, at the demo's corners and sized by its width: the cards behind its lower
+   corner, where the player's controls are, and the ticked answer over its upper one, where there
+   are none. What reaches past the page's edge on a narrow screen is cut there, not scrolled to. */
+.hero { overflow-x: clip; }
+.hero-video { position: relative; container-type: inline-size; }
+.hero-video video-player { position: relative; z-index: 1; display: block; }
+.hero-cards { z-index: 0; inset-block-end: 0; inset-inline-start: 0; inline-size: clamp(5.5rem, 25cqi, 10rem); translate: -36% 30%; rotate: 8deg; scale: -1 1; }
+/* Behind the demo a card's lines would show as stubs at its edge: the cards are plain there. */
+.hero-cards .p-on-fill { display: none; }
+.hero-check { z-index: 2; inset-block-start: 0; inset-inline-end: 0; inline-size: clamp(2.75rem, 12cqi, 5rem); translate: 30% -40%; }
+
+/* "Made in a chat, yours to keep", drawn beside its list where the row holds both: a request, the
+   activity it made and the file. Under that width the list stands alone. */
+.kept { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+.kept-side { display: none; }
+@media (width >= 68rem) {
+  .kept { grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem); align-items: center; }
+  .kept-side { display: block; }
+}
+
+/* The toolkit's four parts as four tiles, one lifted as a piece being put in: under the title
+   where the section has two columns, and not shown where it has one. */
+.parts-art { display: none; }
+@media (width >= 62rem) {
+  .parts-art { display: block; inline-size: min(100%, 13.5rem); block-size: auto; margin-block-start: 2.75rem; overflow: visible; }
+}
+
+/* The last band's pieces, in white on its blue and faint enough to leave its words their
+   contrast where one passes behind them: white is 6.2:1 on the band and 4.8:1 over one piece
+   (computed). A hotspot and an answer's row at one side, cards and a ticked answer at the other.
+   Where two pieces lie one on another it is 3.9:1, so the row and the cards show only where the
+   band is wide enough to keep them clear of its words; narrower, the two at its corners stay. */
+.finale { position: relative; overflow: clip; }
+.finale .wrap { position: relative; z-index: 1; }
+.finale .piece { --paint: rgb(255 255 255 / 12%); --paint-soft: rgb(255 255 255 / 7%); --on-paint: #2457d6; }
+.fin-hotspot { inset-block-start: 0; inset-inline-start: 0; inline-size: clamp(9rem, 19vw, 17rem); translate: -22% -34%; }
+.fin-option { inset-block-end: 14%; inset-inline-start: 6%; inline-size: clamp(9rem, 15vw, 14rem); rotate: -12deg; }
+.fin-cards { inset-block-start: 8%; inset-inline-end: 7%; inline-size: clamp(7rem, 12vw, 11rem); rotate: 8deg; }
+.fin-check { inset-block-end: 0; inset-inline-end: 0; inline-size: clamp(7rem, 13vw, 12rem); translate: 24% 34%; }
+@media (width < 64rem) {
+  .fin-option, .fin-cards { display: none; }
+  .fin-hotspot { translate: -32% -44%; }
+}
+
 /* More of the content types, by name, each after a dot in one of the four colours. Standing still
    they are a list that wraps, every name in view: so they are without the script, where motion is
    asked to be reduced, on paper, and once the button has stopped them. The dot is a border, which
@@ -1462,6 +1540,37 @@ html[data-standalone] .play { padding: 1rem; }
   .rail > li:not(:last-child)::after { inset-block: calc(1.125rem - 1px) auto; inset-inline: 3rem calc(0.75rem - var(--rail-gap)); border-inline-start: 0; border-block-start: 2px solid var(--border); }
 }
 
+/* The numbers, on the band of the three steps, which it follows without a second band's space
+   over it. In a panel: the one large figure, in the page's own face and ink, and beside it, under
+   it where it is narrow, two bars from one edge, each as long as its count is of the larger. A
+   bar is thin, square where it starts and rounded where it ends, and its count stands at that
+   end in the text's ink, not the bar's. The app's bar is the accent and the other grey, each 3:1
+   or more on the panel; forced colors give them the system's two. */
+.numbers { padding-block-start: 0; }
+/* Its title is two sentences, each kept on a line of its own where one fits. */
+.numbers h2 .line { display: inline-block; }
+.tally { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem clamp(2rem, 5vw, 4.5rem); margin: 0; padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--border); border-radius: 16px; background: var(--raised); }
+@media (width >= 52rem) {
+  .tally { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; }
+  .tally figcaption { grid-column: 1 / -1; }
+}
+.tally-lead { display: grid; gap: 0.75rem; margin: 0; }
+.tally-lead strong { font-size: clamp(3.75rem, 2.5rem + 5vw, 6rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.04em; }
+.tally-lead span { max-inline-size: 17rem; color: var(--muted); font-size: 1.0625rem; line-height: 1.4; text-wrap: balance; }
+.bars { display: grid; gap: 1.25rem; margin: 0; }
+.bars dt { margin-block-end: 0.45rem; font-weight: 600; }
+.bars dd { display: flex; align-items: center; gap: 0.75rem; margin: 0; }
+/* The count's words keep their room at the bar's end: the longest bar is the row less that room. */
+.bar { flex: none; inline-size: max(0.5rem, (100% - 10.5rem) * var(--share)); block-size: 1rem; border-radius: 0 4px 4px 0; background: var(--control); }
+.bar-ours .bar { background: var(--accent); }
+.bar-count { font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
+.tally figcaption { color: var(--muted); font-size: 0.875rem; text-wrap: pretty; }
+.numbers .ledger { margin-block-start: clamp(1.5rem, 3vw, 2.5rem); border-block-start: 0; }
+@media (forced-colors: active) {
+  .bar { background: CanvasText; }
+  .bar-ours .bar { background: Highlight; }
+}
+
 /* A list of names and what each means, a row each under a rule: the name beside its text where
    there is room for both, over it where not. Why this way, and how a reply holds the activity. */
 .ledger { max-inline-size: 64rem; margin: 0; border-block-start: 1px solid var(--border); }
@@ -1487,7 +1596,7 @@ html[data-standalone] .play { padding: 1rem; }
 .reach-head { margin: clamp(2.5rem, 5vw, 4rem) 0 1.25rem; font-size: 1.1875rem; }
 .app-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 1.5rem 0 0; color: var(--muted); font-size: 0.875rem; }
 
-/* A section of two columns, its title beside what it holds, where there is room: the player and
+/* A section of two columns, its title beside what it holds, where there is room: the toolkit and
    the questions. */
 .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); }
 @media (width >= 62rem) {
@@ -1495,15 +1604,23 @@ html[data-standalone] .play { padding: 1rem; }
 }
 .split .band-head { margin-block-end: 0; }
 
-/* The player: its name, what it does, the command that installs it and where it is. */
-.spec { display: flex; flex-direction: column; gap: 0.75rem; padding: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--border); border-radius: 16px; background: var(--raised); }
+/* The toolkit: its name, what it does, the parts the app runs on and the ask for a star. The
+   card is a size container: a part's name stands beside what it does where the card is wide
+   enough, whatever the window's width, and over it where it is not. */
+.spec { container-type: inline-size; display: flex; flex-direction: column; gap: 0.75rem; padding: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--border); border-radius: 16px; background: var(--raised); }
 .spec h3 { margin: 0; font-size: 1.25rem; }
-.spec p { margin: 0; color: var(--muted); }
-.spec :is(.code, pre[class*="language-"]:not(.code > pre)) { margin: 0.25rem 0; }
-/* The command wraps where it does not fit, as a phone's width: a line that scrolled would need a
-   focus of its own to be read with the keyboard. */
-.spec pre[class*="language-"] { background: var(--surface); font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.spec .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.875rem; }
+.spec h4 { margin: 0.5rem 0 0; font-size: 0.9375rem; }
+.spec p { margin: 0; color: var(--muted); text-wrap: pretty; }
+.parts { margin: 0; border-block-start: 1px solid var(--border); }
+.parts > div { display: grid; gap: 0.15rem 1.5rem; padding-block: 0.75rem; border-block-end: 1px solid var(--border); }
+.parts dt { font-family: var(--mono); font-size: 0.875rem; font-weight: 600; line-height: 1.7; }
+.parts dd { margin: 0; color: var(--muted); text-wrap: pretty; }
+@container (width >= 30rem) {
+  .parts > div { grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; }
+}
+/* The ask: its words beside its button, which drops under them where the two do not fit. */
+.spec-star { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-block-start: 0.5rem; }
+.spec-star p { flex: 1 1 14rem; color: var(--text); }
 
 /* The questions: a row each under a rule, its arrow before its words, where the eye and a
    magnifier find the two together. The arrow is two borders, turned: down when the answer shows. */

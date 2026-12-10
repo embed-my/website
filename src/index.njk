@@ -11,7 +11,7 @@ topbarLinks:
   - { href: "#how", text: "How it works" }
   - { href: "#apps", text: "Add it" }
   - { href: "#faq", text: "FAQ" }
-description: Apps that make and play H5P activities with no H5P server, built on an open-source player. The first, EmbedMy Lesson, is a connector for chat apps that turns a lesson you describe into an activity you can play and download.
+description: Apps that make and play H5P activities with no H5P server, built on an open-source toolkit. The first, EmbedMy Lesson, is a connector for chat apps that turns a lesson you describe into an activity you can play and download.
 ---
 {#- The page's icons, drawn in the page as the theme switch's are, since the policy loads no image
     but the site's (a mask from a data: address is an image to it). Each is painted in the words'
@@ -26,10 +26,12 @@ description: Apps that make and play H5P activities with no H5P server, built on
   {%- elif name == "arrow" %}<path d="M5 12h14M13 6l6 6-6 6"/>
   {%- elif name == "pause" %}<path d="M9 5v14M15 5v14"/>
   {%- elif name == "play" %}<path d="M8 5l11 7-11 7z"/>
+  {%- elif name == "star" %}<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>
   {%- elif name == "message" %}<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
   {%- endif %}
 </svg>
 {%- endmacro -%}
+{%- from "pieces.njk" import piece -%}
 {% include "topbar.njk" %}
 
 {#- The home page, EmbedMy Lesson's landing page: the promise and the demo, then in the order a
@@ -46,9 +48,10 @@ description: Apps that make and play H5P activities with no H5P server, built on
       <div class="hero-words">
         <h1 id="page-title">H5P activities, made and played with no H5P server</h1>
         <p class="lead">
-          Apps that turn what you describe into an interactive H5P activity, built and played in
-          your browser, with a <code>.h5p</code> file for Moodle or any other H5P site. Free, with
-          no account, and nothing you make is kept by us.
+          Apps that turn what you describe into an interactive activity, in any of
+          <a href="{{ home.types.href }}">{{ home.types.count }}&nbsp;H5P content types</a>, built and
+          played in your browser, with a <code>.h5p</code> file for Moodle or any other H5P site.
+          Free, with no account, and nothing you make is kept by us.
         </p>
         {#- In the first screen, the two ways to add the app: its page in ChatGPT, and the connector's
             address to copy for another chat. Their icons are drawn in the page as the theme switch's
@@ -72,6 +75,10 @@ description: Apps that make and play H5P activities with no H5P server, built on
           controls are for a browser that runs no script, which Firefox and Safari do not give it
           unasked; the script takes them off. -#}
       <div class="hero-video">
+        {#- Two pieces at the demo's corners (pieces.njk): a pair of cards behind its lower corner,
+            and a ticked answer over its upper one, where the player shows no control. -#}
+        <span class="deco hero-cards">{{ piece("cards", "violet") }}</span>
+        <span class="deco hero-check">{{ piece("check", "amber") }}</span>
         <video-player poster="/demo/EmbedMy_Lesson_Demo.webp">
           <video-skin>
             <video src="/demo/EmbedMy_Lesson_Demo_1.mp4" poster="/demo/EmbedMy_Lesson_Demo.webp" preload="none" playsinline controls width="2464" height="1794" aria-label="EmbedMy Lesson demo: activities made and played in a chat"><a href="/demo/EmbedMy_Lesson_Demo_1.mp4">Watch the EmbedMy Lesson demo</a></video>
@@ -88,8 +95,8 @@ description: Apps that make and play H5P activities with no H5P server, built on
       exchange of the one checked, by :has(), and shows all six, one under another, to a browser
       without it. Each exchange has a button that copies its request, named for its type, since
       a screen reader may list the six apart from their exchanges; the buttons show only where
-      site.js finds a clipboard. Under it, more of the types by name. 55 is the count the app's
-      listing gives (plugin/plugin.json). -#}
+      site.js finds a clipboard. Under it, more of the types by name. Their count, here and in
+      the first screen, is home.js's. -#}
   <section class="band" id="activities" aria-labelledby="activities-heading">
     <div class="wrap">
       <div class="maker">
@@ -138,7 +145,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
           link under them is to H5P's own page, which shows what each type is. -#}
       <div class="more-types" data-ticker>
         <div class="more-head">
-          <h3 id="more-types-heading">It knows 55 H5P content types. Among the others:</h3>
+          <h3 id="more-types-heading">It knows {{ home.types.count }} H5P content types. Among the others:</h3>
           <button class="button ticker-toggle" type="button" data-ticker-toggle hidden>
             {{ icon("pause", "icon ticker-pause") }}{{ icon("play", "icon ticker-play") }}
             <span data-ticker-state>Pause</span><span class="visually-hidden"> the moving list</span>
@@ -160,7 +167,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
           </div>
           {%- endfor %}
         </div>
-        <p class="more-ref"><a class="more-link" href="https://h5p.org/content-types-and-applications">What each content type does, on h5p.org {{ icon("arrow") }}</a></p>
+        <p class="more-ref"><a class="more-link" href="{{ home.types.href }}">What each content type does, on h5p.org {{ icon("arrow") }}</a></p>
       </div>
     </div>
   </section>
@@ -191,6 +198,45 @@ description: Apps that make and play H5P activities with no H5P server, built on
     </div>
   </section>
 
+  {#- The numbers: what a chat writes for one activity, as the build page counted it on its sample
+      (home.js `cost`), on the same band as the three steps, whose second it measures. One figure
+      leads, the share the chat does not write, and two bars from one edge say what it is a share
+      of. Each bar has its name over it and its count in words at its end, so nothing is said by
+      colour or by length alone, and a screen reader reads a list of two names and two counts.
+      The bars are drawn from the counts. Under them two more counts, laid out as the ledger is:
+      the quiz's are the build page's, and the notes' are the sizes of h5p-author 1.4.3's
+      references/types, which the app's server hands a chat (208 to 3,136 tokens, 2026-12-11). -#}
+  <section class="band band-tint numbers" id="numbers" aria-labelledby="numbers-heading">
+    <div class="wrap">
+      <header class="band-head">
+        <h2 id="numbers-heading"><span class="line">The chat writes less than a third.</span> <span class="line">The build writes the rest.</span></h2>
+        <p>A chat counts its work in tokens, about four characters each. Asked plainly for an H5P activity, it writes every setting and button text that H5P's editor saves. With {{ site.app.name }} it writes only what an author knows, and the build in your browser writes the rest: a shorter wait, and less of your chat's limit used.</p>
+      </header>
+      <figure class="tally">
+        <p class="tally-lead"><strong>{{ home.cost.built }}%</strong> <span>of an activity is written by the build, not by the chat</span></p>
+        <dl class="bars">
+          {%- for row in home.cost.rows %}
+          <div{% if row.ours %} class="bar-ours"{% endif %}>
+            <dt>{{ row.name }}</dt>
+            <dd><span class="bar" style="--share: {{ row.share }}"></span><span class="bar-count">about {{ row.shown }} tokens</span></dd>
+          </div>
+          {%- endfor %}
+        </dl>
+        <figcaption>What a chat writes for one course presentation of six slides: {{ home.cost.rows[1].charactersShown }} characters of its source, against {{ home.cost.rows[0].charactersShown }} of the files H5P stores. <a href="{{ site.guides }}/h5p/build/#cost">How it was counted</a></figcaption>
+      </figure>
+      <dl class="ledger">
+        <div>
+          <dt>A quiz of five questions</dt>
+          <dd>1,000 to 1,800 tokens of source. Written out as H5P stores it, the same quiz is about 3,470.</dd>
+        </div>
+        <div>
+          <dt>What it reads first</dt>
+          <dd>To write a content type by hand, a chat first reads how H5P builds it: 3,900 to 9,500 tokens. The app's notes on a type are 200 to 3,100.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
   {#- Why this way, as a visitor would ask it: a question in a few words, and its answer beside
       it. What it says of files and the server is the privacy page's, in short. -#}
   <section class="band" id="why" aria-labelledby="why-heading">
@@ -199,6 +245,7 @@ description: Apps that make and play H5P activities with no H5P server, built on
         <h2 id="why-heading">Made in a chat, yours to keep</h2>
         <p>An H5P activity used to need an H5P site to make it on. This one needs a sentence.</p>
       </header>
+      <div class="kept">
       <dl class="ledger">
         <div>
           <dt>What you start from</dt>
@@ -225,6 +272,10 @@ description: Apps that make and play H5P activities with no H5P server, built on
           <dd>Nothing. It is open source, under the MIT license, with no account, no cookies and no advertising.</dd>
         </div>
       </dl>
+      {#- Beside the list where there is room, the title drawn: a request said in a chat, the
+          activity it made, and the file that is kept. -#}
+      <div class="kept-side">{% include "art/kept.svg" %}</div>
+      </div>
     </div>
   </section>
 
@@ -291,23 +342,35 @@ description: Apps that make and play H5P activities with no H5P server, built on
     </div>
   </section>
 
-  {#- What the apps are built on, for a developer: the player's name and what it does, with the
-      command that installs it. site.js gives the command a bar and a Copy button, as it does any
-      code block. -#}
-  <section class="band" id="player" aria-labelledby="player-heading">
+  {#- What the apps are built on, for a developer: Missing Elements' H5P Toolkit, of which the
+      player is one part. The card names the toolkit, then the parts this app runs on (site.js),
+      each a link to its folder in the repository, then what else is in it, and last the ask for
+      a star, after what there is to star. The number of stars is not shown: this page loads
+      nothing from GitHub, and a number written here would be out of date. The button goes where
+      the card's title goes, so its name says more than "it" to someone who hears it alone. -#}
+  <section class="band" id="toolkit" aria-labelledby="toolkit-heading">
     <div class="wrap split">
       <header class="band-head">
-        <h2 id="player-heading">Built on an open&#8209;source player</h2>
-        <p>The apps play H5P with Missing Elements' player and tools, which you can host yourself.</p>
+        <h2 id="toolkit-heading">Built on an open&#8209;source toolkit</h2>
+        <p>The apps are put together from Missing Elements' {{ site.toolkit.name }}. The player is one part of it, and you can host every part yourself.</p>
+        {% include "art/parts.svg" %}
       </header>
       <article class="spec">
-        <h3><a href="{{ site.player.links[0].href }}">{{ site.player.name }}</a></h3>
-        <p>{{ site.player.description }}</p>
-        <pre class="language-bash" data-copy-name="the install command"><code>npm install {{ site.player.package }}</code></pre>
-        <footer class="links">
-          {%- for link in site.player.links %}
-          <a href="{{ link.href }}">{{ link.text }}<span class="visually-hidden">, {{ site.player.name }}</span></a>
+        <h3><a href="{{ site.toolkit.href }}">{{ site.toolkit.name }}</a></h3>
+        <p>{{ site.toolkit.description }}</p>
+        <h4>What {{ site.app.name }} runs on</h4>
+        <dl class="parts">
+          {%- for part in site.toolkit.parts %}
+          <div>
+            <dt><a href="{{ site.toolkit.href }}/tree/main/packages/{{ part.folder }}">{{ part.name }}</a></dt>
+            <dd>{{ part.does }}{% if part.demo %} <a href="{{ part.demo }}">Try its demo</a>{% endif %}</dd>
+          </div>
           {%- endfor %}
+        </dl>
+        <p>{{ site.toolkit.more }}</p>
+        <footer class="spec-star">
+          <p>Useful to you? A star on GitHub helps others find it.</p>
+          <a class="button button-large button-primary" href="{{ site.toolkit.href }}">{{ icon("star") }} Star it on GitHub<span class="visually-hidden">: {{ site.toolkit.name }}</span></a>
         </footer>
       </article>
     </div>
@@ -381,6 +444,10 @@ description: Apps that make and play H5P activities with no H5P server, built on
       the logo's blue from edge to edge. Its colours are its own in both themes: white words on a
       blue darker than the light theme's accent. -#}
   <section class="band finale" aria-labelledby="finale-heading">
+    <span class="deco fin-hotspot">{{ piece("hotspot", "blue") }}</span>
+    <span class="deco fin-option">{{ piece("option", "blue") }}</span>
+    <span class="deco fin-cards">{{ piece("cards", "blue") }}</span>
+    <span class="deco fin-check">{{ piece("check", "blue") }}</span>
     <div class="wrap">
       <h2 id="finale-heading">Make your first activity</h2>
       <p>Add {{ site.app.name }} to your chat and ask for a quiz. It is free, and there is no account to make.</p>

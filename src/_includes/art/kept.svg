@@ -1,0 +1,33 @@
+<svg class="art kept-art" viewBox="0 0 300 424" aria-hidden="true" focusable="false">
+  <path class="a-link" d="M190 88v8c0 12-40 6-40 18v6"/>
+  <path class="a-link" d="M150 296v26"/>
+  <g class="paint-blue">
+    <rect class="p-soft" x="72" y="8" width="220" height="76" rx="18"/>
+    <rect class="a-ink" x="92" y="30" width="150" height="8" rx="4"/>
+    <rect class="a-soft" x="92" y="48" width="104" height="8" rx="4"/>
+  </g>
+  <rect class="a-panel" x="20" y="124" width="260" height="172" rx="14"/>
+  <rect class="a-ink" x="40" y="144" width="118" height="9" rx="4.5"/>
+  <rect class="a-row" x="40" y="168" width="220" height="26" rx="8"/>
+  <circle class="a-ring" cx="56" cy="181" r="6"/>
+  <rect class="a-soft" x="72" y="177.5" width="112" height="7" rx="3.5"/>
+  <g class="paint-teal">
+    <rect class="p-pick" x="40" y="200" width="220" height="26" rx="8"/>
+    <circle class="p-fill" cx="56" cy="213" r="7"/>
+    <path class="p-on p-fine" d="m52.800 213.200 2.300 2.300 4.300-4.800"/>
+    <rect class="a-ink" x="72" y="209.5" width="138" height="7" rx="3.5"/>
+  </g>
+  <rect class="a-row" x="40" y="232" width="220" height="26" rx="8"/>
+  <circle class="a-ring" cx="56" cy="245" r="6"/>
+  <rect class="a-soft" x="72" y="241.5" width="92" height="7" rx="3.5"/>
+  <rect class="a-soft" x="40" y="270" width="64" height="12" rx="6"/>
+  <g class="paint-amber">
+    <circle class="p-fill" cx="272" cy="130" r="25"/>
+    <path class="p-on p-thin" d="m262 131 7 7 13.5-14.5"/>
+  </g>
+  <g class="paint-violet">
+    <path class="p-fill" d="M112 328h52l36 36v42a12 12 0 0 1-12 12h-76a12 12 0 0 1-12-12v-66a12 12 0 0 1 12-12z"/>
+    <path class="p-on-fill" d="M164 328v24a12 12 0 0 0 12 12h24z" opacity="0.4"/>
+    <path class="p-on p-thin" d="M146 372v26m-11-11 11 11 11-11"/>
+  </g>
+</svg>

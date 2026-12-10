@@ -1,0 +1,18 @@
+<svg class="parts-art" viewBox="-6 -14 250 252" aria-hidden="true" focusable="false">
+  <g class="paint-blue">
+    <rect class="p-fill" width="108" height="108" rx="24"/>
+    <path class="p-on" d="M30 40a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H54L40 80V68a10 10 0 0 1-10-10z"/>
+  </g>
+  <g class="paint-amber" transform="translate(8 -8) rotate(7 178 54)">
+    <rect class="p-fill" x="124" width="108" height="108" rx="24"/>
+    <path class="p-on" d="M168 30c-8 0-11 4-11 11v5c0 5-2 8-7 8 5 0 7 3 7 8v5c0 7 3 11 11 11m20-48c8 0 11 4 11 11v5c0 5 2 8 7 8-5 0-7 3-7 8v5c0 7-3 11-11 11"/>
+  </g>
+  <g class="paint-teal">
+    <rect class="p-fill" y="124" width="108" height="108" rx="24"/>
+    <path class="p-on p-solid" d="M44 158v40l32-20z"/>
+  </g>
+  <g class="paint-violet">
+    <rect class="p-fill" x="124" y="124" width="108" height="108" rx="24"/>
+    <path class="p-on" d="m178 150 28 14-28 14-28-14zm-28 28 28 14 28-14m-56 14 28 14 28-14"/>
+  </g>
+</svg>

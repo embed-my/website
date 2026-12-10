@@ -3,6 +3,8 @@
 const contact = "alekswebnet@proton.me";
 // EmbedMy Lesson's page in ChatGPT, which lists it since 2026-12-10: the app is added from there.
 const chatgpt = "https://chatgpt.com/plugins/plugin_asdk_app_6b169c1925188191a988533a39b4f51e";
+// H5P Toolkit's repository, Missing Elements': what the apps are built on, and where a star goes.
+const toolkit = "https://github.com/missing-elements/h5p-toolkit";
 
 export default {
   name: "Embed My",
@@ -45,15 +47,27 @@ export default {
       ],
     },
   ],
-  // The player the apps are built on, on the home page and in the footer.
-  player: {
-    name: "H5P Offline Player",
-    package: "@missing-elements/h5p-offline-player",
-    description: "Plays .h5p files from your own URLs or from disk with no H5P server, offline too, and reports results as xAPI, cmi5 or SCORM.",
+  // What the apps are built on, on the home page and in the footer: H5P Toolkit, of which the
+  // player is one part. `parts` are the ones EmbedMy Lesson runs on, in the order a request
+  // meets them: the app's server (worker/package.json) installs h5p-mcp-app, h5p-author and
+  // h5p-libraries, and h5p-mcp-app carries the player. What each does is the toolkit's README's
+  // account of it, in short (read 2026-12-11); `folder` is its place under packages/ there.
+  // `more` is the rest of the toolkit, in a line.
+  toolkit: {
+    name: "H5P Toolkit",
+    href: toolkit,
+    description: "Plays, builds, checks and packages H5P content in your browser, with no H5P server.",
+    parts: [
+      { name: "h5p-mcp-app", folder: "mcp-app", does: "The server a chat app connects to. It plays an activity in the chat's reply." },
+      { name: "h5p-author", folder: "author", does: "Builds a .h5p file from the short source a chat writes." },
+      { name: "h5p-offline-player", folder: "player", does: "Plays a .h5p file from a URL or from disk, offline too.", demo: "https://h5p-offline-player.vercel.app/" },
+      { name: "h5p-libraries", folder: "libraries", does: "The libraries of every content type the H5P hub serves." },
+    ],
+    more: "Also in it: a check that a package plays before it is handed over, SCORM and cmi5 packages for an LMS, and a preview for VS Code.",
     links: [
-      { text: "Demo", href: "https://h5p-offline-player.vercel.app/" },
-      { text: "GitHub", href: "https://github.com/missing-elements/h5p-toolkit" },
-      { text: "npm", href: "https://www.npmjs.com/package/@missing-elements/h5p-offline-player" },
+      { text: "GitHub", href: toolkit },
+      { text: "Player demo", href: "https://h5p-offline-player.vercel.app/" },
+      { text: "Player on npm", href: "https://www.npmjs.com/package/@missing-elements/h5p-offline-player" },
     ],
   },
 };
