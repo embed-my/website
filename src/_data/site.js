@@ -14,11 +14,12 @@ export default {
   // privacy and terms pages name as responsible (the owner, 2026-11-24). No postal address.
   operator: "Oleksandr Shevchuk",
   // The app, as the privacy, terms and support pages name it, the address of its server
-  // (worker/): the connector a chat app adds at https://mcp.embed-my.org/mcp, and its feedback
-  // form, which that server serves and mails to `contact`.
-  app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org", url: "https://mcp.embed-my.org/mcp", feedback: "https://mcp.embed-my.org/feedback/", chatgpt },
+  // (worker/): the connector a chat app adds at https://mcp.embed-my.org/mcp, its build page, where
+  // a chat that draws no card sends its source, and its feedback form, which that server serves
+  // and mails to `contact`.
+  app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org", url: "https://mcp.embed-my.org/mcp", build: "https://mcp.embed-my.org/h5p/build/", feedback: "https://mcp.embed-my.org/feedback/", chatgpt },
   // When the privacy page and the terms page each last changed what they say: the date they show.
-  legalUpdated: { privacy: "10 December 2026", terms: "3 December 2026" },
+  legalUpdated: { privacy: "11 December 2026", terms: "3 December 2026" },
   // What the site is, in a line: under the name in the top bar. It is the app's line in ChatGPT's
   // listing (plugin/plugin.json, shortDescription), with "your AI" added for a reader who is not
   // in a chat as they read it.

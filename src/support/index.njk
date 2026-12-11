@@ -35,14 +35,14 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       <dt>The card says “The activity opens in a new tab”</dt>
       <dd>Your chat does not play the activity inside a reply. Choose “Open the activity”: it is built and played in your browser all the same.</dd>
       <dt>The chat shows no card</dt>
-      <dd>The chat hands you the activity's source instead. Paste it, or open it, on the <a href="{{ site.guides }}/h5p/build/">build page</a>, which builds and plays it in your browser.</dd>
+      <dd>The chat hands you the activity's source instead. Paste it, or open it, on the <a href="{{ site.app.build }}">build page</a>, which builds and plays it in your browser.</dd>
       <dt>“Your video could not be fetched from the chat”</dt>
       <dd>Its address in the chat may have run out. Choose the file from your computer when the page asks: it stays in your browser.</dd>
       {#- Measured: ChatGPT saved 8 MB and silently refused 16 MB (2026-11-24). -#}
       <dt>The activity is bigger than the chat can save</dt>
       <dd>The chat saves up to a size it sets. Above that, when your file plays from the chat, Download opens a tab of the play page that fetches it, builds the <code>.h5p</code>, saves it and closes. When the page says to, right-click Download, or press and hold it, and open the link in a new tab: that tab saves it.</dd>
       <dt>Using the activity elsewhere</dt>
-      <dd>The <code>.h5p</code> file plays in Moodle or any other H5P site. The <a href="{{ site.guides }}/h5p/build/">build page</a> builds and plays a chat's source in your browser too.</dd>
+      <dd>The <code>.h5p</code> file plays in Moodle or any other H5P site. The <a href="{{ site.app.build }}">build page</a> builds and plays a chat's source in your browser too.</dd>
       <dt>Your H5P site refuses the file</dt>
       <dd>The activity is built with current H5P libraries, which need an up-to-date site: Moodle 4.5.11, 5.0.7, 5.1.4 or later, or the WordPress H5P plugin 1.17 or later. If the site says the file needs a newer H5P, update it, or ask whoever runs it to.</dd>
     </dl>

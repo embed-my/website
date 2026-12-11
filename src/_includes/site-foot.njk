@@ -20,7 +20,7 @@
             {%- for app in site.apps %}
             <li><a href="{{ app.href or '/#apps' }}">{{ app.name }}</a></li>
             {%- endfor %}
-            <li><a href="{{ site.guides }}/h5p/build/">Build page</a></li>
+            <li><a href="{{ site.app.build }}">Build page</a></li>
           </ul>
         </div>
         <div>

@@ -25,9 +25,9 @@ ChatGPT, Claude and Grok (first seen 2026-11-25).
 | `/privacy/`, `/terms/`, `/support/` | The privacy policy, the terms and the support page of the site and of EmbedMy Lesson, which OpenAI's listing asks for. Not legal advice: a lawyer is to confirm the policy and the terms before the app is submitted | [src/privacy/](src/privacy/), [src/terms/](src/terms/), [src/support/](src/support/) |
 
 The play page EmbedMy Lesson's card frames is the server's own, from `@missing-elements/h5p-mcp-app`:
-[worker/](worker/) serves it at `https://mcp.embed-my.org/h5p/play/`. The build page its "Open in
-the build page" links to is missing-elements.github.io's, where the guides, the h5p-author skill and
-its bundles are too.
+[worker/](worker/) serves it at `https://mcp.embed-my.org/h5p/play/`. The build page beside it, at
+`https://mcp.embed-my.org/h5p/build/`, is the server's own too: a chat with no card sends the person
+there, and the play page's "Open in the build page" opens it.
 
 ## Develop
 

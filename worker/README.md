@@ -3,7 +3,7 @@
 The app server of [`@missing-elements/h5p-mcp-app`](https://github.com/missing-elements/h5p-toolkit/tree/main/packages/mcp-app)
 as a Cloudflare Worker, at `https://mcp.embed-my.org/mcp`. It names itself EmbedMy Lesson, its card
 frames the play page it serves itself, at `/h5p/play/`, and a chat with no card is sent to the
-build page on missing-elements.github.io. The card names `https://mcp.embed-my.org` as its own
+build page it serves beside it, at `/h5p/build/`. The card names `https://mcp.embed-my.org` as its own
 origin, which ChatGPT asks for to submit an app ([`src/options.mjs`](src/options.mjs)); Claude's is
 computed from the address it calls, the connector's. It is built from the published
 packages, pinned exactly in `package.json`; a release of them moves the pin, then the Worker is
@@ -20,8 +20,8 @@ deployed again.
   Worker's file system shows under `/bundle` (`nodejs_compat`). About 15 MB, as `pnpm stage` prints, of
   the 64 MiB a Worker may be. Modules, not static assets: nothing of them is served.
 - **The play page is served beside the code, as static assets.** `scripts/stage.mjs` gathers the
-  package's ready-built `dist/` into `assets/h5p/`: the play page, the build page beside it (no link
-  goes there), and the `assets/` they share. With them goes what is in `public/`: its `_headers`
+  package's ready-built `dist/` into `assets/h5p/`: the play page, the build page beside it (where a
+  chat with no card sends the person, and the play page's "Open in the build page"), and the `assets/` they share. With them goes what is in `public/`: its `_headers`
   keeps the hashed files in the browser. Cloudflare answers a request for an asset before the
   Worker is asked, free of the plan's request count, and the Worker has no binding to read them.
   So the card and its page are one release, deployed together.
