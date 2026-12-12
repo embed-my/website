@@ -1,0 +1,5 @@
+# Nothing here is kept from a crawler: a page that is not to be listed says so itself. The file is
+# here so that a crawler's request for it is answered by a file, as a browser's for favicon.ico is,
+# and neither reaches the server.
+User-agent: *
+Disallow:
