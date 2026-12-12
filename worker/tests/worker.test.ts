@@ -1,9 +1,12 @@
 import { createHash } from 'node:crypto'
-import { resolve } from 'node:path'
+import { readFileSync, readdirSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join, resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { unstable_readConfig, unstable_startWorker } from 'wrangler'
 import { createApp } from '@missing-elements/h5p-mcp-app'
 import site from '../../src/_data/site.js'
+import { earlier } from '../scripts/earlier.mjs'
 import { FEEDBACK, OPTIONS } from '../src/options.mjs'
 
 /**
@@ -136,6 +139,44 @@ describe('the app server as a Worker', () => {
     expect((await at('/h5p/assets/missing.js')).status).toBe(404)
     // The build page beside it, as the package serves it.
     expect(await (await at('/h5p/build/')).text()).toContain('<title>Build an H5P activity</title>')
+  })
+
+  it('keeps the earlier releases\' hashed files served, so a page opened before a release plays on', async () => {
+    const at = (path: string) => hosted(new Request(`https://host.example${path}`))
+    const pages = join(dirname(createRequire(import.meta.url).resolve('@missing-elements/h5p-mcp-app/package.json')), 'dist')
+    const now = new Set(readdirSync(join(pages, 'assets')))
+    const releases = earlier()
+    // The release before this one, at least: its pages are the ones still open when this one goes out.
+    expect(releases.length).toBeGreaterThan(0)
+    for (const { version, dist } of releases) {
+      // A release's own files: under a name the current release has too is the same file, its hash in the name.
+      const own = readdirSync(join(dist, 'assets')).filter((name) => !name.endsWith('.txt') && !now.has(name))
+      for (const name of own) {
+        const file = await at(`/h5p/assets/${name}`)
+        expect(file.status, name).toBe(200)
+        expect(file.headers.get('cache-control'), name).toBe('public, max-age=31536000, immutable')
+        expect(Buffer.from(await file.arrayBuffer()).equals(readFileSync(join(dist, 'assets', name))), name).toBe(true)
+      }
+      // Its notice and licence lists, which keep their names across releases, under its version.
+      expect(await (await at(`/h5p/earlier/${version}/NOTICE.txt`)).text()).toBe(readFileSync(join(dist, 'NOTICE.txt'), 'utf8'))
+      expect(await (await at(`/h5p/earlier/${version}/assets/runtime-NOTICE.txt`)).text()).toBe(readFileSync(join(dist, 'assets', 'runtime-NOTICE.txt'), 'utf8'))
+    }
+    // The current release's stay the current release's: none gave way to an earlier one.
+    expect(await (await at('/h5p/NOTICE.txt')).text()).toBe(readFileSync(join(pages, 'NOTICE.txt'), 'utf8'))
+    expect(await (await at('/h5p/assets/runtime-NOTICE.txt')).text()).toBe(readFileSync(join(pages, 'assets', 'runtime-NOTICE.txt'), 'utf8'))
+  })
+
+  it('answers a browser\'s request for an icon and a crawler\'s for its rules with files, so neither reaches the server', async () => {
+    const at = (path: string) => hosted(new Request(`https://host.example${path}`))
+    // The server's own answer to either address would be its 404.
+    const icon = await at('/favicon.ico')
+    expect(icon.status).toBe(200)
+    expect(icon.headers.get('content-type')).toMatch(/^image\//)
+    const rules = await at('/robots.txt')
+    expect(rules.status).toBe(200)
+    expect(rules.headers.get('content-type')).toContain('text/plain')
+    // Nothing is kept from a crawler: a page that is not to be listed says so itself.
+    expect((await rules.text()).split('\n').filter((line) => /^(dis)?allow:/i.test(line))).toEqual(['Disallow:'])
   })
 
   it('answers the endpoint and the play page, nothing else, and no body over 1 MB', async () => {

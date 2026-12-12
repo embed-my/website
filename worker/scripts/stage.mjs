@@ -1,8 +1,10 @@
 // Gathers what the Worker reads as it runs into staged/, which wrangler.jsonc attaches as modules,
 // and the pages it serves into assets/: each from the installed packages.
+import { existsSync } from 'node:fs'
 import { cp, mkdir, readdir, rm, stat } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { earlier } from './earlier.mjs'
 
 const staged = fileURLToPath(new URL('../staged/', import.meta.url))
 const assets = fileURLToPath(new URL('../assets/', import.meta.url))
@@ -31,6 +33,23 @@ await cp(card, join(staged, 'card.html'))
 // this Worker's own to serve (public/).
 await rm(assets, { recursive: true, force: true })
 await cp(pages, join(assets, PAGES), { recursive: true })
+// Beside the assets, the hashed files of the earlier releases (earlier.mjs): a page opened before
+// a release asks for them after it. A name holds its file's hash, so none takes another's place.
+// What keeps its name across releases, a release's notice and its licence lists, goes under
+// earlier/<version>/, laid out as the release had it.
+let kept = 0
+for (const { version, dist } of earlier()) {
+  const own = join(assets, PAGES, 'earlier', version)
+  await cp(join(dist, 'NOTICE.txt'), join(own, 'NOTICE.txt'))
+  for (const name of await readdir(join(dist, 'assets'))) {
+    const now = join(assets, PAGES, 'assets', name)
+    if (name.endsWith('.txt')) await cp(join(dist, 'assets', name), join(own, 'assets', name))
+    else if (!existsSync(now)) {
+      await cp(join(dist, 'assets', name), now)
+      kept++
+    }
+  }
+}
 await cp(fileURLToPath(new URL('../public/', import.meta.url)), assets, { recursive: true })
 
 const names = async (/** @type {string} */ folder, /** @type {string} */ ending) => (await readdir(join(staged, folder))).filter((name) => name.endsWith(ending))
@@ -43,4 +62,4 @@ for (const name of await readdir(staged, { recursive: true })) {
 }
 const served = (await readdir(join(assets, PAGES), { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).length
 if (!(await stat(join(assets, PAGES, 'play', 'index.html'))).isFile()) throw new Error(`No play page in ${assets}`)
-console.log(`Staged ${libraries.length} parts, the skill with ${types.length} type files, and the card: ${(bytes / 1048576).toFixed(1)} MB; the pages, ${served} files, to serve`)
+console.log(`Staged ${libraries.length} parts, the skill with ${types.length} type files, and the card: ${(bytes / 1048576).toFixed(1)} MB; the pages, ${served} files, to serve, ${kept} of them earlier releases' own`)

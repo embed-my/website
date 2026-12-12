@@ -7,7 +7,7 @@ build page it serves beside it, at `/h5p/build/`. The card names `https://mcp.em
 origin, which ChatGPT asks for to submit an app ([`src/options.mjs`](src/options.mjs)); Claude's is
 computed from the address it calls, the connector's. It is built from the published
 packages, pinned exactly in `package.json`; a release of them moves the pin, then the Worker is
-deployed again.
+deployed again ([A release of the packages](#a-release-of-the-packages)).
 
 - **Hosted at an address of ours.** `mcp.embed-my.org` is one line of `wrangler.jsonc`, since the
   domain's zone is on the same account. The free plan gives 100,000 requests a day for the whole
@@ -25,6 +25,19 @@ deployed again.
   keeps the hashed files in the browser. Cloudflare answers a request for an asset before the
   Worker is asked, free of the plan's request count, and the Worker has no binding to read them.
   So the card and its page are one release, deployed together.
+- **An earlier release's files stay served.** A page opened before a release asks for its own
+  release's files after it: a library's part, a script, its Service Worker. Each is named by its
+  hash, so `scripts/stage.mjs` puts the earlier releases' files beside the current one's and none
+  takes another's place: 9 files for 0.5.5, of the 20,000 a free Worker may serve. An earlier
+  release is a devDependency named by its version, `h5p-mcp-app-0.5.5`, pinned exactly
+  ([`scripts/earlier.mjs`](scripts/earlier.mjs)). Its notice and licence lists, which keep their
+  names, are served under `/h5p/earlier/<version>/`. One may be taken out once no tab opened under
+  it can be open still: a month is plenty.
+- **What no file answers reaches the Worker, and is counted.** A request for an address with no
+  file under it is handed to the Worker, whose 404 is one of the day's 100,000. So the two
+  addresses asked of any site are files in `public/`: `favicon.ico`, the site's logo at 16, 32 and
+  48 pixels, and `robots.txt`, which keeps nothing from a crawler. The play page asks for
+  files only, so the page costs none of the count when a saved chat is opened again.
 - **A file for the domain's check goes in `public/`.** At submission ChatGPT asks for a token at
   `/.well-known/openai-apps-challenge`: put it at `public/.well-known/openai-apps-challenge`, as
   plain text, and deploy.
@@ -64,6 +77,18 @@ curl https://mcp.embed-my.org/           # one line of text answers
 curl -I https://mcp.embed-my.org/h5p/play/   # the play page: 200, text/html
 curl -I https://mcp.embed-my.org/feedback/   # the feedback form: 200; then send one message from it
 ```
+
+## A release of the packages
+
+With the pin moved in `package.json`, here from 0.5.6 to the next:
+
+```sh
+pnpm add -D --save-exact h5p-mcp-app-0.5.6@npm:@missing-elements/h5p-mcp-app@0.5.6   # the release it replaces, kept among the earlier ones
+pnpm test                                # each earlier release's files are held to be served still
+```
+
+Then deploy, as above. A name that does not say the version it is pinned to stops the stage, so an
+update that moves an earlier release's pin does not pass unseen.
 
 Metrics: Dashboard → Workers & Pages → h5p-mcp. "Exceeded CPU Time Limits" under Invocation
 Statuses means a call needed more than the free plan's 10 ms. `pnpm exec wrangler tail` shows calls
