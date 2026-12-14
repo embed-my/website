@@ -65,7 +65,7 @@ describe('the app server as a Worker', () => {
     expect(await ask(hosted, 'initialize', hello)).toEqual(await ask(local, 'initialize', hello))
     expect((await ask(hosted, 'initialize', hello)).serverInfo.title).toBe('EmbedMy Lesson')
     const { tools } = await ask(hosted, 'tools/list')
-    expect(tools.map((tool: { name: string }) => tool.name)).toEqual(['h5p_types', 'h5p_play'])
+    expect(tools.map((tool: { name: string }) => tool.name)).toEqual(['h5p_types', 'h5p_play', 'h5p_edit'])
     expect(tools).toEqual((await ask(local, 'tools/list')).tools)
   })
 
