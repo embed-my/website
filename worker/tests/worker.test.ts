@@ -243,10 +243,9 @@ describe('the feedback form beside it', () => {
     const answer = await send({ asked: 'A quiz', message: 'The second question had no picture.', email: 'teacher@school.example', from: 'play' })
     expect([answer.status, answer.headers.get('location')]).toEqual([303, '/feedback/sent/'])
     expect((await send({ rating: 'failed', from: 'play' })).headers.get('location')).toBe('/feedback/more/?rating=failed&from=play')
-    // With a screenshot, as the page that asks for more sends it: the runtime holds the mail with its attachment to a mail's form too.
+    // A screenshot alone, as the page that asks for more sends it: with no message and no answer, only a
+    // screenshot the Worker has read gets it mailed. That it goes as an attachment, feedback.test.ts shows.
     const form = new FormData()
-    form.append('rating', 'failed')
-    form.append('message', 'The picture is missing.')
     form.append('shots', new File([Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...new Array(56).fill(7)])], 'shot.png', { type: 'image/png' }))
     const withShot = await at('/feedback/send', { method: 'POST', headers: { origin: new URL(DEV).origin }, body: form })
     expect([withShot.status, withShot.headers.get('location')]).toEqual([303, '/feedback/sent/'])

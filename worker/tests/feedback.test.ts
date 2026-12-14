@@ -129,6 +129,9 @@ describe('the feedback form', () => {
     const notSent = { status: 303, page: '/feedback/failed/', mails: [] }
     // A name and a type say nothing: the bytes do.
     expect(await sentWith({ message: 'm' }, [{ bytes: new TextEncoder().encode('<script>alert(1)</script> padding'), name: 'a.png', type: 'image/png' }])).toMatchObject(notSent)
+    expect(await sentWith({ message: 'm' }, [{ bytes: Uint8Array.from([0x89, 0x50, 0x4e, 0x47, ...new Array(60).fill(0x20)]) }])).toMatchObject(notSent)
+    expect(await sentWith({ message: 'm' }, [{ bytes: new TextEncoder().encode('GIF8 and then anything at all') }])).toMatchObject(notSent)
+    expect(await sentWith({ message: 'm' }, [{ bytes: new TextEncoder().encode('GIF89a and the rest of a picture') }])).toMatchObject({ page: '/feedback/sent/' })
     expect(await sentWith({ message: 'm' }, [PNG(), PNG(), PNG(), PNG()].map((bytes) => ({ bytes })))).toMatchObject(notSent)
     expect(await sentWith({ message: 'm' }, [{ bytes: PNG(2 * 1048576) }, { bytes: PNG(1048576 + 1) }])).toMatchObject(notSent)
     expect(await sentWith({ message: 'm' }, [{ bytes: PNG(1048576) }, { bytes: PNG(1048576) }, { bytes: PNG(1048576) }])).toMatchObject({ page: '/feedback/sent/' })

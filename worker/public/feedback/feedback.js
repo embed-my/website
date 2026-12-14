@@ -39,6 +39,8 @@ if (form && shots instanceof HTMLInputElement) {
   const SIDE = 2000
   const said = document.getElementById('shots-said')
   const message = form.querySelector('textarea')
+  // Without this script the Worker alone asks for a message or a screenshot.
+  if (message) message.required = true
   const size = (bytes) => (bytes < 1048576 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1048576).toFixed(1)} MB`)
   /** @param {File} file @returns {Promise<File>} */
   const smaller = async (file) => {
@@ -60,9 +62,14 @@ if (form && shots instanceof HTMLInputElement) {
       return file
     }
   }
+  /** The choice made last: one made before it and still being made smaller is dropped. */
+  let latest = 0
   /** @param {File[]} files */
   const take = (files) => {
     const pictures = files.filter((file) => file.type.startsWith('image/'))
+    const run = ++latest
+    // Send, pressed while they are made smaller, waits for them: the message is not asked for meanwhile.
+    if (message) message.required = pictures.length === 0
     const kept = new DataTransfer()
     shrinking = (async () => {
       let total = 0
@@ -73,11 +80,12 @@ if (form && shots instanceof HTMLInputElement) {
         total += made.size
         kept.items.add(made)
       }
+      if (run !== latest) return
       shots.files = kept.files
       if (message) message.required = kept.files.length === 0
       const names = [...kept.files].map((file) => `${file.name} (${size(file.size)})`)
       if (said) said.textContent = (names.length ? `To send: ${names.join(', ')}.` : '') + (left ? ` ${left} more did not fit: 3 pictures, 3 MB in all.` : '')
-    })().finally(() => { shrinking = null })
+    })().finally(() => { if (run === latest) shrinking = null })
   }
   shots.addEventListener('change', () => take([...(shots.files ?? [])]))
   // A screenshot taken to the clipboard, pasted anywhere: added to those already chosen.
@@ -94,7 +102,7 @@ if (form && shots instanceof HTMLInputElement) {
 document.querySelector('[data-back]')?.addEventListener('click', (event) => {
   if (!URL.canParse(document.referrer)) return
   const before = new URL(document.referrer)
-  if (before.origin !== location.origin || before.pathname !== '/feedback/') return
+  if (before.origin !== location.origin || !['/feedback/', '/feedback/more/'].includes(before.pathname)) return
   event.preventDefault()
   history.back()
 })

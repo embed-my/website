@@ -27,9 +27,9 @@ const SHOTS = { most: 3, bytes: 3 * 1048576 }
 const WITH_SHOTS = SHOTS.bytes + BODY
 /** A picture by its first bytes, never by the name or type the browser gives it: its type and a file name's ending. */
 const PICTURES = [
-  { type: 'image/png', ending: 'png', starts: (/** @type {Uint8Array} */ b) => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 },
+  { type: 'image/png', ending: 'png', starts: (/** @type {Uint8Array} */ b) => [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((byte, at) => b[at] === byte) },
   { type: 'image/jpeg', ending: 'jpg', starts: (/** @type {Uint8Array} */ b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },
-  { type: 'image/gif', ending: 'gif', starts: (/** @type {Uint8Array} */ b) => b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38 },
+  { type: 'image/gif', ending: 'gif', starts: (/** @type {Uint8Array} */ b) => /^GIF8[79]a$/.test(String.fromCharCode(...b.subarray(0, 6))) },
   { type: 'image/webp', ending: 'webp', starts: (/** @type {Uint8Array} */ b) => String.fromCharCode(...b.subarray(0, 4)) === 'RIFF' && String.fromCharCode(...b.subarray(8, 12)) === 'WEBP' }
 ]
 /** An address as mail writes one, safe as a header's value: a name of 64 at most, its dots between words. */
