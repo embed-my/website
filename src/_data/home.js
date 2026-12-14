@@ -25,7 +25,7 @@ export default {
     items: [
       { name: `Make an activity in your chat, from ${count} content types`, status: "available" },
       { name: "Play it in the reply and download its .h5p file", status: "available" },
-      { name: "Change an .h5p file made elsewhere", status: "progress" },
+      { name: "Change an .h5p file made elsewhere", status: "available" },
       { name: "Download a SCORM package for an LMS", status: "planned" },
       { name: "Save one HTML file to share with learners, with no LMS", status: "planned" },
       { name: "Edit an activity by hand in its card", status: "planned" },
