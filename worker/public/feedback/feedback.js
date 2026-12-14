@@ -1,12 +1,92 @@
-// The form's page and its two answers share this file: none of it is needed to send a message.
+// The form's pages share this file: none of it is needed to send a message, or a screenshot chosen.
 const form = document.querySelector('form')
+/** Screenshots still being made smaller: the form waits for them before it is sent. @type {Promise<void> | null} */
+let shrinking = null
 if (form) {
-  // Where the link here was pressed, as the address says (?from=play): mailed with the message.
-  form.elements.namedItem('from').value = new URLSearchParams(location.search).get('from') ?? ''
-  const send = form.querySelector('button')
-  // One press, one message. A page the visitor comes back to takes a press again.
-  form.addEventListener('submit', () => { send.disabled = true })
-  addEventListener('pageshow', () => { send.disabled = false })
+  // What the address says, mailed with the message: where the link here was pressed (?from=play),
+  // and on the page after it, the answer of one click (?rating=worked).
+  const said = new URLSearchParams(location.search)
+  for (const field of form.querySelectorAll('input[type="hidden"]')) field.value = said.get(field.name) ?? ''
+  const buttons = form.querySelectorAll('button')
+  // One press, one message. The buttons are turned off only once the form has read its fields: a
+  // turned-off button's own value, the answer of one click, is not sent. A page the visitor comes
+  // back to takes a press again.
+  let sending = false
+  form.addEventListener('submit', (event) => {
+    if (sending) return event.preventDefault()
+    if (shrinking) {
+      event.preventDefault()
+      const { submitter } = event
+      shrinking.then(() => form.requestSubmit(submitter instanceof HTMLButtonElement ? submitter : null))
+      return
+    }
+    sending = true
+    setTimeout(() => { for (const button of buttons) button.disabled = true })
+  })
+  addEventListener('pageshow', () => {
+    sending = false
+    for (const button of buttons) button.disabled = false
+  })
+}
+
+// Screenshots, chosen or pasted anywhere on the page: 3 at most, each one over 700 KB or 2000 px
+// drawn again as a JPEG of 2000 px at most, a few hundred KB, so the 3 MB the Worker takes hold
+// them. With a screenshot the message may be left empty.
+const shots = form?.querySelector('input[type="file"]')
+if (form && shots instanceof HTMLInputElement) {
+  const MOST = 3
+  const BYTES = 3 * 1048576
+  const SIDE = 2000
+  const said = document.getElementById('shots-said')
+  const message = form.querySelector('textarea')
+  const size = (bytes) => (bytes < 1048576 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1048576).toFixed(1)} MB`)
+  /** @param {File} file @returns {Promise<File>} */
+  const smaller = async (file) => {
+    try {
+      const bitmap = await createImageBitmap(file)
+      const scale = Math.min(1, SIDE / Math.max(bitmap.width, bitmap.height))
+      if (file.size <= 700 * 1024 && scale === 1) return file
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.round(bitmap.width * scale)
+      canvas.height = Math.round(bitmap.height * scale)
+      const pen = canvas.getContext('2d')
+      // A JPEG has no transparency: what was clear is white.
+      pen.fillStyle = '#fff'
+      pen.fillRect(0, 0, canvas.width, canvas.height)
+      pen.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+      const blob = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.88))
+      return blob && blob.size < file.size ? new File([blob], `${file.name.replace(/\.[^.]*$/, '') || 'screenshot'}.jpg`, { type: 'image/jpeg' }) : file
+    } catch {
+      return file
+    }
+  }
+  /** @param {File[]} files */
+  const take = (files) => {
+    const pictures = files.filter((file) => file.type.startsWith('image/'))
+    const kept = new DataTransfer()
+    shrinking = (async () => {
+      let total = 0
+      let left = pictures.length > MOST ? pictures.length - MOST : 0
+      for (const file of pictures.slice(0, MOST)) {
+        const made = await smaller(file)
+        if (total + made.size > BYTES) { left++; continue }
+        total += made.size
+        kept.items.add(made)
+      }
+      shots.files = kept.files
+      if (message) message.required = kept.files.length === 0
+      const names = [...kept.files].map((file) => `${file.name} (${size(file.size)})`)
+      if (said) said.textContent = (names.length ? `To send: ${names.join(', ')}.` : '') + (left ? ` ${left} more did not fit: 3 pictures, 3 MB in all.` : '')
+    })().finally(() => { shrinking = null })
+  }
+  shots.addEventListener('change', () => take([...(shots.files ?? [])]))
+  // A screenshot taken to the clipboard, pasted anywhere: added to those already chosen.
+  addEventListener('paste', (event) => {
+    const pasted = [...(event.clipboardData?.files ?? [])].filter((file) => file.type.startsWith('image/'))
+    if (!pasted.length) return
+    event.preventDefault()
+    take([...(shots.files ?? []), ...pasted])
+  })
 }
 
 // The way back from a refusal is the browser's own, which keeps what was written. Only where the
