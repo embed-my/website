@@ -189,23 +189,34 @@ if (tocLinks.length) {
 }
 
 // The home page's demo. Its player, Video.js, is most of the page's script, so it is fetched only
-// when the demo is first played: until then a button of the page's own stands over the poster. Its
-// press plays the video at once, inside the press as a browser asks, and the player takes the
-// video over once loaded. A visitor who pressed it from the keyboard is then on the player. Should
-// the player fail to load, the video gets the browser's controls.
+// when the demo is first played: until then the page's own play control stands over the poster, a
+// link to the recording, which this makes a button. Its press plays the video at once, inside the
+// press as a browser asks, and the player takes the video over once loaded. A visitor who pressed
+// it from the keyboard is then on the player. Should the player fail to load, the video gets the
+// browser's controls, and that visitor is on them.
 const demoPlay = document.querySelector('[data-demo-play]')
 const demo = demoPlay?.parentElement.querySelector('video')
 
 if (demoPlay && demo) {
-  demoPlay.hidden = false
-  demoPlay.addEventListener('click', () => {
+  demoPlay.setAttribute('role', 'button')
+  // A button takes Space as well as Enter; a link scrolls the page on Space.
+  demoPlay.addEventListener('keydown', (event) => {
+    if (event.key !== ' ') return
+    event.preventDefault()
+    demoPlay.click()
+  })
+  demoPlay.addEventListener('click', (event) => {
+    event.preventDefault()
     const keyboard = demoPlay.matches(':focus-visible')
     demoPlay.hidden = true
     demo.play().catch(() => {})
     import('/assets/video-player.js').then(
       // The skin draws its controls in its shadow root: the first to take focus is the player's group.
       () => keyboard && customElements.whenDefined('video-skin').then(() => demo.closest('video-skin').shadowRoot?.querySelector('[tabindex="0"]')?.focus()),
-      () => demo.setAttribute('controls', ''),
+      () => {
+        demo.setAttribute('controls', '')
+        if (keyboard) demo.focus()
+      },
     )
   }, { once: true })
 }
