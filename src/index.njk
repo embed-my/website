@@ -10,6 +10,7 @@ topbarLinks:
   - { href: "#activities", text: "What you can make" }
   - { href: "#how", text: "How it works" }
   - { href: "#apps", text: "Add it" }
+  - { href: "#roadmap", text: "Roadmap" }
   - { href: "#faq", text: "FAQ" }
 # What a search result shows under the title: 155 characters at most, or it is cut.
 description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interactive video or any of 55 H5P content types, with a .h5p file for Moodle. Free, no account."
@@ -44,7 +45,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
     (role="list"). A drawing or an icon is hidden from a screen reader: the words beside it say
     what it shows. -#}
 <main class="home" id="main">
-  <section class="hero" aria-labelledby="page-title">
+  <section class="hero" id="intro" aria-labelledby="page-title">
     <div class="wrap hero-grid">
       <div class="hero-words">
         <h1 id="page-title">Create interactive H5P activities in ChatGPT or Claude</h1>
@@ -387,6 +388,31 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
     </div>
   </section>
 
+  {#- Where the app stands: what it does today, what is being built and what is planned, a row
+      each, in home.js's order. A row's state is said in words and drawn before them, so its colour
+      is not the only sign of it. No row has a date: a plan changes, and a date missed reads worse
+      than none. A row marked `paid` says it will cost money. Under the rows, the way to ask for
+      what is missing: the feedback form, which mails ?from=roadmap with the message. -#}
+  <section class="band band-tint" id="roadmap" aria-labelledby="roadmap-heading">
+    <div class="wrap split">
+      <header class="band-head">
+        <h2 id="roadmap-heading">Roadmap</h2>
+        <p>What {{ site.app.name }} does today, what we are building and what is planned after it.</p>
+      </header>
+      <div class="road-side">
+        <dl class="road">
+          {%- for item in home.roadmap.items %}
+          <div>
+            <dt>{{ item.name }}</dt>
+            <dd><span class="state state-{{ item.status }}">{{ home.roadmap.states[item.status] }}</span>{% if item.paid %} <span class="paid">Paid</span>{% endif %}</dd>
+          </div>
+          {%- endfor %}
+        </dl>
+        <p class="road-note">Plans change, so nothing here has a date. What is free today stays free. Missing something? <a href="{{ site.app.feedback }}?from=roadmap">Tell us</a>.</p>
+      </div>
+    </div>
+  </section>
+
   {#- The questions left, each a <details>: closed, its answer is still found by the browser's
       search. Several can be open at once, to read one answer beside another. No heading inside a
       <summary>: a screen reader reads it as a button and drops the heading. The answers are the
@@ -395,7 +421,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
       own page (worker/public/feedback/), which takes a message from no other page, so this is a
       link to it and not a form here; ?from=home is mailed with the message, as the support
       page's ?from=support is. -#}
-  <section class="band band-tint" id="faq" aria-labelledby="faq-heading">
+  <section class="band" id="faq" aria-labelledby="faq-heading">
     <div class="wrap split">
       <header class="band-head">
         <h2 id="faq-heading">Frequently asked questions</h2>
@@ -462,7 +488,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
   {#- The last screen: the first screen's two ways in again, for a visitor who read to the end, on
       the logo's blue from edge to edge. Its colours are its own in both themes: white words on a
       blue darker than the light theme's accent. -#}
-  <section class="band finale" aria-labelledby="finale-heading">
+  <section class="band finale" id="start" aria-labelledby="finale-heading">
     <span class="deco fin-hotspot">{{ piece("hotspot", "blue") }}</span>
     <span class="deco fin-option">{{ piece("option", "blue") }}</span>
     <span class="deco fin-cards">{{ piece("cards", "blue") }}</span>
