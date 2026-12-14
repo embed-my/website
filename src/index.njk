@@ -74,12 +74,15 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
         </p>
         <p class="hero-note">Using Claude or Grok? <a href="#connector">Add it as a connector</a>.</p>
       </div>
-      {#- The demo, a recording of EmbedMy Lesson in a chat, in Video.js's player (the script at the
-          page's foot). Nothing of the video is fetched before it is played: the poster is its frame
-          at 36 seconds, set on the player for its skin and on the video for the moment before the
-          script has loaded. The video's width and height are the recording's, for its box. Its own
-          controls are for a browser that runs no script, which Firefox and Safari do not give it
-          unasked; the script takes them off. -#}
+      {#- The demo, a recording of EmbedMy Lesson in a chat, in Video.js's player. Nothing of the
+          video or the player is fetched before it is played: until then the poster, its frame at
+          36 seconds, shows under a play button of the page's own, drawn as the player's, and
+          site.js loads the player at its press. The poster is set on the player for its skin and on
+          the video for the moment before. The video's width and height are the recording's, for its
+          box. It has no controls of the browser's, which a phone draws dark over the poster. The
+          button is a link to the recording, which the browser plays in its own player wherever
+          site.js does not run; site.js makes it a button that plays the video here, and should the
+          player fail to load, gives the video the browser's controls. -#}
       <div class="hero-video">
         {#- Two pieces at the demo's corners (pieces.njk): a pair of cards behind its lower corner,
             and a ticked answer over its upper one, where the player shows no control. -#}
@@ -87,9 +90,10 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
         <span class="deco hero-check">{{ piece("check", "amber") }}</span>
         <video-player poster="/demo/EmbedMy_Lesson_Demo.webp">
           <video-skin>
-            <video src="/demo/EmbedMy_Lesson_Demo_1.mp4" poster="/demo/EmbedMy_Lesson_Demo.webp" preload="none" playsinline controls width="2464" height="1794" aria-label="EmbedMy Lesson demo: activities made and played in a chat"><a href="/demo/EmbedMy_Lesson_Demo_1.mp4">Watch the EmbedMy Lesson demo</a></video>
+            <video src="/demo/EmbedMy_Lesson_Demo_1.mp4" poster="/demo/EmbedMy_Lesson_Demo.webp" preload="none" playsinline width="2464" height="1794" aria-label="EmbedMy Lesson demo: activities made and played in a chat"><a href="/demo/EmbedMy_Lesson_Demo_1.mp4">Watch the EmbedMy Lesson demo</a></video>
           </video-skin>
         </video-player>
+        <a class="demo-play" href="/demo/EmbedMy_Lesson_Demo_1.mp4" data-demo-play aria-label="Play the demo">{{ icon("play", "demo-play-icon") }}</a>
       </div>
     </div>
   </section>
@@ -504,5 +508,3 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
 </main>
 
 {% include "site-foot.njk" %}
-{#- Video.js, for the hero's demo: built into the site's assets by eleventy.config.js. -#}
-<script type="module" src="/assets/video-player.js"></script>

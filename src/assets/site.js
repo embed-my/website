@@ -188,6 +188,39 @@ if (tocLinks.length) {
   }
 }
 
+// The home page's demo. Its player, Video.js, is most of the page's script, so it is fetched only
+// when the demo is first played: until then the page's own play control stands over the poster, a
+// link to the recording, which this makes a button. Its press plays the video at once, inside the
+// press as a browser asks, and the player takes the video over once loaded. A visitor who pressed
+// it from the keyboard is then on the player. Should the player fail to load, the video gets the
+// browser's controls, and that visitor is on them.
+const demoPlay = document.querySelector('[data-demo-play]')
+const demo = demoPlay?.parentElement.querySelector('video')
+
+if (demoPlay && demo) {
+  demoPlay.setAttribute('role', 'button')
+  // A button takes Space as well as Enter; a link scrolls the page on Space.
+  demoPlay.addEventListener('keydown', (event) => {
+    if (event.key !== ' ') return
+    event.preventDefault()
+    demoPlay.click()
+  })
+  demoPlay.addEventListener('click', (event) => {
+    event.preventDefault()
+    const keyboard = demoPlay.matches(':focus-visible')
+    demoPlay.hidden = true
+    demo.play().catch(() => {})
+    import('/assets/video-player.js').then(
+      // The skin draws its controls in its shadow root: the first to take focus is the player's group.
+      () => keyboard && customElements.whenDefined('video-skin').then(() => demo.closest('video-skin').shadowRoot?.querySelector('[tabindex="0"]')?.focus()),
+      () => {
+        demo.setAttribute('controls', '')
+        if (keyboard) demo.focus()
+      },
+    )
+  }, { once: true })
+}
+
 // On the home page the address names the section in view, so a link copied from the address bar
 // opens where its reader was. It is written when scrolling pauses, over the entry that is there:
 // Back still leaves the page. The first section leaves the address bare, and an address that
