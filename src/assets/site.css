@@ -1634,8 +1634,8 @@ html[data-standalone] .play { padding: 1rem; }
 
 /* The roadmap: a panel with a row for each thing the app does or will do, its name and beside
    it where it stands, under the name where the panel is narrow. The state is drawn before its
-   word: a disc when it is there, half of one while it is built, a ring when it is planned. The
-   disc and the ring are borders, which forced colors keep. Under the panel, a note. */
+   word: a disc when it is there, a ring thick on one side while it is built, a ring when it is
+   planned. All three are borders, which forced colors keep. Under the panel, a note. */
 .road-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .road { container-type: inline-size; margin: 0; padding: 0.5rem clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--border); border-radius: 16px; background: var(--raised); }
 .road > div { display: grid; gap: 0.25rem 1.5rem; padding-block: 0.875rem; }
@@ -1650,7 +1650,7 @@ html[data-standalone] .play { padding: 1rem; }
 .state-available { --mark: var(--live); }
 .state-available::before { border-width: 0.375rem; }
 .state-progress { --mark: var(--load); }
-.state-progress::before { background: linear-gradient(to right, var(--mark) 50%, transparent 50%); }
+.state-progress::before { border-inline-start-width: 0.375rem; }
 .state-planned { --mark: var(--control); }
 .paid { padding: 0.05rem 0.5rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text); font-size: 0.8125rem; font-weight: 600; }
 .road-note { margin: 0; color: var(--muted); text-wrap: pretty; }

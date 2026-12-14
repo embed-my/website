@@ -201,7 +201,8 @@ if (sections.length) {
     for (const section of sections) if (section.getBoundingClientRect().top < innerHeight / 3) current = section
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = sections.at(-1)
     const hash = current === sections[0] ? '' : `#${current.id}`
-    if (hash === location.hash || current.contains(document.getElementById(location.hash.slice(1)))) return
+    const named = document.getElementById(location.hash.slice(1))
+    if (hash === location.hash || (named !== current && current.contains(named))) return
     // Safari takes a hundred of these in thirty seconds, and throws at the next.
     try {
       history.replaceState(history.state, '', hash || location.pathname + location.search)
