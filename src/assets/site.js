@@ -187,3 +187,29 @@ if (tocLinks.length) {
     targets.forEach((target) => target && observer.observe(target))
   }
 }
+
+// On the home page the address names the section in view, so a link copied from the address bar
+// opens where its reader was. It is written when scrolling pauses, over the entry that is there:
+// Back still leaves the page. The first section leaves the address bare, and an address that
+// names something inside the section in view is kept.
+const sections = [...document.querySelectorAll('main.home > section[id]')]
+
+if (sections.length) {
+  const name = () => {
+    // The last section whose top has passed a third of the window; at the page's end, the last one.
+    let current = sections[0]
+    for (const section of sections) if (section.getBoundingClientRect().top < innerHeight / 3) current = section
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = sections.at(-1)
+    const hash = current === sections[0] ? '' : `#${current.id}`
+    if (hash === location.hash || current.contains(document.getElementById(location.hash.slice(1)))) return
+    // Safari takes a hundred of these in thirty seconds, and throws at the next.
+    try {
+      history.replaceState(history.state, '', hash || location.pathname + location.search)
+    } catch {}
+  }
+  let timer
+  addEventListener('scroll', () => {
+    clearTimeout(timer)
+    timer = setTimeout(name, 150)
+  }, { passive: true })
+}

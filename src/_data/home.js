@@ -8,12 +8,29 @@ const written = [
 ].map((row) => ({ ...row, tokens: Math.round(row.characters / 40) * 10 }));
 const most = Math.max(...written.map((row) => row.tokens));
 
+// How many H5P content types the app knows, as its listing says (plugin/plugin.json).
+const count = 55;
+
 // The home page's own lists.
 export default {
-  // How many H5P content types the app knows, as its listing says (plugin/plugin.json), and
-  // h5p.org's page of them, which says what each does: in the first screen and over the names
-  // under "What you can make".
-  types: { count: 55, href: "https://h5p.org/content-types-and-applications" },
+  // The count of content types, and h5p.org's page of them, which says what each does: in the
+  // first screen and over the names under "What you can make".
+  types: { count, href: "https://h5p.org/content-types-and-applications" },
+  // Where the app stands, under "Roadmap": a row for each thing it does or will do, in the order
+  // shown. `status` is one of `states`: `available` in the app as it is today, `progress` being
+  // built, `planned` not begun. `paid: true` would mark what will cost money; no row has it for now. No row has a date: a plan
+  // changes. The SCORM package and the one HTML file were asked for by a reader (2026-12-14).
+  roadmap: {
+    states: { available: "Available", progress: "In progress", planned: "Planned" },
+    items: [
+      { name: `Make an activity in your chat, from ${count} content types`, status: "available" },
+      { name: "Play it in the reply and download its .h5p file", status: "available" },
+      { name: "Change an .h5p file made elsewhere", status: "progress" },
+      { name: "Download a SCORM package for an LMS", status: "planned" },
+      { name: "Save one HTML file to share with learners, with no LMS", status: "planned" },
+      { name: "Edit an activity by hand in its card", status: "planned" },
+    ],
+  },
   // What EmbedMy Lesson makes, under "What you can make": six of its content types, each with a
   // request that makes one, what it is in a line, and the drawing of its card
   // (_includes/art/<art>.svg) in one of the logo's four colours (`hue`: site.css's --hue-*). The
