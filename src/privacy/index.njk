@@ -104,9 +104,13 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
   <section aria-labelledby="feedback">
     <h2 id="feedback">The feedback form</h2>
     <p>
-      The form at {{ site.app.feedback | replace("https://", "") }} sends what you write in it to our server: your
-      message, what you asked the chat for and your email address, where you give them, and which
-      of our pages linked you to the form. The activity you played is not sent with it. Your
+      The form at {{ site.app.feedback | replace("https://", "") }} sends what you give in it to our server: your
+      answer to whether the app worked for you, and on the page after it, your message, the
+      screenshots you add, what you asked the chat for and your email address, where you give them.
+      Each goes with the name of our page that linked you to the form. Before it is sent, your
+      browser makes a large screenshot smaller and saves it as a JPEG picture, which turns any
+      see-through part white; what it shows is not changed, so crop out what you do not want us to
+      see. The activity you played is not sent with it. Your
       browser asks Cloudflare for the form's page, so Cloudflare sees your IP address.
     </p>
     <p>

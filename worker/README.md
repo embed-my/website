@@ -46,9 +46,15 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
   Worker keeps no copy; it has one address, no `workers.dev`
   name and no preview addresses. What Cloudflare counts for any Worker, the requests, their
   statuses, the CPU time, is outside that setting: the privacy page says so.
-- **The feedback form is its own pages and one address.** `public/feedback/` holds the form and its
-  two answers; `POST /feedback/send` reaches the Worker, which checks the message and mails it
-  ([`src/feedback.mjs`](src/feedback.mjs)), then sends the browser on to `sent/` or `failed/`. The
+- **The feedback form is its own pages and one address.** `public/feedback/` holds the form, whose
+  two buttons answer whether it worked with one click, the page after that answer, `more/`, which
+  asks for a message and carries the answer along, and the two answers, `sent/` and `failed/`;
+  `POST /feedback/send` reaches the Worker, which checks what came and mails it
+  ([`src/feedback.mjs`](src/feedback.mjs)), the answer and the message after it under one subject,
+  then sends the browser on to `more/`, `sent/` or `failed/`. `more/` takes screenshots too, chosen
+  or pasted: 3 of 3 MB in all, each a picture by its first bytes, attached to the mail under a name
+  of ours. Writing 3 MB into a mail takes about 5 ms of CPU, half of a free Worker's 10 ms, so the
+  page draws a large one again as a JPEG of 2000 px at most before it is sent. The
   mail goes through the domain's Email Routing, from `feedback@embed-my.org` to the one mailbox
   `wrangler.jsonc` binds, which has to be a verified destination address of the account. A field no
   person sees stops a script that fills every field, and a limit of about five a minute for

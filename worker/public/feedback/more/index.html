@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>Tell us more · EmbedMy Lesson</title>
+  <link rel="icon" href="/feedback/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/feedback/feedback.css">
+  <script type="module" src="/feedback/feedback.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://embed-my.org/"><img src="/feedback/logo.svg" alt="" width="32" height="32">Embed My</a>
+  </header>
+  <main>
+    <h1>Thank you</h1>
+    <p class="lead">Your answer is sent. Anything to add? We read every message.</p>
+    <!-- The answer of one click is carried along (feedback.js reads it from the address), so the
+         Worker mails this with the same subject as the answer; sent with files, the screenshots. -->
+    <form action="/feedback/send" method="post" enctype="multipart/form-data">
+      <div class="field">
+        <label for="asked">What did you ask the chat for? <span class="optional">(optional)</span></label>
+        <input id="asked" name="asked" type="text" maxlength="300" autocomplete="off" aria-describedby="asked-hint">
+        <p class="hint" id="asked-hint">For example: a five-question quiz on the water cycle.</p>
+      </div>
+      <div class="field">
+        <label for="message">What happened, or what should be better?</label>
+        <textarea id="message" name="message" rows="6" maxlength="4000" aria-describedby="message-hint"></textarea>
+        <p class="hint" id="message-hint">Or only add a screenshot below.</p>
+      </div>
+      <!-- Chosen here, or pasted anywhere on the page (feedback.js), which makes a large one
+           smaller before it is sent: the Worker takes 3, of 3 MB in all. -->
+      <div class="field">
+        <label for="shots">Screenshots <span class="optional">(optional)</span></label>
+        <input id="shots" name="shots" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple aria-describedby="shots-hint shots-said">
+        <p class="hint" id="shots-hint">Up to 3 pictures. You can also paste a screenshot anywhere on this page.</p>
+        <p class="hint" id="shots-said" role="status"></p>
+      </div>
+      <div class="field">
+        <label for="email">Your email <span class="optional">(optional)</span></label>
+        <input id="email" name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="email-hint">
+        <p class="hint" id="email-hint">Only if you want an answer. We use it for nothing else.</p>
+      </div>
+      <!-- No person sees or reaches this field: a script that fills every field fills it, and is not mailed. -->
+      <div class="trap" aria-hidden="true">
+        <label for="topic">Leave this field empty</label>
+        <input id="topic" name="topic" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="rating" value="">
+      <input type="hidden" name="from" value="">
+      <button type="submit">Send</button>
+    </form>
+    <p class="note">Nothing more to say? You can close this tab. Your message and screenshots are mailed to us and kept in our mailbox; this server keeps no copy. Leave out other people's personal data, and crop out what you do not want us to see.</p>
+  </main>
+  <footer>
+    <ul>
+      <li><a href="https://embed-my.org/support/">Support</a></li>
+      <li><a href="https://embed-my.org/privacy/#feedback">Privacy</a></li>
+      <li><a href="https://embed-my.org/">embed-my.org</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

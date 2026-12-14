@@ -210,7 +210,7 @@ describe('the feedback form beside it', () => {
   /** The form as a browser sends it from the form's own page: the Worker here is asked at DEV's origin. */
   const send = (fields: Record<string, string>, origin = new URL(DEV).origin) => at('/feedback/send', { method: 'POST', headers: { origin, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fields).toString() })
 
-  it('serves the form and its two answers, with their own files and no other', async () => {
+  it('serves the form, the page that asks for more after an answer, and its two answers, with their own files and no other', async () => {
     const page = await at('/feedback/')
     expect(page.status).toBe(200)
     expect(page.headers.get('content-security-policy')).toBe("default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
@@ -218,7 +218,13 @@ describe('the feedback form beside it', () => {
     expect(html).toContain('<form action="/feedback/send" method="post">')
     // The pages are files, so the app's name is written out in them: the same the server gives.
     expect(html).toContain(`<h1>Feedback on ${OPTIONS.title}</h1>`)
-    for (const path of ['/feedback/', '/feedback/sent/', '/feedback/failed/']) expect(await (await at(path)).text(), path).toMatch(new RegExp(`<title>[^<]+ · ${OPTIONS.title}</title>`))
+    expect(html).toContain('<button type="submit" name="rating" value="worked">')
+    expect(html).toContain('<button type="submit" name="rating" value="failed">')
+    const more = await (await at('/feedback/more/')).text()
+    expect(more).toContain('<form action="/feedback/send" method="post" enctype="multipart/form-data">')
+    expect(more).toContain('<input type="hidden" name="rating" value="">')
+    expect(more).toContain('<input id="shots" name="shots" type="file"')
+    for (const path of ['/feedback/', '/feedback/more/', '/feedback/sent/', '/feedback/failed/']) expect(await (await at(path)).text(), path).toMatch(new RegExp(`<title>[^<]+ · ${OPTIONS.title}</title>`))
     const named = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(([, address]) => address)
     for (const address of named.filter((address) => address.startsWith('/'))) expect((await at(address)).status, address).toBe(200)
     expect(named.filter((address) => !address.startsWith('/')).every((address) => address.startsWith(`${site.url}/`))).toBe(true)
@@ -236,6 +242,13 @@ describe('the feedback form beside it', () => {
     // The local runtime holds the mail to the binding's address, and to a mail's form.
     const answer = await send({ asked: 'A quiz', message: 'The second question had no picture.', email: 'teacher@school.example', from: 'play' })
     expect([answer.status, answer.headers.get('location')]).toEqual([303, '/feedback/sent/'])
+    expect((await send({ rating: 'failed', from: 'play' })).headers.get('location')).toBe('/feedback/more/?rating=failed&from=play')
+    // A screenshot alone, as the page that asks for more sends it: with no message and no answer, only a
+    // screenshot the Worker has read gets it mailed. That it goes as an attachment, feedback.test.ts shows.
+    const form = new FormData()
+    form.append('shots', new File([Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...new Array(56).fill(7)])], 'shot.png', { type: 'image/png' }))
+    const withShot = await at('/feedback/send', { method: 'POST', headers: { origin: new URL(DEV).origin }, body: form })
+    expect([withShot.status, withShot.headers.get('location')]).toEqual([303, '/feedback/sent/'])
     expect((await send({ message: 'm' }, 'https://other.example')).status).toBe(403)
     expect((await at('/feedback/send')).status).toBe(405)
     // Five a minute, which the runtime here counts exactly: of six more, the last is not mailed.

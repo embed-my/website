@@ -16,32 +16,26 @@
   </header>
   <main>
     <h1>Feedback on EmbedMy Lesson</h1>
-    <p class="lead">Tell us what worked and what did not. No account is needed.</p>
-    <!-- Sent to the Worker (src/feedback.mjs), which mails it and sends the browser on to sent/ or failed/. -->
+    <p class="lead">One click tells us how it went. No account is needed.</p>
+    <!-- Sent to the Worker (src/feedback.mjs), which mails the answer and sends the browser on to
+         more/, where more can be said, or to failed/. The answer is the button pressed. -->
     <form action="/feedback/send" method="post">
-      <div class="field">
-        <label for="asked">What did you ask the chat for? <span class="optional">(optional)</span></label>
-        <input id="asked" name="asked" type="text" maxlength="300" autocomplete="off" aria-describedby="asked-hint">
-        <p class="hint" id="asked-hint">For example: a five-question quiz on the water cycle.</p>
-      </div>
-      <div class="field">
-        <label for="message">What happened, or what should be better?</label>
-        <textarea id="message" name="message" rows="6" maxlength="4000" required></textarea>
-      </div>
-      <div class="field">
-        <label for="email">Your email <span class="optional">(optional)</span></label>
-        <input id="email" name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="email-hint">
-        <p class="hint" id="email-hint">Only if you want an answer. We use it for nothing else.</p>
-      </div>
+      <fieldset class="rate">
+        <legend>Did it work for you?</legend>
+        <div class="choices">
+          <button type="submit" name="rating" value="worked"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>It worked</button>
+          <button type="submit" name="rating" value="failed"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>It didn't work</button>
+        </div>
+      </fieldset>
       <!-- No person sees or reaches this field: a script that fills every field fills it, and is not mailed. -->
       <div class="trap" aria-hidden="true">
         <label for="topic">Leave this field empty</label>
         <input id="topic" name="topic" type="text" tabindex="-1" autocomplete="off">
       </div>
       <input type="hidden" name="from" value="">
-      <button type="submit">Send feedback</button>
     </form>
-    <p class="note">Your message is mailed to us and kept in our mailbox; this server keeps no copy. Leave out other people's personal data.</p>
+    <p class="hint">On the next page you can tell us more or add a screenshot, if you like.</p>
+    <p class="note">Your answer is mailed to us and kept in our mailbox; this server keeps no copy.</p>
   </main>
   <footer>
     <ul>
