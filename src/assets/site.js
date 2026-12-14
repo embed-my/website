@@ -187,3 +187,25 @@ if (tocLinks.length) {
     targets.forEach((target) => target && observer.observe(target))
   }
 }
+
+// The home page's demo. Its player, Video.js, is most of the page's script, so it is fetched only
+// when the demo is first played: until then a button of the page's own stands over the poster. Its
+// press plays the video at once, inside the press as a browser asks, and the player takes the
+// video over once loaded. A visitor who pressed it from the keyboard is then on the player. Should
+// the player fail to load, the video gets the browser's controls.
+const demoPlay = document.querySelector('[data-demo-play]')
+const demo = demoPlay?.parentElement.querySelector('video')
+
+if (demoPlay && demo) {
+  demoPlay.hidden = false
+  demoPlay.addEventListener('click', () => {
+    const keyboard = demoPlay.matches(':focus-visible')
+    demoPlay.hidden = true
+    demo.play().catch(() => {})
+    import('/assets/video-player.js').then(
+      // The skin draws its controls in its shadow root: the first to take focus is the player's group.
+      () => keyboard && customElements.whenDefined('video-skin').then(() => demo.closest('video-skin').shadowRoot?.querySelector('[tabindex="0"]')?.focus()),
+      () => demo.setAttribute('controls', ''),
+    )
+  }, { once: true })
+}

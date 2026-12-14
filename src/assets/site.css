@@ -568,6 +568,9 @@ tbody th a:hover code { text-decoration: underline; }
    player's script has loaded as after. */
 .hero-video video-skin { display: block; aspect-ratio: 2464 / 1794; }
 .hero-video video { display: block; inline-size: 100%; block-size: auto; }
+/* Until the player is loaded, at the first press, the skin's frame: its round corners, and its
+   faint line just inside the edge. */
+.hero-video video-skin:not(:defined) { overflow: clip; border-radius: 28px; outline: 1px solid rgb(0 0 0 / 10%); outline-offset: -1px; }
 /* Its one action, support for the work: a heart before the words, masked as the site's icons are,
    in the warm red the code's tags take. */
 .button-support::before {
@@ -1414,6 +1417,16 @@ html[data-standalone] .play { padding: 1rem; }
 .hero { overflow-x: clip; }
 .hero-video { position: relative; container-type: inline-size; }
 .hero-video video-player { position: relative; z-index: 1; display: block; }
+/* Until the player is loaded, its play button, drawn as the player's own: a white disc in the
+   demo's middle, sized by its width, with a black triangle in both themes. */
+.demo-play { --size: clamp(2.625rem, 1rem + 6.7cqi, 3.75rem); position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; inline-size: var(--size); block-size: var(--size); margin: auto; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #000; cursor: pointer; }
+.demo-play[hidden] { display: none; }
+.demo-play:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.demo-play-icon { inline-size: 50%; block-size: 50%; fill: currentColor; stroke-width: 3; translate: 5% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .demo-play { transition: scale 0.15s var(--ease-out); }
+  .demo-play:hover { scale: 1.06; }
+}
 .hero-cards { z-index: 0; inset-block-end: 0; inset-inline-start: 0; inline-size: clamp(5.5rem, 25cqi, 10rem); translate: -36% 30%; rotate: 8deg; scale: -1 1; }
 /* Behind the demo a card's lines would show as stubs at its edge: the cards are plain there. */
 .hero-cards .p-on-fill { display: none; }
