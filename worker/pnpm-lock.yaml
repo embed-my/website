@@ -15,8 +15,8 @@ importers:
         specifier: 1.2.0
         version: 1.2.0
       '@missing-elements/h5p-mcp-app':
-        specifier: 0.7.1
-        version: 0.7.1(@missing-elements/h5p-runtime@1.0.7)
+        specifier: 0.7.2
+        version: 0.7.2(@missing-elements/h5p-runtime@1.0.7)
     devDependencies:
       '@types/node':
         specifier: 26.6.12
@@ -36,6 +36,9 @@ importers:
       h5p-mcp-app-0.7.0:
         specifier: npm:@missing-elements/h5p-mcp-app@0.7.0
         version: '@missing-elements/h5p-mcp-app@0.7.0(@missing-elements/h5p-runtime@1.0.7)'
+      h5p-mcp-app-0.7.1:
+        specifier: npm:@missing-elements/h5p-mcp-app@0.7.1
+        version: '@missing-elements/h5p-mcp-app@0.7.1(@missing-elements/h5p-runtime@1.0.7)'
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -461,6 +464,11 @@ packages:
 
   '@missing-elements/h5p-mcp-app@0.7.1':
     resolution: {integrity: sha512-zK5MtR/XEilwmQW+8/WokV0oPpAkN2OjgVXntVqcPVyPcrAM6FWN9vdbqebw3+zoiav/lyOFE03fklmSSX/1vA==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  '@missing-elements/h5p-mcp-app@0.7.2':
+    resolution: {integrity: sha512-6PPWmBzfqQJo8btsuOJlwS4yjNr1OOE0EK41FULdrSwgqJE3e+e5suarI+DVsa7dcQYSfw9XC82qHOLksroB+w==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1597,6 +1605,15 @@ snapshots:
       - '@missing-elements/h5p-runtime'
 
   '@missing-elements/h5p-mcp-app@0.7.1(@missing-elements/h5p-runtime@1.0.7)':
+    dependencies:
+      '@missing-elements/h5p-author': 1.5.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
+      '@modelcontextprotocol/server': 2.5.0
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@missing-elements/h5p-runtime'
+
+  '@missing-elements/h5p-mcp-app@0.7.2(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
       '@missing-elements/h5p-author': 1.5.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)

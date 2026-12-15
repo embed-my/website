@@ -28,7 +28,7 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
 - **An earlier release's files stay served.** A page opened before a release asks for its own
   release's files after it: a library's part, a script, its Service Worker. Each is named by its
   hash, so `scripts/stage.mjs` puts the earlier releases' files beside the current one's and none
-  takes another's place: 22 files for 0.5.5, 0.5.6, 0.6.1 and 0.7.0 beside 0.7.1, of the 20,000 a free Worker may serve; 0.6.0's are all in 0.6.1. An earlier
+  takes another's place: 23 files for 0.5.5, 0.5.6, 0.6.1, 0.7.0 and 0.7.1 beside 0.7.2, of the 20,000 a free Worker may serve; 0.6.0's are all in 0.6.1. An earlier
   release is a devDependency named by its version, `h5p-mcp-app-0.5.5`, pinned exactly
   ([`scripts/earlier.mjs`](scripts/earlier.mjs)). Its notice and licence lists, which keep their
   names, are served under `/h5p/earlier/<version>/`. One may be taken out once no tab opened under
@@ -86,10 +86,10 @@ curl -I https://mcp.embed-my.org/feedback/   # the feedback form: 200; then send
 
 ## A release of the packages
 
-With the pin moved in `package.json`, here from 0.7.1 to the next:
+With the pin moved in `package.json`, here from 0.7.2 to the next:
 
 ```sh
-pnpm add -D --save-exact h5p-mcp-app-0.7.1@npm:@missing-elements/h5p-mcp-app@0.7.1   # the release it replaces, kept among the earlier ones
+pnpm add -D --save-exact h5p-mcp-app-0.7.2@npm:@missing-elements/h5p-mcp-app@0.7.2   # the release it replaces, kept among the earlier ones
 pnpm test                                # each earlier release's files are held to be served still
 ```
 
