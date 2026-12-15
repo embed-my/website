@@ -70,7 +70,7 @@
               "description": "Changing an .h5p file the person has. Attach the .h5p file downloaded from the card of the first test case.",
               "prompt": "Add one more multiple choice question, about evaporation, to this activity.",
               "tools_triggered": "h5p_edit",
-              "expected_behavior": "Calls h5p_edit with the attached file as package. The card plays the five questions from the file, and ChatGPT asks the person to press \"Let the chat change it\" under the activity. On that press the card sends the activity's source to the chat as a message. ChatGPT then calls h5p_edit again with the changed source and the same file, and a new card plays six questions, the last about evaporation, with a button that downloads the changed .h5p file."
+              "expected_behavior": "Calls h5p_edit with the attached file as package. The card plays the five questions from the file, and ChatGPT asks the person to press \"Edit in chat\" under the activity. On that press the card sends the activity's source to the chat as a message. ChatGPT then calls h5p_edit again with the changed source and the same file, and a new card plays six questions, the last about evaporation, with a button that downloads the changed .h5p file."
             },
             {
               "description": "Listing what it can make",
