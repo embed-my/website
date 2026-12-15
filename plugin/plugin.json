@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "EmbedMy Lesson",
         "shortDescription": "Playable H5P lessons in chat",
-        "longDescription": "EmbedMy Lesson makes an interactive learning activity from what you give it, and plays it in the reply.\n\nStart from a topic, a text you paste, a PDF or another document you attach, or a video. Ask for a quiz, dialog cards, fill in the blanks, drag the words, a course presentation, an interactive book, a branching scenario, an interactive video or another of the 55 H5P content types it knows. ChatGPT writes the activity, EmbedMy Lesson checks it, and the card builds and plays it in your browser. From the card you download a .h5p file for Moodle or any other site that plays H5P.\n\n- An interactive video takes a video you attach, or the address of one on YouTube or Vimeo, and shows questions at the times you give.\n- Pictures can be ones you attach or ones ChatGPT draws.\n- Ask for a change, and a new card plays the changed activity.\n- Attach an .h5p file made elsewhere and ask for a change: the card opens and plays it, and on your press hands its text to ChatGPT to change.\n- No account and no sign-in.\n- Documents, videos, recordings, pictures and .h5p files you attach stay on your device and in ChatGPT: they never reach our server. A video on YouTube or Vimeo plays from there.\n- Our server checks the text of the activity and keeps nothing of it.\n\nCheck an activity before you use it with learners.\n\nEmbedMy Lesson is built on the open-source H5P Offline Player by Missing Elements. H5P is a registered trademark of H5P Group AS; Embed My is not affiliated with H5P Group.",
+        "longDescription": "EmbedMy Lesson makes an interactive learning activity from what you give it, and plays it in the reply.\n\nStart from a topic, a text you paste, a PDF or another document you attach, or a video. Ask for a quiz, dialog cards, fill in the blanks, drag the words, a course presentation, an interactive book, a branching scenario, an interactive video or another of the 55 H5P content types it knows. ChatGPT writes the activity, EmbedMy Lesson checks it, and the card builds and plays it in your browser. From the card you download a .h5p file for Moodle or any other site that plays H5P.\n\n- An interactive video takes a video you attach, or the address of one on YouTube or Vimeo, and shows questions at the times you give.\n- Pictures can be ones you attach or ones ChatGPT draws.\n- Ask for a change, and a new card plays the changed activity.\n- Attach an .h5p file, made here or elsewhere, and ask for a change: the card plays it and gives ChatGPT its text, and ChatGPT asks for the changes, which the card makes to a copy of the file in your browser.\n- No account and no sign-in.\n- Documents, videos, recordings, pictures and .h5p files you attach stay on your device and in ChatGPT: they never reach our server. A video on YouTube or Vimeo plays from there.\n- Our server checks the text of the activity, or of the changes, and keeps nothing of it.\n\nCheck an activity before you use it with learners.\n\nEmbedMy Lesson is built on the open-source H5P Offline Player by Missing Elements. H5P is a registered trademark of H5P Group AS; Embed My is not affiliated with H5P Group.",
         "developerName": "Embed My",
         "category": "Education & Research",
         "capabilities": [
@@ -67,10 +67,10 @@
               "expected_behavior": "Calls h5p_types for Interactive Video, then h5p_play. The card plays the YouTube video and pauses it twice within its 19 seconds, each time for a True/False question about what is said. At the end a summary lists both answers with their scores."
             },
             {
-              "description": "Changing an .h5p file the person has. Attach the .h5p file downloaded from the card of the first test case.",
+              "description": "Changing an .h5p file the person has. Attach the .h5p file downloaded from the card of the first test case; when ChatGPT answers, write \"Go on\".",
               "prompt": "Add one more multiple choice question, about evaporation, to this activity.",
               "tools_triggered": "h5p_edit",
-              "expected_behavior": "Calls h5p_edit with the attached file as package. The card plays the five questions from the file, and ChatGPT asks the person to press \"Edit in chat\" under the activity. On that press the card sends the activity's source to the chat as a message. ChatGPT then calls h5p_edit again with the changed source and the same file, and a new card plays six questions, the last about evaporation, with a button that downloads the changed .h5p file."
+              "expected_behavior": "Calls h5p_edit with the attached file as package. The card plays the five questions from the file and gives ChatGPT the activity's text, and ChatGPT answers in one line that it makes the change once the person writes again. On \"Go on\", ChatGPT calls h5p_edit again with the same file and a list of changes that adds the question. The new card makes them to a copy of the file in the browser and plays six questions, the last about evaporation, with a button that downloads the changed .h5p file."
             },
             {
               "description": "Listing what it can make",
@@ -98,7 +98,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Changes an .h5p file you have: attach one made here or elsewhere, and ask for a change. An activity made earlier keeps playing with the H5P libraries it was made with."
+        "release_notes": "Changes an .h5p file you have: attach one made here or elsewhere, and ask for a change. The file stays in your browser: ChatGPT asks for the changes, and the card makes them to a copy. An activity made earlier keeps playing with the H5P libraries it was made with."
       }
     }
   }

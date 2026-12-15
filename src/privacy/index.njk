@@ -31,7 +31,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <ul>
       <li>No account, no cookies and no advertising. No analytics: Cloudflare only counts our server's requests, without their content.</li>
       <li>An activity is built and played in your browser. A file you add stays on your device and in your chat app: it never reaches a server of ours.</li>
-      <li>Our app's server checks the text of the activity the chat writes, and keeps nothing of it.</li>
+      <li>Our app's server checks the text of the activity the chat writes, or of the changes it asks for, and keeps nothing of it.</li>
       <li>A message you send with the feedback form is mailed to us. The server keeps no copy.</li>
     </ul>
   </section>
@@ -63,6 +63,11 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
         data included, can be in it.
       </li>
       <li>
+        <strong>To change an <code>.h5p</code> file you have, the changes the chat asks for:</strong>
+        each names a place in the activity's text, with its new words and, for a replacement, the
+        words it replaces. Anything you put in your request can be in them.
+      </li>
+      <li>
         <strong>For a file you attached, the chat's reference to it, where the chat sends one:</strong>
         an id, the file's name and type, and an address in the chat's file store. Our server reads
         the id, the name and the type, and hands them to the app's card in your chat. It never opens
@@ -76,7 +81,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     </ul>
     <p>
       Our server checks the source against the rules of its H5P content type and answers whether
-      it is valid, with a short outline of what it holds. That is the only use: to show you the
+      it is valid, with a short outline of what it holds; of the changes, it checks only their form. That is the only use: to show you the
       activity you asked for. In the terms of the EU's GDPR, we process the request because you
       ask for it by using the app (Article 6(1)(b)).
     </p>
@@ -91,8 +96,8 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <p>The app's card in your chat shows the play page our server serves, at {{ site.app.server }}, or opens it in a new tab where the chat does not show it. The page builds the activity and plays it in your browser. Your browser asks Cloudflare for the page's files, as it asks any web host, so Cloudflare sees your IP address. The activity is not in that request: it travels in the part of the address that a browser never sends.</p>
     <ul>
       <li>Where the chat sent a reference to a file you attached, your browser fetches the file straight from the chat's file store, and it goes nowhere else.</li>
-      {#- h5p_edit, in h5p-mcp-app 0.6.0: its README, *What the server receives*. -#}
-      <li>Where you ask the chat to change an <code>.h5p</code> file you have, the page opens the file in your browser, plays it and reads the activity's text from it. The page sends nothing of it until you press “Edit in chat”. The card then puts that text into your chat as a message, where your chat app handles it as anything you write. The chat sends the changed text to our server to be checked, as it does for an activity it wrote. The file itself, with its pictures and videos, never reaches our server.</li>
+      {#- h5p_edit, in h5p-mcp-app 0.7.1: its README, *What the server receives*. -#}
+      <li>Where you ask the chat to change an <code>.h5p</code> file you have, the page opens the file in your browser and plays it. It gives the chat the activity's text, less what no person reads, such as its authors' names: the chat reads it with your next message, or, in a chat that does not take it so, when you press “Edit in chat”, as a message your chat app handles as anything you write. The chat then asks for its changes, and the page makes them to a copy of the file in your browser. Of its text, only what the chat writes in a change reaches our server; the file itself, with its pictures and videos, never does.</li>
       {#- ChatGPT saved 8 MB and silently refused 16 MB (2026-11-24). -#}
       <li>The chat saves an activity's <code>.h5p</code> up to a size it sets. For a bigger one whose file plays from the chat, Download opens a tab of that page, which fetches the file again, builds the <code>.h5p</code> and saves it to your computer. Where the file is already in the page, the page says how to open Download in a new tab, which saves it the same way.</li>
       <li>Where a chat shows no card, it hands you the activity's source for the <a href="{{ site.app.build }}">build page</a> our server serves beside the play page. It builds and plays the activity in your browser in the same way: your browser asks Cloudflare for the page's files, and the source you paste, or that the link carries after its <code>#</code>, is not sent.</li>
