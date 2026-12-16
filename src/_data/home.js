@@ -25,7 +25,7 @@ export default {
     items: [
       { name: `Make an activity in your chat, from ${count} content types`, status: "available" },
       { name: "Play it in the reply and download its .h5p file", status: "available" },
-      { name: "Change an .h5p file made elsewhere", status: "progress" },
+      { name: "Change an .h5p file you already have", status: "available" },
       { name: "Download a SCORM package for an LMS", status: "planned" },
       { name: "Save one HTML file to share with learners, with no LMS", status: "planned" },
       { name: "Edit an activity by hand in its card", status: "planned" },
@@ -34,8 +34,9 @@ export default {
   // What EmbedMy Lesson makes, under "What you can make": six of its content types, each with a
   // request that makes one, what it is in a line, and the drawing of its card
   // (_includes/art/<art>.svg) in one of the logo's four colours (`hue`: site.css's --hue-*). The
-  // requests are the app's own examples and test cases (plugin/plugin.json), so each has made
-  // what is drawn under it.
+  // requests are the app's own examples and test cases (plugin/plugin.json), so each has made what
+  // is drawn under it. The course presentation's request was a test case until 1.1.0, where the
+  // test case for h5p_edit took its place.
   activities: [
     {
       name: "Question Set",

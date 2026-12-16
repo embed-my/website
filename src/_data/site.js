@@ -19,7 +19,7 @@ export default {
   // and mails to `contact`.
   app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org", url: "https://mcp.embed-my.org/mcp", build: "https://mcp.embed-my.org/h5p/build/", feedback: "https://mcp.embed-my.org/feedback/", chatgpt },
   // When the privacy page and the terms page each last changed what they say: the date they show.
-  legalUpdated: { privacy: "14 December 2026", terms: "3 December 2026" },
+  legalUpdated: { privacy: "16 December 2026", terms: "3 December 2026" },
   // What the site is, in a line: under the name in the top bar. It is the app's line in ChatGPT's
   // listing (plugin/plugin.json, shortDescription), with "your AI" added for a reader who is not
   // in a chat as they read it.
