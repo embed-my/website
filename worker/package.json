@@ -16,7 +16,7 @@
   "dependencies": {
     "@missing-elements/h5p-author": "1.5.0",
     "@missing-elements/h5p-libraries": "1.2.0",
-    "@missing-elements/h5p-mcp-app": "0.7.2"
+    "@missing-elements/h5p-mcp-app": "0.8.0"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
@@ -26,6 +26,7 @@
     "h5p-mcp-app-0.6.1": "npm:@missing-elements/h5p-mcp-app@0.6.1",
     "h5p-mcp-app-0.7.0": "npm:@missing-elements/h5p-mcp-app@0.7.0",
     "h5p-mcp-app-0.7.1": "npm:@missing-elements/h5p-mcp-app@0.7.1",
+    "h5p-mcp-app-0.7.2": "npm:@missing-elements/h5p-mcp-app@0.7.2",
     "typescript": "7.0.2",
     "vitest": "5.1.2",
     "wrangler": "4.173.1"
