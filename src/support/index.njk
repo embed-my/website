@@ -35,20 +35,26 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       <dt>The card says “The activity opens in a new tab”</dt>
       <dd>Your chat does not play the activity inside a reply. Choose “Open the activity”: it is built and played in your browser all the same.</dd>
       <dt>The chat shows no card</dt>
-      <dd>The chat hands you the activity's source instead. Paste it, or open it, on the <a href="{{ site.app.build }}">build page</a>, which builds and plays it in your browser.</dd>
-      <dt>You asked to change an <code>.h5p</code> file, and the chat answered in one line</dt>
-      <dd>That is the first step: the card gives the chat the activity's text for your next message. Write again (“Go on” is enough). If your chat cannot take the text that way, the card shows “Edit in chat” under the activity instead: press it, and the text goes to the chat as a message. If the chat asks you to press it and there is no such button, tell the chat, and it opens the file again. A file with more than 60,000 characters of text cannot be changed this way.</dd>
-      <dt>You changed the activity yourself, outside the chat</dt>
-      <dd>On the build page or in another H5P editor: the chat sees your changes only in the file. Attach the <code>.h5p</code> you saved to the chat, and ask there for the next change. The chat starts its list of changes again for that file, so yours stay as you made them.</dd>
+      <dd>The chat hands you the activity's source instead. Paste it, or open it, on the <a href="{{ site.app.build }}">build page</a>, which builds and plays it in your browser. An <code>.h5p</code> file you have can be changed only in a chat that shows the card: in one without, the chat offers to make the activity anew.</dd>
+      {#- h5p_edit, in h5p-mcp-app 0.8.0: the first call opens the file, and the card gives the chat its
+          text for the next message; only ChatGPT is known to hand the card an attached file. -#}
+      <dt id="change-a-file">You asked to change an <code>.h5p</code> file, and nothing changed yet</dt>
+      <dd>The chat reads the file first: the card plays it and gives the chat its text. The chat may answer in one line, or ask what to change. Reply with the change, or “Go on” if you said it already. If an “Edit in chat” button shows under the activity, press it instead: it sends the text to the chat as a message. If the chat asks you to press it and there is no such button, say so in the chat, and it opens the file again. Outside ChatGPT, the card asks you to choose the file from your computer each time it opens: it stays in your browser. A very long activity, over 60,000 characters of text, cannot be changed this way.</dd>
+      <dt>The card says “It does not play here” when you open a file</dt>
+      <dd>The app plays the 55 H5P content types it knows, and this file is of another, or it is damaged: the card says why. Choose another file, or ask the chat to make the activity anew.</dd>
+      <dt>The card says some changes were not applied</dt>
+      <dd>The card says how many of the chat's changes it applied, and what is left to fix. The chat has been told: send it a message, and it fixes them. If the card says the chat does not know of them, press “Ask the chat to fix it”, or tell the chat.</dd>
+      <dt id="changed-elsewhere">You changed the file yourself, outside the chat</dt>
+      <dd>The chat cannot see changes made in another H5P editor or on the <a href="{{ site.app.build }}">build page</a>. Save the <code>.h5p</code>, attach it in the same chat, and ask there for the next change. The chat then starts afresh from that file, so your changes stay.</dd>
       <dt>“Your video could not be fetched from the chat”</dt>
       <dd>Its address in the chat may have run out. Choose the file from your computer when the page asks: it stays in your browser.</dd>
       {#- Measured: ChatGPT saved 8 MB and silently refused 16 MB (2026-11-24). -#}
       <dt>The activity is bigger than the chat can save</dt>
-      <dd>The chat saves up to a size it sets. Above that, when your file plays from the chat, Download opens a tab of the play page that fetches it, builds the <code>.h5p</code>, saves it and closes. When the page says to, right-click Download, or press and hold it, and open the link in a new tab: that tab saves it. A changed copy of a file you have has no such tab: above that size, it may not save.</dd>
+      <dd>The chat saves up to a size it sets. Above that, when your file plays from the chat, Download opens a tab of the play page that fetches it, builds the <code>.h5p</code>, saves it and closes. When the page says to, right-click Download, or press and hold it, and open the link in a new tab: that tab saves it. A changed copy of your own file opens no such tab: above that size, it may not save. If that happens, tell us with the <a href="{{ site.app.feedback }}">feedback form</a>.</dd>
       <dt>Using the activity elsewhere</dt>
       <dd>The <code>.h5p</code> file plays in Moodle or any other H5P site. The <a href="{{ site.app.build }}">build page</a> builds and plays a chat's source in your browser too.</dd>
       <dt>Your H5P site refuses the file</dt>
-      <dd>The activity is built with current H5P libraries, which need an up-to-date site: Moodle 4.5.11, 5.0.7, 5.1.4 or later, or the WordPress H5P plugin 1.17 or later. If the site says the file needs a newer H5P, update it, or ask whoever runs it to. A changed copy of a file you have keeps that file's libraries; “With current libraries”, under the activity, builds it with current ones.</dd>
+      <dd>The activity is built with current H5P libraries, which need an up-to-date site: Moodle 4.5.11, 5.0.7, 5.1.4 or later, or the WordPress H5P plugin 1.17 or later. If the site says the file needs a newer H5P, update it, or ask whoever runs it to. A changed copy of your own file keeps that file's libraries, so it plays where the file played. The card says if a change needs one the file lacks; “With current libraries”, under the activity, builds the copy with current ones, which need an up-to-date site.</dd>
     </dl>
   </section>
 

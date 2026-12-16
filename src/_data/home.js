@@ -34,8 +34,8 @@ export default {
   // What EmbedMy Lesson makes, under "What you can make": six of its content types, each with a
   // request that makes one, what it is in a line, and the drawing of its card
   // (_includes/art/<art>.svg) in one of the logo's four colours (`hue`: site.css's --hue-*). The
-  // requests are the app's own examples and test cases (plugin/plugin.json), so each has made
-  // what is drawn under it.
+  // requests are the app's own examples and test cases (plugin/plugin.json), the course
+  // presentation's until 1.1.0 gave its place to h5p_edit's, so each has made what is drawn under it.
   activities: [
     {
       name: "Question Set",

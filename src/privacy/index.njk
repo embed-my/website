@@ -31,7 +31,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <ul>
       <li>No account, no cookies and no advertising. No analytics: Cloudflare only counts our server's requests, without their content.</li>
       <li>An activity is built and played in your browser. A file you add stays on your device and in your chat app: it never reaches a server of ours. To change an <code>.h5p</code> file you have, the app gives its text to your chat.</li>
-      <li>Our app's server checks the text of an activity the chat writes, or the changes the chat writes to one, and keeps nothing of either.</li>
+      <li>Our app's server checks the text of an activity the chat writes, or the changes the chat writes to one, which can quote your file, and keeps nothing of either.</li>
       <li>A message you send with the feedback form is mailed to us. The server keeps no copy.</li>
     </ul>
   </section>
@@ -65,10 +65,12 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       <li>
         <strong>The changes, when you change an <code>.h5p</code> file you have:</strong> each says
         where in the activity it applies and what goes there: new words, or a part the chat copied
-        from the file, and to replace words, the words it replaces. Each request repeats every change
-        asked for in that file so far, with a fingerprint of the file's text: eight letters and
-        digits worked out from it, which say which text the changes were written for and hold none
-        of it. Anything you put in your request, and any text of the file, can be in the changes.
+        from the file. A change that replaces words also holds the words it replaces. Each request
+        repeats every change asked for in that file so far, with a short code of eight letters and
+        digits worked out from the text the chat was given of the file. The code tells the card
+        which text the changes were written for; it holds none of that text, and the text cannot be
+        worked back out of it. Anything you put in your request, and any text of the file, can be in
+        the changes.
       </li>
       <li>
         <strong>For a file you attached, the chat's reference to it, where the chat sends one:</strong>
@@ -91,7 +93,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     </p>
     <p>
       <strong>It keeps nothing.</strong> It writes no log of a request, has no database and stores
-      nothing. Cloudflare's logs of the server's requests are switched off.
+      nothing. Cloudflare's logs of the server's requests, Workers Logs, are switched off.
     </p>
   </section>
 
@@ -99,14 +101,23 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <h2 id="play">Playing and saving the activity</h2>
     <p>The app's card in your chat shows the play page our server serves, at {{ site.app.server }}, or opens it in a new tab where the chat does not show it. The page builds the activity and plays it in your browser. Your browser asks Cloudflare for the page's files, as it asks any web host, so Cloudflare sees your IP address. The activity is not in that request: it travels in the part of the address that a browser never sends.</p>
     <ul>
-      <li>Where the chat sent a reference to a file you attached, your browser fetches the file straight from the chat's file store, and it goes nowhere else.</li>
-      {#- h5p_edit, in h5p-mcp-app 0.7.2: its README, *What the server receives*. -#}
-      <li>Where you ask the chat to change an <code>.h5p</code> file you have, the page opens the file in your browser and plays it. It gives your chat the activity's text, so that the chat can write the changes. It leaves out the names of the people who made the file, their notes and technical details such as internal ids, but not names or other personal data written in the activity itself. Where your chat allows it, the text goes with your next message, with no button to press, and the page says under the activity that your chat has it. Where your chat does not, the page shows “Edit in chat” there instead, which sends the text as a message, as if you had typed it. Either way your chat app's maker receives it, as anything in your conversation. The chat then writes the changes. The page makes them to a copy of the file in your browser and tells the chat how they went. Our server gets only those changes, with any words the chat copies into them from the file. It never gets the file, or its pictures and videos. A file with more than 60,000 characters of text is not given to the chat, and cannot be changed this way.</li>
+      <li>Where the chat sent a reference to a file you attached, your browser fetches the file straight from the chat's file store, and the file goes nowhere else. Of an <code>.h5p</code> file you change, the text goes to your chat, as below.</li>
+      {#- h5p_edit, in h5p-mcp-app 0.8.0: its README, *What the server receives*, and the card's
+          tellModel (ui/update-model-context, else ChatGPT's setWidgetState), called once the file opens. -#}
+      <li>Where you ask the chat to change an <code>.h5p</code> file you have, the page opens the file in your browser and plays it: in ChatGPT, the file you attached; in another chat, one you choose in the card.
+        <ul>
+          <li><strong>Its text goes to your chat,</strong> so that the chat can write the changes: the activity's title, texts, questions and answers, with the file's name. Left out are the names of the people who made the file, their notes and technical details such as internal ids. Names or other personal data written in the activity itself stay in.</li>
+          <li><strong>When:</strong> where your chat allows it, the page gives your chat the text as soon as the file opens, with no button to press, and the chat reads it with your next message. The page then says under the activity that your chat has it. Where your chat does not allow it, the page shows “Edit in chat” instead, which sends the text as a message in your name, marked as sent by the card. Either way your chat app's maker receives it, as anything in your conversation.</li>
+          <li><strong>The changes:</strong> the chat writes them, and the page applies them to a copy of the file in your browser. It then tells the chat how they went, with the file's text again.</li>
+          <li><strong>Our server gets</strong> the chat's changes, with any words they quote from the file, the short code described above, and the chat's reference to the file. It never gets the file, or its pictures and videos.</li>
+          <li>A file with more than 60,000 characters of text is not given to the chat, and cannot be changed this way.</li>
+        </ul>
+      </li>
       {#- ChatGPT saved 8 MB and silently refused 16 MB (2026-11-24). -#}
-      <li>The chat saves an activity's <code>.h5p</code> up to a size it sets. For a bigger one whose file plays from the chat, Download opens a tab of that page, which fetches the file again, builds the <code>.h5p</code> and saves it to your computer. Where the file is already in the page, the page says how to open Download in a new tab, which saves it the same way. A changed copy of a file you have has no such tab: above that size, it may not save.</li>
+      <li>The chat saves an activity's <code>.h5p</code> up to a size it sets. For a bigger one whose file plays from the chat, Download opens a tab of that page, which fetches the file again, builds the <code>.h5p</code> and saves it to your computer. Where the file is already in the page, the page says how to open Download in a new tab, which saves it the same way. A changed copy of your own file opens no such tab: above that size, it may not save.</li>
       <li>Where a chat shows no card, it hands you the activity's source for the <a href="{{ site.app.build }}">build page</a> our server serves beside the play page. It builds and plays the activity in your browser in the same way: your browser asks Cloudflare for the page's files, and the source you paste, or that the link carries after its <code>#</code>, is not sent.</li>
       <li>Where an activity names a picture or a video by web address, your browser fetches it from that site, and asks YouTube or Vimeo whether a video is there. A video on YouTube, Vimeo or a similar service plays from that service, which may set its own cookies. A few content types load fonts or tools from other services in the same way.</li>
-      <li>Your browser keeps the activity's files, and those of an <code>.h5p</code> file you open to change, in its storage for {{ site.app.server }}, on your device, so that the player can serve them. Clearing that address's data in your browser removes them. Your answers in the activity are not kept.</li>
+      <li>Your browser keeps the activity's files, and those of an <code>.h5p</code> file you open to change, in its storage for {{ site.app.server }}, on your device, so that the player can serve them. It keeps a list of the activities played there too: each one's file name or address, its title, the authors and licence it names, and when it was last played. Clearing that address's data in your browser removes them. Your answers in the activity are not kept.</li>
     </ul>
   </section>
 
@@ -144,7 +155,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
   <section aria-labelledby="others">
     <h2 id="others">Who else takes part</h2>
     <ul>
-      <li><strong>The maker of your chat app</strong> runs the chat and decides what it sends to the app. It keeps your conversation, with what the app's card gives it, such as an <code>.h5p</code> file's text, under its own policy. For example: <a href="https://openai.com/policies/privacy-policy/">OpenAI's privacy policy</a> (ChatGPT), <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a> (Claude), <a href="https://x.ai/legal/privacy-policy">xAI's privacy policy</a> (Grok).</li>
+      <li><strong>The maker of your chat app</strong> runs the chat and decides what it sends to the app. It keeps your conversation, with what the app's card gives it, such as an <code>.h5p</code> file's name and text and how the changes to it went, under its own policy. For example: <a href="https://openai.com/policies/privacy-policy/">OpenAI's privacy policy</a> (ChatGPT), <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a> (Claude), <a href="https://x.ai/legal/privacy-policy">xAI's privacy policy</a> (Grok).</li>
       <li><strong>Cloudflare</strong> runs our server, serves its play page and its feedback form, and delivers the form's message to our mailbox, as our processor. For our account it counts the requests, their outcomes and the time they took, without their content, and shows those counts for up to three months. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
       <li><strong>GitHub</strong> hosts this site. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
       <li><strong>Proton</strong> hosts our mailbox, where an email or a feedback message you write to us is kept. See <a href="https://proton.me/legal/privacy">Proton's privacy policy</a>.</li>

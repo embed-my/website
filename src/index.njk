@@ -269,7 +269,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
         </div>
         <div>
           <dt>Where your files go</dt>
-          <dd>Nowhere. A file you add stays on your device and in your chat app; to change an <code>.h5p</code> file, the app gives its text to your chat. Our server checks the activity's text, or the changes, and keeps nothing of it: the <a href="/privacy/">privacy page</a> has it in full.</dd>
+          <dd>Not to us. A file you add stays on your device and in your chat app. To change an <code>.h5p</code> file, the card gives its text to your chat. Our server checks the activity's text, or the changes the chat writes, which can quote your file, and keeps nothing of them: the <a href="/privacy/">privacy page</a> has it in full.</dd>
         </div>
         <div>
           <dt>What you keep</dt>
@@ -277,7 +277,11 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
         </div>
         <div>
           <dt>How you change it</dt>
-          <dd>By asking: for another question, a simpler text or a different order. A new card plays the changed activity. For an <code>.h5p</code> file you already have, from here or another site, attach it and say what to change. The chat answers in one line first: write again (“Go on” is enough), and a new card plays a changed copy for you to download. It cannot add pictures or other files to it. Changed it yourself, on the build page or in another H5P editor? Attach the new file: the chat sees your changes only in the file.</dd>
+          <dd>By asking: for another question, a simpler text or a different order. A new card plays the changed activity.</dd>
+        </div>
+        <div>
+          <dt>A file you already have</dt>
+          <dd>Attach an <code>.h5p</code> file, made here or elsewhere, and say what to change. The chat may first answer in one line, or ask what to change: reply (“Go on” is enough if you said it), and a new card plays a changed copy for you to download. The copy keeps the file's pictures; the chat cannot add new ones from your computer. Changed the file yourself, in another H5P editor or on the <a href="{{ site.app.build }}">build page</a>? Attach it again in the same chat: the chat sees your changes only in the file.</dd>
         </div>
         <div>
           <dt>What it costs</dt>
@@ -461,6 +465,14 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
             <p>Check every activity before you use it with learners. The chat writes its questions and answers, and an AI chat can be wrong. Ask for a change, and a new card plays the changed activity.</p>
           </div>
         </details>
+        {#- h5p_edit, in h5p-mcp-app 0.8.0: only ChatGPT is known to hand the card an attached file
+            (toolkit design/mcp.md); elsewhere the card asks for it. Tried in ChatGPT on 2026-12-16. -#}
+        <details>
+          <summary>Can it change an <code>.h5p</code> file I already have?</summary>
+          <div class="faq-answer">
+            <p>Yes, in a chat that shows the card. In ChatGPT, attach the file and say what to change; in another chat, the card asks you to choose the file from your computer. A new card plays a changed copy for you to download. If you change the file yourself elsewhere, attach the new one. The <a href="/support/#change-a-file">support page</a> has more.</p>
+          </div>
+        </details>
         <details>
           <summary>The chat shows no card. What now?</summary>
           <div class="faq-answer">
@@ -470,7 +482,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
         <details>
           <summary>Why does my Moodle or WordPress site refuse the file?</summary>
           <div class="faq-answer">
-            <p>The activity is built with current H5P libraries, which need an up-to-date site: Moodle 4.5.11, 5.0.7, 5.1.4 or later, or the WordPress H5P plugin 1.17 or later. If the site says the file needs a newer H5P, update it, or ask whoever runs it to.</p>
+            <p>The activity is built with current H5P libraries, which need an up-to-date site: Moodle 4.5.11, 5.0.7, 5.1.4 or later, or the WordPress H5P plugin 1.17 or later. If the site says the file needs a newer H5P, update it, or ask whoever runs it to. A changed copy of your own file keeps that file's libraries, so it plays where the file played. The card says if a change needs one the file lacks; “With current libraries”, under the activity, builds the copy with current ones, which need an up-to-date site.</p>
           </div>
         </details>
       </div>
