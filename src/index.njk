@@ -76,7 +76,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
       </div>
       {#- The demo, a recording of EmbedMy Lesson in a chat, in Video.js's player. Nothing of the
           video or the player is fetched before it is played: until then the poster, its frame at
-          36 seconds, shows under a play button of the page's own, drawn as the player's, and
+          39 seconds, shows under a play button of the page's own, drawn as the player's, and
           site.js loads the player at its press. The poster is set on the player for its skin and on
           the video for the moment before. The video's width and height are the recording's, for its
           box. It has no controls of the browser's, which a phone draws dark over the poster. The
@@ -88,12 +88,12 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
             and a ticked answer over its upper one, where the player shows no control. -#}
         <span class="deco hero-cards">{{ piece("cards", "violet") }}</span>
         <span class="deco hero-check">{{ piece("check", "amber") }}</span>
-        <video-player poster="/demo/EmbedMy_Lesson_Demo.webp">
+        <video-player poster="/demo/EmbedMy_Lesson_Demo_2.webp">
           <video-skin>
-            <video src="/demo/EmbedMy_Lesson_Demo_1.mp4" poster="/demo/EmbedMy_Lesson_Demo.webp" preload="none" playsinline width="2464" height="1794" aria-label="EmbedMy Lesson demo: activities made and played in a chat"><a href="/demo/EmbedMy_Lesson_Demo_1.mp4">Watch the EmbedMy Lesson demo</a></video>
+            <video src="/demo/EmbedMy_Lesson_Demo_2.mp4" poster="/demo/EmbedMy_Lesson_Demo_2.webp" preload="none" playsinline width="2464" height="1794" aria-label="EmbedMy Lesson demo: activities made, changed and played in a chat"><a href="/demo/EmbedMy_Lesson_Demo_2.mp4">Watch the EmbedMy Lesson demo</a></video>
           </video-skin>
         </video-player>
-        <a class="demo-play" href="/demo/EmbedMy_Lesson_Demo_1.mp4" data-demo-play aria-label="Play the demo">{{ icon("play", "demo-play-icon") }}</a>
+        <a class="demo-play" href="/demo/EmbedMy_Lesson_Demo_2.mp4" data-demo-play aria-label="Play the demo">{{ icon("play", "demo-play-icon") }}</a>
       </div>
     </div>
   </section>
