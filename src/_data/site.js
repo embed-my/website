@@ -19,7 +19,7 @@ export default {
   // and mails to `contact`.
   app: { name: "EmbedMy Lesson", server: "mcp.embed-my.org", url: "https://mcp.embed-my.org/mcp", build: "https://mcp.embed-my.org/h5p/build/", feedback: "https://mcp.embed-my.org/feedback/", chatgpt },
   // When the privacy page and the terms page each last changed what they say: the date they show.
-  legalUpdated: { privacy: "16 December 2026", terms: "3 December 2026" },
+  legalUpdated: { privacy: "17 December 2026", terms: "17 December 2026" },
   // What the site is, in a line: under the name in the top bar. It is the app's line in ChatGPT's
   // listing (plugin/plugin.json, shortDescription), with "your AI" added for a reader who is not
   // in a chat as they read it.
@@ -41,7 +41,7 @@ export default {
       href: null,
       // The card has played in ChatGPT, Claude and Grok (2026-11-25; Claude in the card itself 2026-12-02).
       kind: "Connector for chat apps",
-      description: "Describe a lesson in your chat app and get an H5P activity, from a quiz to a branching scenario: play it in the reply or in your browser, and download a .h5p file for Moodle or any other H5P site.",
+      description: "Describe a lesson in your chat app and get an H5P activity, from a quiz to a branching scenario: play it in the reply or in your browser, and download a .h5p file for Moodle or any other H5P site. It also changes an .h5p file you already have.",
       links: [
         { text: "Add to ChatGPT", href: chatgpt },
         { text: "Support", href: "/support/" },

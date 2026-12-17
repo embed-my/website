@@ -13,7 +13,7 @@ topbarLinks:
   - { href: "#roadmap", text: "Roadmap" }
   - { href: "#faq", text: "FAQ" }
 # What a search result shows under the title: 155 characters at most, or it is cut.
-description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interactive video or any of 55 H5P content types, with a .h5p file for Moodle. Free, no account."
+description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P content types as a .h5p file for Moodle, or change an .h5p file you have. Free, no account."
 ---
 {#- The page's icons, drawn in the page as the theme switch's are, since the policy loads no image
     but the site's (a mask from a data: address is an image to it). Each is painted in the words'
@@ -54,6 +54,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
           Describe a lesson and get a quiz, an interactive video or any of
           <a href="{{ home.types.href }}">{{ home.types.count }}&nbsp;H5P content types</a>, playing
           right in the reply, with a <code>.h5p</code> file for Moodle or any other H5P site.
+          It changes an <code>.h5p</code> file you already have, too.
           No account, and we keep nothing you make.
         </p>
         {#- In the first screen, the two ways to add the app: its page in ChatGPT, and the connector's
@@ -113,7 +114,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
         <div class="maker-words">
           <header class="band-head">
             <h2 id="activities-heading">What you can make</h2>
-            <p>Quizzes, interactive videos, presentations, branching scenarios and more. Ask for a content type by name, or describe the lesson and let the chat choose. Each request here made the activity under it.</p>
+            <p>Quizzes, interactive videos, presentations, branching scenarios and more. Ask for a content type by name, or describe the lesson and the chat asks which one you want. Each request here made the activity under it.</p>
           </header>
           <fieldset class="picks">
             <legend class="visually-hidden">Choose a content type to see a request that makes one</legend>
@@ -200,7 +201,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
         </li>
         <li>
           <h3>Describe the lesson</h3>
-          <p>Give it a topic, your own text, a PDF or a video, and say which activity you want. Not sure which? Let the chat choose.</p>
+          <p>Give it a topic, your own text, a PDF or a video, and say which activity you want. Name none, and the chat asks which. Or attach an <code>.h5p</code> file you have and say what to change.</p>
         </li>
         <li>
           <h3>Play it, then take it with you</h3>
@@ -216,8 +217,9 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
       of. The title says what that is worth to the person waiting, and the figure under it is why. Each bar has its name over it and its count in words at its end, so nothing is said by
       colour or by length alone, and a screen reader reads a list of two names and two counts.
       The bars are drawn from the counts. Under them two more counts, laid out as the ledger is:
-      the quiz's are the build page's, and the notes' are the sizes of h5p-author 1.4.3's
-      references/types, which the app's server hands a chat (208 to 3,136 tokens, 2026-12-11). -#}
+      the quiz's are the build page's, and the notes' are the sizes of h5p-author 1.6.0's
+      references/types, which the app's server hands a chat (208 to 3,136 tokens, as in 1.4.3;
+      counted again 2026-12-17). -#}
   <section class="band band-tint numbers" id="numbers" aria-labelledby="numbers-heading">
     <div class="wrap">
       <header class="band-head">
@@ -261,7 +263,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
       <dl class="ledger">
         <div>
           <dt>What you start from</dt>
-          <dd>A topic, a text you paste, a PDF or another document, or a video: one you attach, or its address on YouTube or Vimeo. Or an <code>.h5p</code> file you already have, to change.</dd>
+          <dd>A topic, a text you paste, a PDF or another document, or a video: one you attach, or its address on YouTube or Vimeo. Your own pictures and recordings can go into the activity too. Or an <code>.h5p</code> file you already have, to change.</dd>
         </div>
         <div>
           <dt>Where it is built</dt>
@@ -278,6 +280,13 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
         <div>
           <dt>How you change it</dt>
           <dd>By asking: for another question, a simpler text or a different order. A new card plays the changed activity.</dd>
+        </div>
+        {#- The source names its language, and the build takes each library's own translation of its
+            buttons and messages for it (h5p-author's README, `language`); translating a file is the
+            listing's test case (plugin/plugin.json). -#}
+        <div>
+          <dt>In your language</dt>
+          <dd>Ask in your language, or name another. The chat writes the activity in it, and the buttons and messages come in H5P's own translation where the content type has one. An <code>.h5p</code> file you have can be translated too.</dd>
         </div>
         <div>
           <dt>A file you already have</dt>
@@ -465,12 +474,18 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
             <p>Check every activity before you use it with learners. The chat writes its questions and answers, and an AI chat can be wrong. Ask for a change, and a new card plays the changed activity.</p>
           </div>
         </details>
-        {#- h5p_edit, in h5p-mcp-app 0.8.0: only ChatGPT is known to hand the card an attached file
+        {#- h5p_edit, in h5p-mcp-app 0.8.1: only ChatGPT is known to hand the card an attached file
             (toolkit design/mcp.md); elsewhere the card asks for it. Tried in ChatGPT on 2026-12-16. -#}
         <details>
           <summary>Can it change an <code>.h5p</code> file I already have?</summary>
           <div class="faq-answer">
             <p>Yes, in a chat that shows the card. In ChatGPT, attach the file and say what to change; in another chat, the card asks you to choose the file from your computer. A new card plays a changed copy for you to download. If you change the file yourself elsewhere, attach the new one. The <a href="/support/#change-a-file">support page</a> has more.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can it make an activity in another language, or translate one?</summary>
+          <div class="faq-answer">
+            <p>Yes. Ask in the language you want, or name it, and the chat writes the activity in it. The buttons and messages come in H5P's own translation where the content type has one; the rest stay in English. To translate an <code>.h5p</code> file you have, attach it and ask: say “including its buttons and messages” to have those translated too.</p>
           </div>
         </details>
         <details>
@@ -482,7 +497,7 @@ description: "Describe a lesson in ChatGPT or Claude and get a quiz, an interact
         <details>
           <summary>Why does my Moodle or WordPress site refuse the file?</summary>
           <div class="faq-answer">
-            <p>The activity is built with current H5P libraries, which need an up-to-date site: Moodle 4.5.11, 5.0.7, 5.1.4 or later, or the WordPress H5P plugin 1.17 or later. If the site says the file needs a newer H5P, update it, or ask whoever runs it to. A changed copy of your own file keeps that file's libraries, so it plays where the file played. The card says if a change needs one the file lacks; “With current libraries”, under the activity, builds the copy with current ones, which need an up-to-date site.</p>
+            <p>The activity is built with current H5P libraries, which need an up-to-date site: Moodle 4.5.11, 5.0.7, 5.1.4 or later, or the WordPress H5P plugin 1.17 or later. If the site says the file needs a newer H5P, update it, or ask whoever runs it to. If it says you may not upload new libraries, or that a library is missing, the site lacks one the file needs, and installing one takes a permission a teacher does not have by default: ask the site's administrator, or whoever has that permission, to upload the file once, and then yours is accepted. The <a href="/support/#new-libraries">support page</a> says how. A changed copy of your own file keeps that file's libraries, so it plays where the file played. The card says if a change needs one the file lacks; “With current libraries”, under the activity, builds the copy with current ones, which need an up-to-date site.</p>
           </div>
         </details>
       </div>

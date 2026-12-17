@@ -59,8 +59,7 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
   `wrangler.jsonc` binds, which has to be a verified destination address of the account. A field no
   person sees stops a script that fills every field, and a limit of about five a minute for
   one Cloudflare location, which counts loosely, keeps the mailbox from a flood. `public/h5p/host.json` names the form to the
-  play page, which links it once the pinned h5p-mcp-app is a release that reads that file
-  (h5p-toolkit#390).
+  play page, which reads that file and links the form (h5p-toolkit#390).
 - **Tested in the Workers runtime.** `tests/worker.test.ts` has wrangler bundle the Worker and start
   it on this computer, and holds each answer to the server's on Node with the same options, word for
   word, and the config to its logs off, no store and one address.
