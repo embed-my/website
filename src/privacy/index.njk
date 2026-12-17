@@ -29,7 +29,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
   <section aria-labelledby="short">
     <h2 id="short">In short</h2>
     <ul>
-      <li>No account, no cookies and no advertising. No analytics: Cloudflare only counts our server's requests, without their content.</li>
+      <li>No account, no cookies and no advertising. No analytics: Cloudflare counts our server's requests, without their content, and your browser may tell it when one fails.</li>
       <li>An activity is built and played in your browser. A file you add stays on your device and in your chat app: it never reaches a server of ours. To change an <code>.h5p</code> file you have, the app gives its text to your chat.</li>
       <li>Our app's server checks the text of an activity the chat writes, or the changes the chat writes to one, which can quote your file, and keeps nothing of either.</li>
       <li>A message you send with the feedback form is mailed to us. The server keeps no copy.</li>
@@ -102,7 +102,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <p>The app's card in your chat shows the play page our server serves, at {{ site.app.server }}, or opens it in a new tab where the chat does not show it. The page builds the activity and plays it in your browser. Your browser asks Cloudflare for the page's files, as it asks any web host, so Cloudflare sees your IP address. The activity is not in that request: it travels in the part of the address that a browser never sends.</p>
     <ul>
       <li>Where the chat sent a reference to a file you attached, your browser fetches the file straight from the chat's file store, and the file goes nowhere else. Of an <code>.h5p</code> file you change, the text goes to your chat, as below.</li>
-      {#- h5p_edit, in h5p-mcp-app 0.8.0: its README, *What the server receives*, and the card's
+      {#- h5p_edit, in h5p-mcp-app 0.8.1: its README, *What the server receives*, and the card's
           tellModel (ui/update-model-context, else ChatGPT's setWidgetState), called once the file opens. -#}
       <li>Where you ask the chat to change an <code>.h5p</code> file you have, the page opens the file in your browser and plays it: in ChatGPT, the file you attached; in another chat, one you choose in the card.
         <ul>
@@ -113,8 +113,11 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
           <li>A file with more than 60,000 characters of text is not given to the chat, and cannot be changed this way.</li>
         </ul>
       </li>
+      {#- The card's ask (h5p-mcp-app 0.8.1, lib/card.html): what the page's build found, 4,000
+          characters at most, in one message marked as the card's. -#}
+      <li>Where the page finds a problem as it builds an activity, or could not apply a change, and your chat does not know of it, the page shows “Ask the chat to fix it”. Pressed, it sends what the page found as a message in your name, marked as sent by the card: where each problem is and what is wrong there, which can quote words of the activity. Your chat app's maker receives it, as anything in your conversation.</li>
       {#- ChatGPT saved 8 MB and silently refused 16 MB (2026-11-24). -#}
-      <li>The chat saves an activity's <code>.h5p</code> up to a size it sets. For a bigger one whose file plays from the chat, Download opens a tab of that page, which fetches the file again, builds the <code>.h5p</code> and saves it to your computer. Where the file is already in the page, the page says how to open Download in a new tab, which saves it the same way. A changed copy of your own file opens no such tab: above that size, it may not save.</li>
+      <li>To save an activity, the card hands its <code>.h5p</code> file to your chat app, which saves it to your device, up to a size the chat sets. The file holds the whole activity, with the pictures, recordings and videos built into it; what your chat app does with a file it is handed is under its maker's policy. For a bigger one whose file plays from the chat, Download opens a tab of that page, which fetches the file again, builds the <code>.h5p</code> and saves it to your computer. Where the file is already in the page, the page says how to open Download in a new tab, which saves it the same way. A changed copy of your own file opens no such tab: above that size, it may not save.</li>
       <li>Where a chat shows no card, it hands you the activity's source for the <a href="{{ site.app.build }}">build page</a> our server serves beside the play page. It builds and plays the activity in your browser in the same way: your browser asks Cloudflare for the page's files, and the source you paste, or that the link carries after its <code>#</code>, is not sent.</li>
       <li>Where an activity names a picture or a video by web address, your browser fetches it from that site, and asks YouTube or Vimeo whether a video is there. A video on YouTube, Vimeo or a similar service plays from that service, which may set its own cookies. A few content types load fonts or tools from other services in the same way.</li>
       <li>Your browser keeps the activity's files, and those of an <code>.h5p</code> file you open to change, in its storage for {{ site.app.server }}, on your device, so that the player can serve them. It keeps a list of the activities played there too: each one's file name or address, its title, the authors and licence it names, and when it was last played. Clearing that address's data in your browser removes them. Your answers in the activity are not kept.</li>
@@ -132,7 +135,8 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       Each goes with the name of our page that linked you to the form. Before it is sent, your
       browser makes a large screenshot smaller and saves it as a JPEG picture, which turns any
       see-through part white; what it shows is not changed, so crop out what you do not want us to
-      see. The activity you played is not sent with it. Your
+      see. A small screenshot is sent as the file is, with any details saved inside it, such as
+      when a photo was taken and where. The activity you played is not sent with it. Your
       browser asks Cloudflare for the form's page, so Cloudflare sees your IP address.
     </p>
     <p>
@@ -156,7 +160,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <h2 id="others">Who else takes part</h2>
     <ul>
       <li><strong>The maker of your chat app</strong> runs the chat and decides what it sends to the app. It keeps your conversation, with what the app's card gives it, such as an <code>.h5p</code> file's name and text and how the changes to it went, under its own policy. For example: <a href="https://openai.com/policies/privacy-policy/">OpenAI's privacy policy</a> (ChatGPT), <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a> (Claude), <a href="https://x.ai/legal/privacy-policy">xAI's privacy policy</a> (Grok).</li>
-      <li><strong>Cloudflare</strong> runs our server, serves its play page and its feedback form, and delivers the form's message to our mailbox, as our processor. For our account it counts the requests, their outcomes and the time they took, without their content, and shows those counts for up to three months. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+      <li><strong>Cloudflare</strong> runs our server, serves its play page and its feedback form, and delivers the form's message to our mailbox, as our processor. For our account it counts the requests, their outcomes and the time they took, without their content, and shows those counts for up to three months. Cloudflare also asks your browser to tell it when a request to our server fails. That report goes from your browser to Cloudflare with your IP address, the page's address and what failed. It holds nothing of an activity, which is never in the part of the address a browser sends. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
       <li><strong>GitHub</strong> hosts this site. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
       <li><strong>Proton</strong> hosts our mailbox, where an email or a feedback message you write to us is kept. See <a href="https://proton.me/legal/privacy">Proton's privacy policy</a>.</li>
       <li><strong>The sites an activity names.</strong> An activity can show a picture, a video or other content from any web address, YouTube and Vimeo among them. Your browser then contacts that site, which receives your IP address and handles it under its own privacy policy.</li>

@@ -36,7 +36,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       <dd>Your chat does not play the activity inside a reply. Choose “Open the activity”: it is built and played in your browser all the same.</dd>
       <dt>The chat shows no card</dt>
       <dd>The chat hands you the activity's source instead. Paste it, or open it, on the <a href="{{ site.app.build }}">build page</a>, which builds and plays it in your browser. An <code>.h5p</code> file you have can be changed only in a chat that shows the card: in one without, the chat offers to make the activity anew.</dd>
-      {#- h5p_edit, in h5p-mcp-app 0.8.0: the first call opens the file, and the card gives the chat its
+      {#- h5p_edit, in h5p-mcp-app 0.8.1: the first call opens the file, and the card gives the chat its
           text for the next message; only ChatGPT is known to hand the card an attached file. -#}
       <dt id="change-a-file">You asked to change an <code>.h5p</code> file, and nothing changed yet</dt>
       <dd>The chat reads the file first: the card plays it and gives the chat its text. The chat may answer in one line, or ask what to change. Reply with the change, or “Go on” if you said it already. If an “Edit in chat” button shows under the activity, press it instead: it sends the text to the chat as a message. If the chat asks you to press it and there is no such button, say so in the chat, and it opens the file again. Outside ChatGPT, the card asks you to choose the file from your computer each time it opens: it stays in your browser. A very long activity, over 60,000 characters of text, cannot be changed this way.</dd>
@@ -55,6 +55,9 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       <dd>The <code>.h5p</code> file plays in Moodle or any other H5P site. The <a href="{{ site.app.build }}">build page</a> builds and plays a chat's source in your browser too.</dd>
       <dt>Your H5P site refuses the file</dt>
       <dd>The activity is built with current H5P libraries, which need an up-to-date site: Moodle 4.5.11, 5.0.7, 5.1.4 or later, or the WordPress H5P plugin 1.17 or later. If the site says the file needs a newer H5P, update it, or ask whoever runs it to. A changed copy of your own file keeps that file's libraries, so it plays where the file played. The card says if a change needs one the file lacks; “With current libraries”, under the activity, builds the copy with current ones, which need an up-to-date site.</dd>
+      {#- h5p-author 1.6.0's README, *An H5P site takes it*: the two messages are the sites' own. -#}
+      <dt id="new-libraries">Your site says “you're not allowed to upload new libraries” or “Missing main library”</dt>
+      <dd>The site does not have this content type yet, or has an older version of it, and only its administrator can install one: a teacher in Moodle, or an editor or author in WordPress, cannot. Ask the administrator to install it once, with your file. In Moodle: upload it in Site administration › H5P › Manage H5P content types. In WordPress: add it as new H5P content. After that the site accepts your upload.</dd>
     </dl>
   </section>
 

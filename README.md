@@ -2,8 +2,8 @@
 
 **EmbedMy Lesson** makes interactive H5P activities in an AI chat. Describe a lesson in ChatGPT,
 Claude or Grok, and the reply plays a quiz, an interactive video or another of 55 H5P content
-types, with a `.h5p` file to download for Moodle or any other H5P site. It is free, has no
-sign-in, and keeps nothing.
+types, with a `.h5p` file to download for Moodle or any other H5P site. It also changes an
+`.h5p` file you attach. It is free, has no sign-in, and keeps nothing.
 
 - **In ChatGPT:** add it from [its page there](https://chatgpt.com/plugins/plugin_asdk_app_6b169c1925188191a988533a39b4f51e),
   which lists it since 2026-12-10.
