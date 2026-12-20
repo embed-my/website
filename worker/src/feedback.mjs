@@ -197,8 +197,8 @@ export async function receive(request, mail) {
   try {
     if (!(await mail.allowed())) return on(FAILED)
     const mailed = mail.send(compose({ rating, asked, message, email, place, shots }, { name: mail.name, from: mail.from, to: mail.to, id: crypto.randomUUID(), date: new Date() }))
-    // The mail service takes seconds, 2 to 9 as measured, and a visitor who leaves meanwhile ends
-    // this call with the mail not out: kept, it goes out without them.
+    // The mail service takes seconds, 2 to 15 as measured, and a visitor who leaves meanwhile ends
+    // this call. The one mail tried so went out all the same; kept, none depends on that.
     mail.keep(mailed.catch(() => {}))
     await mailed
   } catch (error) {

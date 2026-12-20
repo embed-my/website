@@ -174,7 +174,7 @@ describe('the feedback form', () => {
   })
 
   it('keeps a mail it has begun, so that it goes out when the visitor leaves before the answer', async () => {
-    // The mail service is slow, and the call ends with the visitor: only what is kept outlives it.
+    // The mail service is slow, and the call ends with the visitor: what is kept goes on without them.
     let out = () => {}
     const kept: Array<Promise<unknown>> = []
     const mails: string[] = []
