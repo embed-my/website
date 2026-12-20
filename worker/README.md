@@ -67,8 +67,9 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
   as `rating`: the play page then asks "Did it work?" under an activity and sends the press there
   itself (h5p-toolkit#455, from the release that has it). Such a press asks for JSON, and is
   answered at once with the page that asks for more, its mail kept: a page under an activity is
-  not held the seconds a mail takes, so a mail that fails then is seen in `wrangler tail` alone.
-  What is not mailed is said to it by its status, 400, 429 or 503, and it is sent on to no page.
+  not held the seconds a mail takes. What is refused before that answer is said to it by its
+  status, 400, 429 or 503, and it is sent on to no page; a mail that fails after it is seen in
+  `wrangler tail` alone.
 - **Tested in the Workers runtime.** `tests/worker.test.ts` has wrangler bundle the Worker and start
   it on this computer, and holds each answer to the server's on Node with the same options, word for
   word, and the config to its logs off, no store and one address.
