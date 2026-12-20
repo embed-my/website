@@ -12,6 +12,9 @@ if (form) {
   // turned-off button's own value, the answer of one click, is not sent. A page the visitor comes
   // back to takes a press again.
   let sending = false
+  /** Said while a form is on its way. */
+  const wait = Object.assign(document.createElement('p'), { className: 'hint wait', textContent: 'Sending. This takes a few seconds.' })
+  wait.setAttribute('role', 'status')
   form.addEventListener('submit', (event) => {
     if (sending) return event.preventDefault()
     if (shrinking) {
@@ -21,11 +24,16 @@ if (form) {
       return
     }
     sending = true
-    setTimeout(() => { for (const button of buttons) button.disabled = true })
+    setTimeout(() => {
+      for (const button of buttons) button.disabled = true
+      // Mailing takes the Worker a few seconds, in which the page would only stand still.
+      form.after(wait)
+    })
   })
   addEventListener('pageshow', () => {
     sending = false
     for (const button of buttons) button.disabled = false
+    wait.remove()
   })
 }
 

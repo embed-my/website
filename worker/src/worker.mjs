@@ -21,9 +21,10 @@ export default {
   /**
    * @param {Request} request
    * @param {{ MAIL: { send(message: EmailMessage): Promise<unknown> }, FEEDBACK_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> } }} env
+   * @param {{ waitUntil(work: Promise<unknown>): void }} ctx
    * @returns {Promise<Response>}
    */
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     // The form's message, before the server is started: it needs none of what the server carries.
     if (new URL(request.url).pathname === SEND) {
       return receive(request, {
@@ -31,7 +32,9 @@ export default {
         name: OPTIONS.title,
         send: (raw) => env.MAIL.send(new EmailMessage(FEEDBACK.from, FEEDBACK.to, raw)),
         // One count for every sender: it is the mailbox that is kept from a flood.
-        allowed: async () => (await env.FEEDBACK_LIMIT.limit({ key: 'feedback' })).success
+        allowed: async () => (await env.FEEDBACK_LIMIT.limit({ key: 'feedback' })).success,
+        // A call ends when its visitor leaves; what is kept goes on for half a minute after.
+        keep: (work) => ctx.waitUntil(work)
       })
     }
     let server

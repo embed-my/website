@@ -14,6 +14,7 @@ const MAIL = { name: 'Some App', from: 'feedback@embed-my.org', to: 'us@mailbox.
 async function sent(fields: Record<string, string>, { headers = {}, allowed = true, fails = false, uncounted = false }: { headers?: Record<string, string>, allowed?: boolean, fails?: boolean, uncounted?: boolean } = {}) {
   const body = new URLSearchParams(fields).toString()
   const mails: string[] = []
+  const kept: Array<Promise<unknown>> = []
   let asked = 0
   const answer = await receive(new Request(`${SITE}${SEND}`, { method: 'POST', headers: { origin: SITE, 'content-type': 'application/x-www-form-urlencoded', 'content-length': String(body.length), ...headers }, body }), {
     ...MAIL,
@@ -24,9 +25,10 @@ async function sent(fields: Record<string, string>, { headers = {}, allowed = tr
     allowed: async () => {
       if (uncounted) throw new Error('the limit is down')
       return (asked++, allowed)
-    }
+    },
+    keep: (work) => { kept.push(work) }
   })
-  return { status: answer.status, page: answer.headers.get('location'), mails, asked }
+  return { status: answer.status, page: answer.headers.get('location'), mails, asked, kept }
 }
 
 /** A form with files, as a browser sends the page that asks for more, and what the answer mailed. */
@@ -35,7 +37,7 @@ async function sentWith(fields: Record<string, string>, shots: Array<{ bytes: Ui
   for (const [name, value] of Object.entries(fields)) form.append(name, value)
   for (const { bytes, name = 'shot.png', type = 'image/png' } of shots) form.append('shots', new File([bytes], name, { type }))
   const mails: string[] = []
-  const answer = await receive(new Request(`${SITE}${SEND}`, { method: 'POST', headers: { origin: SITE }, body: form }), { ...MAIL, send: async (raw) => { mails.push(raw) }, allowed: async () => true })
+  const answer = await receive(new Request(`${SITE}${SEND}`, { method: 'POST', headers: { origin: SITE }, body: form }), { ...MAIL, send: async (raw) => { mails.push(raw) }, allowed: async () => true, keep: () => {} })
   return { status: answer.status, page: answer.headers.get('location'), mails }
 }
 
@@ -171,6 +173,32 @@ describe('the feedback form', () => {
     expect(await sent({ message: 'm' }, { uncounted: true })).toMatchObject({ status: 303, page: '/feedback/failed/', mails: [] })
   })
 
+  it('keeps a mail it has begun, so that it goes out when the visitor leaves before the answer', async () => {
+    // The mail service is slow, and the call ends with the visitor: only what is kept outlives it.
+    let out = () => {}
+    const kept: Array<Promise<unknown>> = []
+    const mails: string[] = []
+    const answer = receive(new Request(`${SITE}${SEND}`, { method: 'POST', headers: { origin: SITE, 'content-type': 'application/x-www-form-urlencoded' }, body: 'rating=worked' }), {
+      ...MAIL,
+      send: (raw) => new Promise<void>((done) => { out = () => { mails.push(raw); done() } }),
+      allowed: async () => true,
+      keep: (work) => { kept.push(work) }
+    })
+    await expect.poll(() => kept.length).toBe(1)
+    // Kept while the mail is still on its way, before any answer.
+    expect(mails).toEqual([])
+    out()
+    await kept[0]
+    expect(mails).toHaveLength(1)
+    expect((await answer).headers.get('location')).toBe('/feedback/more/?rating=worked')
+    // Nothing is kept for a form that is not mailed, and a mail that fails is kept without a failure of its own.
+    expect((await sent({ message: 'Buy now', topic: 'offers' })).kept).toEqual([])
+    expect((await sent({ message: 'm' }, { allowed: false })).kept).toEqual([])
+    const failed = await sent({ message: 'm' }, { fails: true })
+    expect(failed.page).toBe('/feedback/failed/')
+    await expect(Promise.all(failed.kept)).resolves.toHaveLength(1)
+  })
+
   it('takes only the form on its own site, sent as a form of a form\'s size', async () => {
     const refused = async (headers: Record<string, string>) => sent({ message: 'm' }, { headers })
     expect(await refused({ origin: 'https://other.example' })).toMatchObject({ status: 403, mails: [], asked: 0 })
@@ -178,7 +206,7 @@ describe('the feedback form', () => {
     expect(await refused({ 'content-type': 'application/json' })).toMatchObject({ status: 415, mails: [] })
     expect(await refused({ 'content-type': 'text/plain' })).toMatchObject({ status: 415, mails: [] })
     expect(await refused({ 'content-length': '70000' })).toMatchObject({ status: 413, mails: [] })
-    const idle = { ...MAIL, send: async () => { throw new Error('not asked') }, allowed: async () => true }
+    const idle = { ...MAIL, send: async () => { throw new Error('not asked') }, allowed: async () => true, keep: () => {} }
     // With no origin named, as a script sends it.
     expect((await receive(new Request(`${SITE}${SEND}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'message=m' }), idle)).status).toBe(403)
     // One that declares no length is read as far as a form's size, and no further.

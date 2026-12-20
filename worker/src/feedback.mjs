@@ -146,8 +146,9 @@ const on = (page) => new Response(null, { status: 303, headers: { location: page
 
 /**
  * @param {Request} request
- * @param {{ name: string, from: string, to: string, send: (raw: string) => Promise<unknown>, allowed: () => Promise<boolean> }} mail
- *   `name` is the app's, `send` mails a message as written out, and `allowed` says whether one more may go out now.
+ * @param {{ name: string, from: string, to: string, send: (raw: string) => Promise<unknown>, allowed: () => Promise<boolean>, keep: (work: Promise<unknown>) => void }} mail
+ *   `name` is the app's, `send` mails a message as written out, `allowed` says whether one more may go out now,
+ *   and `keep` lets work go on after the visitor has left.
  * @returns {Promise<Response>}
  */
 export async function receive(request, mail) {
@@ -195,7 +196,11 @@ export async function receive(request, mail) {
   if (!(message || shots.length || rating) || message.length > LONGEST.message || asked.length > LONGEST.asked || email.length > LONGEST.email) return on(FAILED)
   try {
     if (!(await mail.allowed())) return on(FAILED)
-    await mail.send(compose({ rating, asked, message, email, place, shots }, { name: mail.name, from: mail.from, to: mail.to, id: crypto.randomUUID(), date: new Date() }))
+    const mailed = mail.send(compose({ rating, asked, message, email, place, shots }, { name: mail.name, from: mail.from, to: mail.to, id: crypto.randomUUID(), date: new Date() }))
+    // The mail service takes seconds, 2 to 9 as measured, and a visitor who leaves meanwhile ends
+    // this call with the mail not out: kept, it goes out without them.
+    mail.keep(mailed.catch(() => {}))
+    await mailed
   } catch (error) {
     // To `wrangler tail` only, as logs are off, and the service's own words: nothing of the message.
     console.error('Feedback could not be mailed:', error instanceof Error ? error.message : error)

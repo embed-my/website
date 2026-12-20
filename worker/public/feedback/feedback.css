@@ -52,6 +52,8 @@ p { margin: 0 0 1rem; }
 label { font-weight: 600; }
 .optional { color: var(--muted); font-weight: 400; }
 .hint { margin: 0; color: var(--muted); font-size: 0.875rem; }
+/* Said while a form is on its way (feedback.js): the one line that changes, so it is not muted. */
+.wait { margin-block: 0.75rem; color: var(--text); }
 
 /* 16px at least: a phone zooms the page in on a smaller field. */
 input, textarea {

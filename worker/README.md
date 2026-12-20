@@ -56,7 +56,10 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
   of ours. Writing 3 MB into a mail takes about 5 ms of CPU, half of a free Worker's 10 ms, so the
   page draws a large one again as a JPEG of 2000 px at most before it is sent. The
   mail goes through the domain's Email Routing, from `feedback@embed-my.org` to the one mailbox
-  `wrangler.jsonc` binds, which has to be a verified destination address of the account. A field no
+  `wrangler.jsonc` binds, which has to be a verified destination address of the account. Handing a
+  mail over took 2 to 9 s (five sends, 2026-12-20), and a call ends when its visitor leaves: one
+  that left after a second ended it with no mail out. So the Worker keeps a mail it has begun
+  (`waitUntil`), and the page says it is sending meanwhile. A field no
   person sees stops a script that fills every field, and a limit of about five a minute for
   one Cloudflare location, which counts loosely, keeps the mailbox from a flood. `public/h5p/host.json` names the form to the
   play page, which reads that file and links the form (h5p-toolkit#390).
