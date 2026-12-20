@@ -1,1 +1,1 @@
-{ "feedback": "/feedback/?from=play" }
+{ "feedback": "/feedback/?from=play", "rating": "/feedback/send" }

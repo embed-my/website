@@ -232,10 +232,17 @@ describe('the feedback form beside it', () => {
     expect(await (await at('/feedback/failed/')).text()).toContain(`href="mailto:${site.contact}"`)
   })
 
-  it('names the form to the play page, which links it', async () => {
-    const { feedback } = await (await at('/h5p/host.json')).json() as { feedback: string }
+  it('names the form to the play page, which links it, and the address its question of one press is sent to', async () => {
+    const { feedback, rating } = await (await at('/h5p/host.json')).json() as { feedback: string, rating: string }
     expect(feedback).toBe('/feedback/?from=play')
     expect((await at(new URL(feedback, 'https://host.example').pathname)).status).toBe(200)
+    // The press as the play page sends it: answered in JSON with the page that asks for more, which is there.
+    expect(rating).toBe('/feedback/send')
+    const pressed = await at(rating, { method: 'POST', headers: { origin: new URL(DEV).origin, accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: 'rating=worked&from=play' })
+    expect(pressed.status).toBe(200)
+    const { more } = await pressed.json() as { more: string }
+    expect(more).toBe('/feedback/more/?rating=worked&from=play')
+    expect((await at(new URL(more, 'https://host.example').pathname)).status).toBe(200)
   })
 
   it('mails a message to the one mailbox the config binds, and sends the browser on', async () => {

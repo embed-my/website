@@ -63,7 +63,12 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
   so that none depends on it, and the page says it is sending meanwhile. A field no
   person sees stops a script that fills every field, and a limit of about five a minute for
   one Cloudflare location, which counts loosely, keeps the mailbox from a flood. `public/h5p/host.json` names the form to the
-  play page, which reads that file and links the form (h5p-toolkit#390).
+  play page, which reads that file and links the form (h5p-toolkit#390), and names `/feedback/send`
+  as `rating`: the play page then asks "Did it work?" under an activity and sends the press there
+  itself (h5p-toolkit#455, from the release that has it). Such a press asks for JSON, and is
+  answered at once with the page that asks for more, its mail kept: a page under an activity is
+  not held the seconds a mail takes, so a mail that fails then is seen in `wrangler tail` alone.
+  What is not mailed is said to it by its status, 400, 429 or 503, and it is sent on to no page.
 - **Tested in the Workers runtime.** `tests/worker.test.ts` has wrangler bundle the Worker and start
   it on this computer, and holds each answer to the server's on Node with the same options, word for
   word, and the config to its logs off, no store and one address.

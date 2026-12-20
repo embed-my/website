@@ -32,7 +32,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       <li>No account, no cookies and no advertising. No analytics: Cloudflare counts our server's requests, without their content, and your browser may tell it when one fails.</li>
       <li>An activity is built and played in your browser. A file you add stays on your device and in your chat app: it never reaches a server of ours. To change an <code>.h5p</code> file you have, the app gives its text to your chat.</li>
       <li>Our app's server checks the text of an activity the chat writes, or the changes the chat writes to one, which can quote your file, and keeps nothing of either.</li>
-      <li>A message you send with the feedback form is mailed to us. The server keeps no copy.</li>
+      <li>A message you send with the feedback form, or an answer you press to "Did it work?" under an activity, is mailed to us. The server keeps no copy.</li>
     </ul>
   </section>
 
@@ -140,7 +140,12 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       browser asks Cloudflare for the form's page, so Cloudflare sees your IP address.
     </p>
     <p>
-      Our server mails the message to our mailbox through Cloudflare's mail service and keeps no
+      Under an activity in your chat, the app asks "Did it work?". If you press Yes or No, your
+      browser sends that one answer to our server, with the name of the page it came from and
+      nothing of the activity. If you press neither, nothing is sent.
+    </p>
+    <p>
+      Our server mails the message or the answer to our mailbox through Cloudflare's mail service and keeps no
       copy. We read it to fix and improve the app, which is our legitimate interest (Article
       6(1)(f) of the GDPR), and use your address only to answer you. Leave out other people's
       personal data.

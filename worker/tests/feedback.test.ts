@@ -199,6 +199,43 @@ describe('the feedback form', () => {
     await expect(Promise.all(failed.kept)).resolves.toHaveLength(1)
   })
 
+  it('answers the play page\'s press in JSON and at once, with the page that asks for more, and its mail kept', async () => {
+    const asks = { accept: 'application/json' }
+    // The mail is still on its way when the answer is given: a press is not held for it.
+    let out = () => {}
+    const kept: Array<Promise<unknown>> = []
+    const mails: string[] = []
+    const answer = await receive(new Request(`${SITE}${SEND}`, { method: 'POST', headers: { origin: SITE, 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8', ...asks }, body: 'rating=failed&from=play' }), {
+      ...MAIL,
+      send: (raw) => new Promise<void>((done) => { out = () => { mails.push(raw); done() } }),
+      allowed: async () => true,
+      keep: (work) => { kept.push(work) }
+    })
+    expect([answer.status, answer.headers.get('content-type'), answer.headers.get('location')]).toEqual([200, 'application/json', null])
+    expect(await answer.json()).toEqual({ more: '/feedback/more/?rating=failed&from=play' })
+    expect([mails.length, kept.length]).toEqual([0, 1])
+    out()
+    await kept[0]
+    expect(read(mails[0]).headers.subject).toBe('Feedback on Some App (play): it didn\'t work')
+    // A mail that fails after the answer fails no one: it is kept without a failure of its own.
+    const lost = await sent({ rating: 'worked', from: 'play' }, { headers: asks, fails: true })
+    expect([lost.status, lost.page]).toEqual([200, null])
+    await expect(Promise.all(lost.kept)).resolves.toHaveLength(1)
+    // What is not mailed is said by its status, and sent on to no page: nothing to answer, the limit, another site.
+    expect(await sent({ rating: 'great' }, { headers: asks })).toMatchObject({ status: 400, page: null, mails: [], asked: 0 })
+    expect(await sent({ rating: 'worked' }, { headers: asks, allowed: false })).toMatchObject({ status: 429, page: null, mails: [] })
+    expect(await sent({ rating: 'worked' }, { headers: asks, uncounted: true })).toMatchObject({ status: 503, page: null, mails: [] })
+    expect(await sent({ rating: 'worked' }, { headers: { ...asks, origin: 'https://other.example' } })).toMatchObject({ status: 403, mails: [] })
+    // The field no person sees, filled: answered as a person is, and not mailed.
+    expect(await sent({ rating: 'worked', topic: 'offers' }, { headers: asks })).toMatchObject({ status: 200, page: null, mails: [], asked: 0 })
+    // A message a script sends waits for its mail, as a form's does, and names no page for more.
+    const said = await sent({ message: 'm' }, { headers: asks })
+    expect([said.status, said.mails.length]).toEqual([200, 1])
+    expect((await sent({ message: 'm' }, { headers: asks, fails: true })).status).toBe(503)
+    // A browser's form, which asks for a page, is sent on to one as before.
+    expect(await sent({ rating: 'worked' }, { headers: { accept: 'text/html,application/xhtml+xml,*/*;q=0.8' } })).toMatchObject({ status: 303, page: '/feedback/more/?rating=worked' })
+  })
+
   it('takes only the form on its own site, sent as a form of a form\'s size', async () => {
     const refused = async (headers: Record<string, string>) => sent({ message: 'm' }, { headers })
     expect(await refused({ origin: 'https://other.example' })).toMatchObject({ status: 403, mails: [], asked: 0 })
