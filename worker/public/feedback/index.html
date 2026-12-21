@@ -17,8 +17,8 @@
   <main>
     <h1>Feedback on EmbedMy Lesson</h1>
     <p class="lead">One click tells us how it went. No account is needed.</p>
-    <!-- Sent to the Worker (src/feedback.mjs), which mails the answer and sends the browser on to
-         more/, where more can be said, or to failed/. The answer is the button pressed. -->
+    <!-- Sent to the Worker (src/feedback.mjs), which sends the browser on at once to more/, where
+         more can be said, mailing the answer meanwhile, or to failed/. The answer is the button pressed. -->
     <form action="/feedback/send" method="post">
       <fieldset class="rate">
         <legend>Did it work for you?</legend>

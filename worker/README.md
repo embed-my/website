@@ -60,16 +60,18 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
   mail over took 2 to 15 s (eight sends, 2026-12-20), and a call ends when its visitor leaves. The
   one tried so, left after a second and before the Worker kept anything, was mailed all the same:
   no mail is known to have been lost this way. The Worker keeps a mail it has begun (`waitUntil`)
-  so that none depends on it, and the page says it is sending meanwhile. A field no
+  so that none depends on it. An answer of one click is answered at once, its mail kept: the
+  browser is on `more/` in a moment, not seconds. A message waits for its mail, and `more/` says it
+  is sending meanwhile. A field no
   person sees stops a script that fills every field, and a limit of about five a minute for
   one Cloudflare location, which counts loosely, keeps the mailbox from a flood. `public/h5p/host.json` names the form to the
   play page, which reads that file and links the form (h5p-toolkit#390), and names `/feedback/send`
   as `rating`: the play page then asks "Did it work?" under an activity and sends the press there
   itself (h5p-toolkit#455, from 0.9.0). Such a press asks for JSON, and is
-  answered at once with the page that asks for more, its mail kept: a page under an activity is
-  not held the seconds a mail takes. What is refused before that answer is said to it by its
-  status, 400, 429 or 503, and it is sent on to no page; a mail that fails after it is seen in
-  `wrangler tail` alone.
+  answered at once, as the form's is, with the page that asks for more. What is refused before
+  that answer is said to it by its status, 400, 429 or 503, and it is sent on to no page. A mail
+  of one click that fails after the answer, the form's or the press's, is seen in `wrangler tail`
+  alone: its visitor has been thanked already.
 - **Tested in the Workers runtime.** `tests/worker.test.ts` has wrangler bundle the Worker and start
   it on this computer, and holds each answer to the server's on Node with the same options, word for
   word, and the config to its logs off, no store and one address.

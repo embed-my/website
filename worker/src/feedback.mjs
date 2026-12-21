@@ -202,9 +202,9 @@ export async function receive(request, mail) {
   if (!(message || shots.length || rating) || message.length > LONGEST.message || asked.length > LONGEST.asked || email.length > LONGEST.email) return refused(400, 'Nothing to send, or a field too long')
   // To `wrangler tail` only, as logs are off, and the service's own words: nothing of the message.
   const unsent = (/** @type {unknown} */ error) => console.error('Feedback could not be mailed:', error instanceof Error ? error.message : error)
-  // The play page's press is answered at once, its mail kept: the page under an activity is not
-  // held the seconds a mail takes. A form waits for its mail, and its next page says how it went.
-  const waits = !scripted || Boolean(message || shots.length)
+  // An answer of one click, the form's or the play page's press, is answered at once, its mail kept:
+  // no one is held the seconds a mail takes. A message waits for its mail, and its page says how it went.
+  const waits = Boolean(message || shots.length)
   try {
     if (!(await mail.allowed())) return refused(429, 'Too many at once: try again in a minute')
     const mailed = mail.send(compose({ rating, asked, message, email, place, shots }, { name: mail.name, from: mail.from, to: mail.to, id: crypto.randomUUID(), date: new Date() }))
