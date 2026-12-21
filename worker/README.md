@@ -72,7 +72,7 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
   as `H5P.InteractiveVideo`. The mail writes them as the lines `It showed:` and `Content type:`,
   and the address of `more/` carries them as `shown` and `type`, so that a message written there
   is mailed with them. Any other `shown` is left out, and so is a `type` that is not a name of
-  50 letters, digits and dots at most. The play page sends a type only where its pack has it,
+  50 letters, digits and dots at most, a letter first. The play page sends a type only where its pack has it,
   never a name from a person's file: its test holds that, not this Worker. Such a press asks for JSON, and is
   answered at once, as the form's is, with the page that asks for more. What is refused before
   that answer is said to it by its status, 400, 429 or 503, and it is sent on to no page. A mail
