@@ -26,8 +26,9 @@ if (form) {
     sending = true
     setTimeout(() => {
       for (const button of buttons) button.disabled = true
-      // Mailing takes the Worker a few seconds, in which the page would only stand still.
-      form.after(wait)
+      // A message takes the Worker seconds to mail, in which the page would only stand still. An
+      // answer of one click is answered at once, so its page says nothing meanwhile.
+      if (form.querySelector('textarea')) form.after(wait)
     })
   })
   addEventListener('pageshow', () => {

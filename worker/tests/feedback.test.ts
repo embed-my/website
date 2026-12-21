@@ -178,19 +178,20 @@ describe('the feedback form', () => {
     let out = () => {}
     const kept: Array<Promise<unknown>> = []
     const mails: string[] = []
-    const answer = receive(new Request(`${SITE}${SEND}`, { method: 'POST', headers: { origin: SITE, 'content-type': 'application/x-www-form-urlencoded' }, body: 'rating=worked' }), {
+    let answered = false
+    const answer = receive(new Request(`${SITE}${SEND}`, { method: 'POST', headers: { origin: SITE, 'content-type': 'application/x-www-form-urlencoded' }, body: 'message=m' }), {
       ...MAIL,
       send: (raw) => new Promise<void>((done) => { out = () => { mails.push(raw); done() } }),
       allowed: async () => true,
       keep: (work) => { kept.push(work) }
-    })
+    }).finally(() => { answered = true })
     await expect.poll(() => kept.length).toBe(1)
-    // Kept while the mail is still on its way, before any answer.
-    expect(mails).toEqual([])
+    // Kept while the mail is still on its way, before any answer: a message waits for its mail.
+    expect([mails, answered]).toEqual([[], false])
     out()
     await kept[0]
     expect(mails).toHaveLength(1)
-    expect((await answer).headers.get('location')).toBe('/feedback/more/?rating=worked')
+    expect((await answer).headers.get('location')).toBe('/feedback/sent/')
     // Nothing is kept for a form that is not mailed, and a mail that fails is kept without a failure of its own.
     expect((await sent({ message: 'Buy now', topic: 'offers' })).kept).toEqual([])
     expect((await sent({ message: 'm' }, { allowed: false })).kept).toEqual([])
@@ -232,8 +233,30 @@ describe('the feedback form', () => {
     const said = await sent({ message: 'm' }, { headers: asks })
     expect([said.status, said.mails.length]).toEqual([200, 1])
     expect((await sent({ message: 'm' }, { headers: asks, fails: true })).status).toBe(503)
-    // A browser's form, which asks for a page, is sent on to one as before.
-    expect(await sent({ rating: 'worked' }, { headers: { accept: 'text/html,application/xhtml+xml,*/*;q=0.8' } })).toMatchObject({ status: 303, page: '/feedback/more/?rating=worked' })
+  })
+
+  it('sends a browser on at once after the form\'s answer of one click, to the page that asks for more, its mail kept', async () => {
+    const html = { accept: 'text/html,application/xhtml+xml,*/*;q=0.8' }
+    let out = () => {}
+    const kept: Array<Promise<unknown>> = []
+    const mails: string[] = []
+    const answer = await receive(new Request(`${SITE}${SEND}`, { method: 'POST', headers: { origin: SITE, 'content-type': 'application/x-www-form-urlencoded', ...html }, body: 'rating=worked&from=support' }), {
+      ...MAIL,
+      send: (raw) => new Promise<void>((done) => { out = () => { mails.push(raw); done() } }),
+      allowed: async () => true,
+      keep: (work) => { kept.push(work) }
+    })
+    expect([answer.status, answer.headers.get('location'), mails.length, kept.length]).toEqual([303, '/feedback/more/?rating=worked&from=support', 0, 1])
+    out()
+    await kept[0]
+    expect(read(mails[0]).headers.subject).toBe('Feedback on Some App (support): it worked')
+    // A mail that fails after the answer is the more/ page all the same, kept without a failure of its own.
+    const lost = await sent({ rating: 'worked' }, { headers: html, fails: true })
+    expect([lost.status, lost.page]).toEqual([303, '/feedback/more/?rating=worked'])
+    await expect(Promise.all(lost.kept)).resolves.toHaveLength(1)
+    // What is refused before the answer is still the page that says it was not sent.
+    expect(await sent({ rating: 'worked' }, { headers: html, allowed: false })).toMatchObject({ page: '/feedback/failed/', mails: [] })
+    expect(await sent({ rating: 'worked' }, { headers: html, uncounted: true })).toMatchObject({ page: '/feedback/failed/', mails: [] })
   })
 
   it('takes only the form on its own site, sent as a form of a form\'s size', async () => {
