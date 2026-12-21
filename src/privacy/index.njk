@@ -141,8 +141,12 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     </p>
     <p>
       Under an activity in your chat, the app asks "Did it work?". If you press Yes or No, your
-      browser sends that one answer to our server, with the name of the page it came from and
-      nothing of the activity. If you press neither, nothing is sent.
+      browser sends that one answer to our server, with the name of the page it came from and two
+      details: whether the activity or an error message was on your screen, and the activity's
+      content type, such as Interactive Video. The type is sent only where it is one of H5P's
+      own, never a name from a file you opened. Nothing else of the activity is sent: not its
+      title, its text or your answers in it. If you then press "Tell us more", what you write
+      there is sent with the same two details. If you press neither Yes nor No, nothing is sent.
     </p>
     <p>
       Our server mails the message or the answer to our mailbox through Cloudflare's mail service and keeps no

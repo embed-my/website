@@ -37,6 +37,10 @@ const PICTURES = [
 const ADDRESS = /^(?=[^@]{1,64}@)[\w!#$%&'*+/=?^`{|}~-]+(?:\.[\w!#$%&'*+/=?^`{|}~-]+)*@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+$/i
 /** Where the link to the form was pressed, as its pages name themselves: `play`, `support`. */
 const PLACE = /^[a-z\d-]{1,20}$/
+/** What the play page showed when its question was answered, as it says it and in the mail's words. */
+const SHOWN = { activity: 'the activity', error: 'an error message' }
+/** A content type as H5P names one, `H5P.InteractiveVideo`: the play page sends one of its own pack alone. */
+const KIND = /^[A-Za-z][A-Za-z\d.]{0,49}$/
 
 /** A field as one line. @param {string} value */
 const line = (value) => value.replace(/\p{Cc}+/gu, ' ').trim()
@@ -58,12 +62,13 @@ const rated = (value) => (Object.hasOwn(RATINGS, value) ? /** @type {keyof typeo
  * The message as mail, plain text in UTF-8. Its headers hold our own words and one thing of the
  * visitor's, their address to answer, and that only where it reads as an address. An answer of one
  * click and the more said after it share a subject, so a mailbox shows them together. Screenshots
- * go with the text as attachments, named by us: nothing of the names they had is written.
- * @param {{ rating?: keyof typeof RATINGS | '', asked: string, message: string, email: string, place: string, shots?: Array<{ type: string, ending: string, bytes: Uint8Array }> }} fields
+ * go with the text as attachments, named by us: nothing of the names they had is written. What the
+ * play page showed, and the content type, are written where its press or the form after it says them.
+ * @param {{ rating?: keyof typeof RATINGS | '', asked: string, message: string, email: string, place: string, shown?: keyof typeof SHOWN | '', kind?: string, shots?: Array<{ type: string, ending: string, bytes: Uint8Array }> }} fields
  * @param {{ name: string, from: string, to: string, id: string, date: Date }} envelope `name` is the app's, in our own words.
  * @returns {string}
  */
-export function compose({ rating = '', asked, message, email, place, shots = [] }, { name, from, to, id, date }) {
+export function compose({ rating = '', asked, message, email, place, shown = '', kind = '', shots = [] }, { name, from, to, id, date }) {
   const text = [
     `Did it work: ${rating ? RATINGS[rating] : '(not said)'}`,
     '',
@@ -76,6 +81,8 @@ export function compose({ rating = '', asked, message, email, place, shots = [] 
     ...(shots.length ? [`Screenshots: ${shots.length}, attached`, ''] : []),
     `Answer to: ${email || '(no address given)'}`,
     `Came from: ${place || '(not said)'}`,
+    ...(shown ? [`It showed: ${SHOWN[shown]}`] : []),
+    ...(kind ? [`Content type: ${kind}`] : []),
     ''
   ].join('\n')
   // The text alone, or the text and the screenshots, each a part between lines no base64 can hold.
@@ -186,6 +193,9 @@ export async function receive(request, mail) {
   const [asked, message, email] = [line(field('asked')), lines(field('message')), line(field('email'))]
   const rating = rated(field('rating'))
   const place = PLACE.test(field('from')) ? field('from') : ''
+  // What the play page showed and its content type, of the press or carried by the form after it: a few known words, and a name.
+  const shown = /** @type {keyof typeof SHOWN | ''} */ (Object.hasOwn(SHOWN, field('shown')) ? field('shown') : '')
+  const kind = KIND.test(field('type')) ? field('type') : ''
   // The files a form brings, less the empty one a file field sends when none was chosen: each a
   // picture by its bytes, and no more of them, or of their bytes, than the page says.
   const files = fields instanceof FormData ? fields.getAll('shots').filter((value) => typeof value !== 'string' && value.size > 0) : []
@@ -207,7 +217,7 @@ export async function receive(request, mail) {
   const waits = Boolean(message || shots.length)
   try {
     if (!(await mail.allowed())) return refused(429, 'Too many at once: try again in a minute')
-    const mailed = mail.send(compose({ rating, asked, message, email, place, shots }, { name: mail.name, from: mail.from, to: mail.to, id: crypto.randomUUID(), date: new Date() }))
+    const mailed = mail.send(compose({ rating, asked, message, email, place, shown, kind, shots }, { name: mail.name, from: mail.from, to: mail.to, id: crypto.randomUUID(), date: new Date() }))
     // The mail service takes seconds, 2 to 15 as measured, and a visitor who leaves meanwhile ends
     // this call. The one mail tried so went out all the same; kept, none depends on that.
     mail.keep(mailed.catch(waits ? () => {} : unsent))
@@ -217,7 +227,7 @@ export async function receive(request, mail) {
     return refused(503, 'Not mailed')
   }
   // An answer of one click is sent on to the page that asks for more, which says it with that
-  // answer; a script is told that page, to link it.
-  const next = message || shots.length ? SENT : `${MORE}?${new URLSearchParams({ rating, ...(place && { from: place }) })}`
+  // answer and what came with it; a script is told that page, to link it.
+  const next = message || shots.length ? SENT : `${MORE}?${new URLSearchParams({ rating, ...(place && { from: place }), ...(shown && { shown }), ...(kind && { type: kind }) })}`
   return scripted ? Response.json(next === SENT ? {} : { more: next }) : on(next)
 }

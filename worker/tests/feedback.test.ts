@@ -200,6 +200,24 @@ describe('the feedback form', () => {
     await expect(Promise.all(failed.kept)).resolves.toHaveLength(1)
   })
 
+  it('writes what the play page showed and its content type in the mail, and carries them to the page that asks for more', async () => {
+    const press = { rating: 'failed', from: 'play', shown: 'error', type: 'H5P.InteractiveVideo' }
+    const { mails } = await sent(press, { headers: { accept: 'application/json' } })
+    expect(read(mails[0]).text).toMatch(/\nCame from: play\nIt showed: an error message\nContent type: H5P\.InteractiveVideo\n$/)
+    expect(read(mails[0]).headers.subject).toBe('Feedback on Some App (play): it didn\'t work')
+    // Carried on, so that what is said after the answer is mailed with them too.
+    expect((await sent(press)).page).toBe('/feedback/more/?rating=failed&from=play&shown=error&type=H5P.InteractiveVideo')
+    const after = await sentWith({ ...press, message: 'The video did not start.' }, [])
+    expect(read(after.mails[0]).text).toMatch(/\nIt showed: an error message\nContent type: H5P\.InteractiveVideo\n$/)
+    expect(read((await sent({ rating: 'worked', shown: 'activity' })).mails[0]).text).toMatch(/\nCame from: \(not said\)\nIt showed: the activity\n$/)
+    // Neither is a field for words: what is not the page's own word, or no name, is left out of the mail and of the address.
+    for (const odd of <Array<Record<string, string>>>[{ shown: 'ready' }, { shown: 'error\r\nBcc: x@y.example' }, { type: 'H5P.Video\r\nBcc: x@y.example' }, { type: 'A quiz on my class' }, { type: `H5P.${'x'.repeat(47)}` }, { type: '<b>' }, { type: '.H5P' }]) {
+      const { page, mails } = await sent({ rating: 'worked', from: 'play', ...odd })
+      expect(page, JSON.stringify(odd)).toBe('/feedback/more/?rating=worked&from=play')
+      expect(read(mails[0]).text.endsWith('\nCame from: play\n'), JSON.stringify(odd)).toBe(true)
+    }
+  })
+
   it('answers the play page\'s press in JSON and at once, with the page that asks for more, and its mail kept', async () => {
     const asks = { accept: 'application/json' }
     // The mail is still on its way when the answer is given: a press is not held for it.
