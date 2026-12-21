@@ -18,7 +18,8 @@
     <h1>Thank you</h1>
     <p class="lead">We have your answer. Anything to add? We read every message.</p>
     <!-- The answer of one click is carried along (feedback.js reads it from the address), so the
-         Worker mails this with the same subject as the answer; sent with files, the screenshots. -->
+         Worker mails this with the same subject as the answer; sent with files, the screenshots.
+         What the play page showed and its content type are carried the same way, where its press said them. -->
     <form action="/feedback/send" method="post" enctype="multipart/form-data">
       <div class="field">
         <label for="asked">What did you ask the chat for? <span class="optional">(optional)</span></label>
@@ -50,9 +51,11 @@
       </div>
       <input type="hidden" name="rating" value="">
       <input type="hidden" name="from" value="">
+      <input type="hidden" name="shown" value="">
+      <input type="hidden" name="type" value="">
       <button type="submit">Send</button>
     </form>
-    <p class="note">Nothing more to say? You can close this tab. Your message and screenshots are mailed to us and kept in our mailbox; this server keeps no copy. Leave out other people's personal data, and crop out what you do not want us to see.</p>
+    <p class="note">Nothing more to say? You can close this tab. Your message and screenshots are mailed to us and kept in our mailbox for 12 months at most; this server keeps no copy. Leave out other people's personal data, and crop out what you do not want us to see.</p>
   </main>
   <footer>
     <ul>

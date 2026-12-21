@@ -13,7 +13,11 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     (h5p-toolkit design/mcp.md, *The app server*);
     of the player, by h5p-toolkit docs/privacy.md. Checked on 2026-11-24 against the providers'
     pages: OpenAI's Apps SDK reference for what ChatGPT adds to a call (the list in "The app" is
-    from it), Cloudflare's for its metrics and Workers Logs, GitHub's for what Pages logs. Not legal advice: a lawyer should
+    from it), Cloudflare's for its metrics and Workers Logs, GitHub's for what Pages logs. Checked
+    on 2026-12-21 for "Where your data is handled": Cloudflare's privacy policy (7, International
+    information transfers) and its customer DPA 6.4, part of the Self-Serve agreement too;
+    GitHub's privacy statement (International data transfers); Proton's privacy policy (Proton AG,
+    Geneva); the European Commission's list of adequacy decisions. Not legal advice: a lawyer should
     confirm it before the app is submitted. -#}
 {% include "topbar.njk" %}
 
@@ -29,10 +33,10 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
   <section aria-labelledby="short">
     <h2 id="short">In short</h2>
     <ul>
-      <li>No account, no cookies and no advertising. No analytics: Cloudflare counts our server's requests, without their content, and your browser may tell it when one fails.</li>
+      <li>No account, no cookies and no advertising. We use nothing you send to train an AI model. No analytics: Cloudflare counts our server's requests, without their content, and your browser may tell it when one fails.</li>
       <li>An activity is built and played in your browser. A file you add stays on your device and in your chat app: it never reaches a server of ours. To change an <code>.h5p</code> file you have, the app gives its text to your chat.</li>
       <li>Our app's server checks the text of an activity the chat writes, or the changes the chat writes to one, which can quote your file, and keeps nothing of either.</li>
-      <li>A message you send with the feedback form, or an answer you press to "Did it work?" under an activity, is mailed to us. The server keeps no copy.</li>
+      <li>A message you send with the feedback form, or an answer you press to "Did it work?" under an activity, is mailed to us. The server keeps no copy, and we keep it in our mailbox for 12 months at most.</li>
     </ul>
   </section>
 
@@ -139,15 +143,23 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       when a photo was taken and where. The activity you played is not sent with it. Your
       browser asks Cloudflare for the form's page, so Cloudflare sees your IP address.
     </p>
+    {#- The press's two details are the play page's to keep to: it sends a type only where its pack
+        has it, held by its test (h5p-toolkit#479, tests/play.test.ts, "asks whether it worked").
+        The Worker checks only that a type reads as a name. -#}
     <p>
       Under an activity in your chat, the app asks "Did it work?". If you press Yes or No, your
-      browser sends that one answer to our server, with the name of the page it came from and
-      nothing of the activity. If you press neither, nothing is sent.
+      browser sends that one answer to our server, with the name of the page it came from and two
+      details: whether the activity or an error message was on your screen, and the activity's
+      content type, such as Interactive Video. The type is sent only where it is one of H5P's
+      own, never a name from a file you opened. Nothing else of the activity is sent: not its
+      title, its text or your answers in it. If you then press "Tell us more", what you write
+      there is sent with the same two details. If you press neither Yes nor No, nothing is sent.
     </p>
     <p>
       Our server mails the message or the answer to our mailbox through Cloudflare's mail service and keeps no
-      copy. We read it to fix and improve the app, which is our legitimate interest (Article
-      6(1)(f) of the GDPR), and use your address only to answer you. Leave out other people's
+      copy. We keep it in the mailbox for 12 months at most. We read it to fix and improve the app, which is our legitimate interest (Article
+      6(1)(f) of the GDPR), and use your address only to answer you. You can
+      <a href="#rights">object to that or ask us to delete it</a>. Leave out other people's
       personal data.
     </p>
   </section>
@@ -170,15 +182,31 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       <li><strong>Proton</strong> hosts our mailbox, where an email, a feedback message or an answer to "Did it work?" you send us is kept. See <a href="https://proton.me/legal/privacy">Proton's privacy policy</a>.</li>
       <li><strong>The sites an activity names.</strong> An activity can show a picture, a video or other content from any web address, YouTube and Vimeo among them. Your browser then contacts that site, which receives your IP address and handles it under its own privacy policy.</li>
     </ul>
-    <p>We sell nothing and share nothing: we hold nothing to share.</p>
+    <p>We sell nothing and share nothing: we hold nothing to share. We use nothing you send, an activity or a feedback message, to train an AI model.</p>
+  </section>
+
+  {#- GDPR Article 13(1)(f): the transfers outside the EU and what they rest on, as each provider's
+      own page says it (checked 2026-12-21, above). Where a Cloudflare request is handled is its
+      network's choice, so the page says no more than that it can be outside the EU. -#}
+  <section aria-labelledby="where">
+    <h2 id="where">Where your data is handled</h2>
+    <p>The services we use also work outside the European Union, so what they handle can leave it:</p>
+    <ul>
+      <li><strong>Cloudflare</strong> is a company in the United States with data centres around the world. A request to our server, and a feedback message on its way to our mailbox, can be handled in any of them, the United States among them. For data that leaves the EU, the United Kingdom or Switzerland, Cloudflare relies on its certification under the Data Privacy Framework for the United States, and on the European Commission's standard contractual clauses for other countries, as its <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a>, part of our agreement with it, sets out.</li>
+      <li><strong>GitHub</strong> is a company in the United States and handles data there and in other countries. It is certified under the same framework and uses the same clauses.</li>
+      <li><strong>Proton</strong> is a company in Switzerland, which the European Commission has recognised as protecting personal data adequately.</li>
+    </ul>
   </section>
 
   <section aria-labelledby="rights">
     <h2 id="rights">Your choices and rights</h2>
     <p>
       The app and this site keep no personal data about you, except an email, a feedback message or
-      an answer to "Did it work?" you send us: we keep it as long as we need it to answer you and to follow up on what you asked. You can ask us to show it to you, correct it or delete it, and
-      we delete it when you ask. What your browser keeps for this site, you remove by clearing
+      an answer to "Did it work?" you send us. A feedback message or an answer we keep in our
+      mailbox for 12 months at most, then delete it. An email you write to us we keep as long as
+      we need it to answer you and to follow up on what you asked. You can ask us to show you
+      what we hold, correct it or delete it, and you can object to our using it: we delete it
+      when you ask. What your browser keeps for this site, you remove by clearing
       the site's data. For what
       your chat app's maker, Cloudflare or GitHub hold, ask them. You may also complain to your data protection
       authority. For any question, write to <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>.
