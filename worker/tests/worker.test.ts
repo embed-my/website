@@ -232,10 +232,12 @@ describe('the feedback form beside it', () => {
     expect(await (await at('/feedback/failed/')).text()).toContain(`href="mailto:${site.contact}"`)
   })
 
-  it('names the form to the play page, which links it', async () => {
-    const { feedback } = await (await at('/h5p/host.json')).json() as { feedback: string }
+  it('names the form to the play page, which links it, and the address its question of one press is sent to', async () => {
+    const { feedback, rating } = await (await at('/h5p/host.json')).json() as { feedback: string, rating: string }
     expect(feedback).toBe('/feedback/?from=play')
     expect((await at(new URL(feedback, 'https://host.example').pathname)).status).toBe(200)
+    // The address the form sends to, whose answer to a press the next test holds, among the sends its limit counts.
+    expect(rating).toBe('/feedback/send')
   })
 
   it('mails a message to the one mailbox the config binds, and sends the browser on', async () => {
@@ -249,13 +251,18 @@ describe('the feedback form beside it', () => {
     form.append('shots', new File([Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...new Array(56).fill(7)])], 'shot.png', { type: 'image/png' }))
     const withShot = await at('/feedback/send', { method: 'POST', headers: { origin: new URL(DEV).origin }, body: form })
     expect([withShot.status, withShot.headers.get('location')]).toEqual([303, '/feedback/sent/'])
+    // A press as the play page sends it: answered in JSON with the page that asks for more, which is there.
+    const pressed = await at('/feedback/send', { method: 'POST', headers: { origin: new URL(DEV).origin, accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: 'rating=worked&from=play' })
+    expect(pressed.status).toBe(200)
+    const { more } = await pressed.json() as { more: string }
+    expect(more).toBe('/feedback/more/?rating=worked&from=play')
+    expect((await at(new URL(more, 'https://host.example').pathname)).status).toBe(200)
     expect((await send({ message: 'm' }, 'https://other.example')).status).toBe(403)
     expect((await at('/feedback/send')).status).toBe(405)
-    // Five a minute, which the runtime here counts exactly: of six more, the last is not mailed.
+    // Five a minute, which the runtime here counts exactly: after the four mailed above, one more is, and no other.
     const pages: Array<string | null> = []
     for (let count = 0; count < 6; count++) pages.push((await send({ message: `Message ${count}` })).headers.get('location'))
-    expect(pages.at(0)).toBe('/feedback/sent/')
-    expect(pages.at(-1)).toBe('/feedback/failed/')
+    expect(pages).toEqual(['/feedback/sent/', ...Array(5).fill('/feedback/failed/')])
   })
 
   it('is bound to the site\'s own mailbox and to a limit, and to no store', () => {

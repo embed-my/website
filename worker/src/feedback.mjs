@@ -3,7 +3,8 @@ import { Buffer } from 'node:buffer'
 /**
  * The feedback form's answer: a visitor's message, and the screenshots they add, checked and mailed
  * to the project's mailbox. Nothing of it is kept here or logged; the form and its answers are
- * pages in `public/feedback/`.
+ * pages in `public/feedback/`. The play page's question under an activity, "Did it work?", sends
+ * its one press here too (`public/h5p/host.json` names this address to it).
  */
 
 /** Where the form's page sends, and the pages that answer it: `more/` after an answer of one click, which asks for more. */
@@ -159,10 +160,15 @@ export async function receive(request, mail) {
   // The page that asks for more sends its form with files, as a browser sends one with screenshots.
   const withFiles = /^multipart\/form-data\b/i.test(type)
   if (!withFiles && !/^application\/x-www-form-urlencoded\b/i.test(type)) return said(415, 'Not a form')
+  // A page's own script, the play page's question of one press, asks for its answer as JSON: it is
+  // told how it went, where a browser's form is sent on to a page that says it.
+  const scripted = /\bapplication\/json\b/i.test(request.headers.get('accept') ?? '')
+  /** Not mailed. @param {number} status @param {string} words */
+  const refused = (status, words) => (scripted ? said(status, words) : on(FAILED))
   const body = await read(request, withFiles ? WITH_SHOTS : BODY)
   // Screenshots too large for the page to have made smaller, where it runs no script, are said as
   // any message not sent is; only a script makes a form without files too long.
-  if (body === null) return withFiles ? on(FAILED) : said(413, 'The form is too long')
+  if (body === null) return withFiles ? refused(413, 'The form is too long') : said(413, 'The form is too long')
   /** @type {URLSearchParams | FormData} */
   let fields
   try {
@@ -176,36 +182,42 @@ export async function receive(request, mail) {
   }
 
   // The field no person sees, filled: a script's work. It is answered as a person is, and nothing is mailed.
-  if (field('topic')) return on(SENT)
+  if (field('topic')) return scripted ? Response.json({}) : on(SENT)
   const [asked, message, email] = [line(field('asked')), lines(field('message')), line(field('email'))]
   const rating = rated(field('rating'))
   const place = PLACE.test(field('from')) ? field('from') : ''
   // The files a form brings, less the empty one a file field sends when none was chosen: each a
   // picture by its bytes, and no more of them, or of their bytes, than the page says.
   const files = fields instanceof FormData ? fields.getAll('shots').filter((value) => typeof value !== 'string' && value.size > 0) : []
-  if (files.length > SHOTS.most || files.reduce((sum, file) => sum + (typeof file === 'string' ? 0 : file.size), 0) > SHOTS.bytes) return on(FAILED)
+  if (files.length > SHOTS.most || files.reduce((sum, file) => sum + (typeof file === 'string' ? 0 : file.size), 0) > SHOTS.bytes) return refused(413, 'Too many screenshots, or too large')
   const shots = []
   for (const file of files) {
     if (typeof file === 'string') continue
     const bytes = new Uint8Array(await file.arrayBuffer())
     const picture = PICTURES.find(({ starts }) => bytes.length >= 12 && starts(bytes))
-    if (!picture) return on(FAILED)
+    if (!picture) return refused(415, 'Not a picture')
     shots.push({ type: picture.type, ending: picture.ending, bytes })
   }
   // A message, a screenshot or an answer of one click alone: one of them is the feedback.
-  if (!(message || shots.length || rating) || message.length > LONGEST.message || asked.length > LONGEST.asked || email.length > LONGEST.email) return on(FAILED)
+  if (!(message || shots.length || rating) || message.length > LONGEST.message || asked.length > LONGEST.asked || email.length > LONGEST.email) return refused(400, 'Nothing to send, or a field too long')
+  // To `wrangler tail` only, as logs are off, and the service's own words: nothing of the message.
+  const unsent = (/** @type {unknown} */ error) => console.error('Feedback could not be mailed:', error instanceof Error ? error.message : error)
+  // The play page's press is answered at once, its mail kept: the page under an activity is not
+  // held the seconds a mail takes. A form waits for its mail, and its next page says how it went.
+  const waits = !scripted || Boolean(message || shots.length)
   try {
-    if (!(await mail.allowed())) return on(FAILED)
+    if (!(await mail.allowed())) return refused(429, 'Too many at once: try again in a minute')
     const mailed = mail.send(compose({ rating, asked, message, email, place, shots }, { name: mail.name, from: mail.from, to: mail.to, id: crypto.randomUUID(), date: new Date() }))
     // The mail service takes seconds, 2 to 15 as measured, and a visitor who leaves meanwhile ends
     // this call. The one mail tried so went out all the same; kept, none depends on that.
-    mail.keep(mailed.catch(() => {}))
-    await mailed
+    mail.keep(mailed.catch(waits ? () => {} : unsent))
+    if (waits) await mailed
   } catch (error) {
-    // To `wrangler tail` only, as logs are off, and the service's own words: nothing of the message.
-    console.error('Feedback could not be mailed:', error instanceof Error ? error.message : error)
-    return on(FAILED)
+    unsent(error)
+    return refused(503, 'Not mailed')
   }
-  // An answer of one click is sent on to the page that asks for more, which says it with that answer.
-  return on(message || shots.length ? SENT : `${MORE}?${new URLSearchParams({ rating, ...(place && { from: place }) })}`)
+  // An answer of one click is sent on to the page that asks for more, which says it with that
+  // answer; a script is told that page, to link it.
+  const next = message || shots.length ? SENT : `${MORE}?${new URLSearchParams({ rating, ...(place && { from: place }) })}`
+  return scripted ? Response.json(next === SENT ? {} : { more: next }) : on(next)
 }

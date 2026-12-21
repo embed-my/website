@@ -32,7 +32,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       <li>No account, no cookies and no advertising. No analytics: Cloudflare counts our server's requests, without their content, and your browser may tell it when one fails.</li>
       <li>An activity is built and played in your browser. A file you add stays on your device and in your chat app: it never reaches a server of ours. To change an <code>.h5p</code> file you have, the app gives its text to your chat.</li>
       <li>Our app's server checks the text of an activity the chat writes, or the changes the chat writes to one, which can quote your file, and keeps nothing of either.</li>
-      <li>A message you send with the feedback form is mailed to us. The server keeps no copy.</li>
+      <li>A message you send with the feedback form, or an answer you press to "Did it work?" under an activity, is mailed to us. The server keeps no copy.</li>
     </ul>
   </section>
 
@@ -43,7 +43,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       It is not a company. It is run by {{ site.operator }}, who is responsible for this site,
       {{ site.url | replace("https://", "") }}, and for the app {{ site.app.name }}, a connector you add
       to your chat app (“the app”), and is the controller of the personal data we process: what the app's server
-      handles in a request, and an email or a feedback message you write to us. The services named below decide for
+      handles in a request, and an email, a feedback message or an answer to "Did it work?" you send us. The services named below decide for
       their own data. “We” on this page means {{ site.operator }}. Write to us at
       <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>.
     </p>
@@ -140,7 +140,12 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       browser asks Cloudflare for the form's page, so Cloudflare sees your IP address.
     </p>
     <p>
-      Our server mails the message to our mailbox through Cloudflare's mail service and keeps no
+      Under an activity in your chat, the app asks "Did it work?". If you press Yes or No, your
+      browser sends that one answer to our server, with the name of the page it came from and
+      nothing of the activity. If you press neither, nothing is sent.
+    </p>
+    <p>
+      Our server mails the message or the answer to our mailbox through Cloudflare's mail service and keeps no
       copy. We read it to fix and improve the app, which is our legitimate interest (Article
       6(1)(f) of the GDPR), and use your address only to answer you. Leave out other people's
       personal data.
@@ -160,9 +165,9 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <h2 id="others">Who else takes part</h2>
     <ul>
       <li><strong>The maker of your chat app</strong> runs the chat and decides what it sends to the app. It keeps your conversation, with what the app's card gives it, such as an <code>.h5p</code> file's name and text and how the changes to it went, under its own policy. For example: <a href="https://openai.com/policies/privacy-policy/">OpenAI's privacy policy</a> (ChatGPT), <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a> (Claude), <a href="https://x.ai/legal/privacy-policy">xAI's privacy policy</a> (Grok).</li>
-      <li><strong>Cloudflare</strong> runs our server, serves its play page and its feedback form, and delivers the form's message to our mailbox, as our processor. For our account it counts the requests, their outcomes and the time they took, without their content, and shows those counts for up to three months. Cloudflare also asks your browser to tell it when a request to our server fails. That report goes from your browser to Cloudflare with your IP address, the page's address and what failed. It holds nothing of an activity, which is never in the part of the address a browser sends. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+      <li><strong>Cloudflare</strong> runs our server, serves its play page and its feedback form, and delivers the form's message, or your answer to "Did it work?", to our mailbox, as our processor. For our account it counts the requests, their outcomes and the time they took, without their content, and shows those counts for up to three months. Cloudflare also asks your browser to tell it when a request to our server fails. That report goes from your browser to Cloudflare with your IP address, the page's address and what failed. It holds nothing of an activity, which is never in the part of the address a browser sends. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
       <li><strong>GitHub</strong> hosts this site. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
-      <li><strong>Proton</strong> hosts our mailbox, where an email or a feedback message you write to us is kept. See <a href="https://proton.me/legal/privacy">Proton's privacy policy</a>.</li>
+      <li><strong>Proton</strong> hosts our mailbox, where an email, a feedback message or an answer to "Did it work?" you send us is kept. See <a href="https://proton.me/legal/privacy">Proton's privacy policy</a>.</li>
       <li><strong>The sites an activity names.</strong> An activity can show a picture, a video or other content from any web address, YouTube and Vimeo among them. Your browser then contacts that site, which receives your IP address and handles it under its own privacy policy.</li>
     </ul>
     <p>We sell nothing and share nothing: we hold nothing to share.</p>
@@ -171,8 +176,8 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
   <section aria-labelledby="rights">
     <h2 id="rights">Your choices and rights</h2>
     <p>
-      The app and this site keep no personal data about you, except an email or a feedback message
-      you write to us: we keep it as long as we need it to answer you and to follow up on what you asked. You can ask us to show it to you, correct it or delete it, and
+      The app and this site keep no personal data about you, except an email, a feedback message or
+      an answer to "Did it work?" you send us: we keep it as long as we need it to answer you and to follow up on what you asked. You can ask us to show it to you, correct it or delete it, and
       we delete it when you ask. What your browser keeps for this site, you remove by clearing
       the site's data. For what
       your chat app's maker, Cloudflare or GitHub hold, ask them. You may also complain to your data protection
