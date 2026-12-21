@@ -143,6 +143,9 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       when a photo was taken and where. The activity you played is not sent with it. Your
       browser asks Cloudflare for the form's page, so Cloudflare sees your IP address.
     </p>
+    {#- The press's two details are the play page's to keep to: it sends a type only where its pack
+        has it, held by its test (h5p-toolkit#479, tests/play.test.ts, "asks whether it worked").
+        The Worker checks only that a type reads as a name. -#}
     <p>
       Under an activity in your chat, the app asks "Did it work?". If you press Yes or No, your
       browser sends that one answer to our server, with the name of the page it came from and two

@@ -67,11 +67,13 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
   one Cloudflare location, which counts loosely, keeps the mailbox from a flood. `public/h5p/host.json` names the form to the
   play page, which reads that file and links the form (h5p-toolkit#390), and names `/feedback/send`
   as `rating`: the play page then asks "Did it work?" under an activity and sends the press there
-  itself (h5p-toolkit#455, from 0.9.0). With its answer the press says what the page showed, the
-  activity or an error message, and the content type where it is one of the pack's
-  (h5p-toolkit#479, from the release after 0.9.0): two lines of the mail, carried to `more/` in its
-  address so that what is said there is mailed with them. Neither is a field for words: `shown`
-  is one of two, and `type` a name of 50 letters, digits and dots at most. Such a press asks for JSON, and is
+  itself (h5p-toolkit#455, from 0.9.0). From the release after 0.9.0 the press sends two more
+  fields (h5p-toolkit#479): `shown`, `activity` or `error`, and `type`, the content type's name,
+  as `H5P.InteractiveVideo`. The mail writes them as the lines `It showed:` and `Content type:`,
+  and the address of `more/` carries them as `shown` and `type`, so that a message written there
+  is mailed with them. Any other `shown` is left out, and so is a `type` that is not a name of
+  50 letters, digits and dots at most. The play page sends a type only where its pack has it,
+  never a name from a person's file: its test holds that, not this Worker. Such a press asks for JSON, and is
   answered at once, as the form's is, with the page that asks for more. What is refused before
   that answer is said to it by its status, 400, 429 or 503, and it is sent on to no page. A mail
   of one click that fails after the answer, the form's or the press's, is seen in `wrangler tail`
