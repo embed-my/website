@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@missing-elements/h5p-author':
-        specifier: 1.6.0
-        version: 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+        specifier: 1.6.1
+        version: 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-libraries':
         specifier: 1.2.0
         version: 1.2.0
@@ -440,11 +440,6 @@ packages:
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
 
-  '@missing-elements/h5p-author@1.6.0':
-    resolution: {integrity: sha512-6I1k6/gFpqJ/iynmk/cDyrVAvAqudqUOmJLTt0H+Hd5fc/YSumONS26TFOoJa33Ib5NJbTtmUorVM0L9+BF3Ww==}
-    engines: {node: '>=22'}
-    hasBin: true
-
   '@missing-elements/h5p-author@1.6.1':
     resolution: {integrity: sha512-NiieVYJ2aqpXs1KuhCYNTLtVH0Ect3ekR6YA3rAifIaqjyWMj6kYUl7w+07SKnXj6SwvcpBnslnYcbzCVBzRCg==}
     engines: {node: '>=22'}
@@ -518,24 +513,6 @@ packages:
     resolution: {integrity: sha512-jw11a9897SCrrkE0YsIb83DcUtzNrJVl42q3629+dy/L75Olv2s4jhVXKyuK4ofXvy2kmw6R59NJmxX/GkH5MQ==}
     engines: {node: '>=22'}
     hasBin: true
-
-  '@missing-elements/h5p-offline-player@2.0.2':
-    resolution: {integrity: sha512-5Y++Fz/Km+a8/ApEoW8iSWAlvCBeLMjwYgQW+3GB4231V3gwreZ46XkO2G7Y+IEkKLFc76cCkyyAKDcwMpRvVA==}
-    engines: {node: '>=20'}
-    peerDependencies:
-      '@missing-elements/h5p-runtime': ^1.0.0
-    peerDependenciesMeta:
-      '@missing-elements/h5p-runtime':
-        optional: true
-
-  '@missing-elements/h5p-offline-player@2.1.0':
-    resolution: {integrity: sha512-alCXuVT0jZvlYoUI/vpnfX5c2KAwjUqAQI2ztUgkn8OcMw3KWigWbUUxmIktsFbRgNXVW3iKvs53GO6QiYaP9w==}
-    engines: {node: '>=20'}
-    peerDependencies:
-      '@missing-elements/h5p-runtime': ^1.0.0
-    peerDependenciesMeta:
-      '@missing-elements/h5p-runtime':
-        optional: true
 
   '@missing-elements/h5p-offline-player@2.2.0':
     resolution: {integrity: sha512-CHM+G86Fh7EtYcVEznVijREema0Lzg61bC/P6Vy774ewBSgK2eMg4KCC6tAc8dBbj7nXpgeN0EKf7Do2Pt4BjA==}
@@ -845,8 +822,8 @@ packages:
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
-  '@zip.js/zip.js@2.25.1':
-    resolution: {integrity: sha512-/ZRBU5LNmnmj/4SGnvSmYe5UMavqeOg4MvfoMhAr0CRQGpRITwOJ8QD+9ppCIEkuzXJVDz0pIc8ZHCXoKCio1Q==}
+  '@zip.js/zip.js@2.28.0':
+    resolution: {integrity: sha512-yqKlftN+fOTLFoxJSHQaJ5PuZSq24insaQQOStErUUHvmkeNnCdHQVYWppfch9HHCFIOjmim8E16O6uMuuqKkw==}
     engines: {bun: '>=0.7.0', deno: '>=1.0.0', node: '>=18.0.0'}
 
   abort-controller@3.0.0:
@@ -1147,8 +1124,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  postcss@8.5.34:
-    resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
+  postcss@8.5.35:
+    resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
   rolldown@1.3.4:
@@ -1593,22 +1570,12 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@missing-elements/h5p-author@1.6.0(@missing-elements/h5p-runtime@1.0.7)':
-    dependencies:
-      '@missing-elements/h5p-libraries': 1.2.0
-      '@missing-elements/h5p-normalize': 1.5.2
-      '@missing-elements/h5p-offline-player': 2.1.0(@missing-elements/h5p-runtime@1.0.7)
-      '@zip.js/zip.js': 2.25.1
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - '@missing-elements/h5p-runtime'
-
   '@missing-elements/h5p-author@1.6.1(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
       '@missing-elements/h5p-libraries': 1.2.0
       '@missing-elements/h5p-normalize': 1.5.2
       '@missing-elements/h5p-offline-player': 2.2.0(@missing-elements/h5p-runtime@1.0.7)
-      '@zip.js/zip.js': 2.25.1
+      '@zip.js/zip.js': 2.28.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1617,7 +1584,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp-app@0.5.5(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1626,7 +1593,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp-app@0.5.6(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1635,7 +1602,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp-app@0.6.0(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1644,7 +1611,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp-app@0.6.1(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1653,7 +1620,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp-app@0.7.0(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1662,7 +1629,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp-app@0.7.1(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1671,7 +1638,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp-app@0.7.2(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1680,7 +1647,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp-app@0.8.0(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1689,7 +1656,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp-app@0.8.1(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1698,7 +1665,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp-app@0.8.2(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1716,7 +1683,7 @@ snapshots:
 
   '@missing-elements/h5p-mcp@0.13.1(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@missing-elements/h5p-author': 1.6.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-author': 1.6.1(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-verify': 2.0.2
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7
@@ -1725,23 +1692,11 @@ snapshots:
 
   '@missing-elements/h5p-normalize@1.5.2':
     dependencies:
-      '@zip.js/zip.js': 2.25.1
-
-  '@missing-elements/h5p-offline-player@2.0.2(@missing-elements/h5p-runtime@1.0.7)':
-    dependencies:
-      '@zip.js/zip.js': 2.25.1
-    optionalDependencies:
-      '@missing-elements/h5p-runtime': 1.0.7
-
-  '@missing-elements/h5p-offline-player@2.1.0(@missing-elements/h5p-runtime@1.0.7)':
-    dependencies:
-      '@zip.js/zip.js': 2.25.1
-    optionalDependencies:
-      '@missing-elements/h5p-runtime': 1.0.7
+      '@zip.js/zip.js': 2.28.0
 
   '@missing-elements/h5p-offline-player@2.2.0(@missing-elements/h5p-runtime@1.0.7)':
     dependencies:
-      '@zip.js/zip.js': 2.25.1
+      '@zip.js/zip.js': 2.28.0
     optionalDependencies:
       '@missing-elements/h5p-runtime': 1.0.7
 
@@ -1749,7 +1704,7 @@ snapshots:
 
   '@missing-elements/h5p-verify@2.0.2':
     dependencies:
-      '@missing-elements/h5p-offline-player': 2.0.2(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-offline-player': 2.2.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-runtime': 1.0.7
       playwright-core: 1.65.2
 
@@ -1938,7 +1893,7 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
-  '@zip.js/zip.js@2.25.1': {}
+  '@zip.js/zip.js@2.28.0': {}
 
   abort-controller@3.0.0:
     dependencies:
@@ -2211,7 +2166,7 @@ snapshots:
 
   playwright-core@1.65.2: {}
 
-  postcss@8.5.34:
+  postcss@8.5.35:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -2331,7 +2286,7 @@ snapshots:
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
-      postcss: 8.5.34
+      postcss: 8.5.35
       rolldown: 1.3.4
       tinyglobby: 0.2.17
     optionalDependencies:

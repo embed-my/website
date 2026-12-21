@@ -14,7 +14,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@missing-elements/h5p-author": "1.6.0",
+    "@missing-elements/h5p-author": "1.6.1",
     "@missing-elements/h5p-libraries": "1.2.0",
     "@missing-elements/h5p-mcp-app": "0.9.0"
   },
