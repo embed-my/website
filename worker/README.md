@@ -28,7 +28,7 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
 - **An earlier release's files stay served.** A page opened before a release asks for its own
   release's files after it: a library's part, a script, its Service Worker. Each is named by its
   hash, so `scripts/stage.mjs` puts the earlier releases' files beside the current one's and none
-  takes another's place: 42 files for 0.5.5, 0.5.6, 0.6.1, 0.7.0, 0.7.1, 0.7.2, 0.8.0, 0.8.1 and 0.8.2 beside 0.9.0, of the 20,000 a free Worker may serve; 0.6.0's are all in 0.6.1. An earlier
+  takes another's place: 49 files for 0.5.5, 0.5.6, 0.6.1, 0.7.0, 0.7.1, 0.7.2, 0.8.0, 0.8.1, 0.8.2 and 0.9.0 beside 0.10.0, of the 20,000 a free Worker may serve; 0.6.0's are all in 0.6.1. An earlier
   release is a devDependency named by its version, `h5p-mcp-app-0.5.5`, pinned exactly
   ([`scripts/earlier.mjs`](scripts/earlier.mjs)). Its notice and licence lists, which keep their
   names, are served under `/h5p/earlier/<version>/`. One may be taken out once no tab opened under
@@ -67,7 +67,7 @@ deployed again ([A release of the packages](#a-release-of-the-packages)).
   one Cloudflare location, which counts loosely, keeps the mailbox from a flood. `public/h5p/host.json` names the form to the
   play page, which reads that file and links the form (h5p-toolkit#390), and names `/feedback/send`
   as `rating`: the play page then asks "Did it work?" under an activity and sends the press there
-  itself (h5p-toolkit#455, from 0.9.0). From the release after 0.9.0 the press sends two more
+  itself (h5p-toolkit#455, from 0.9.0). From 0.10.0 the press sends two more
   fields (h5p-toolkit#479): `shown`, `activity` or `error`, and `type`, the content type's name,
   as `H5P.InteractiveVideo`. The mail writes them as the lines `It showed:` and `Content type:`,
   and the address of `more/` carries them as `shown` and `type`, so that a message written there
@@ -103,10 +103,10 @@ curl -I https://mcp.embed-my.org/feedback/   # the feedback form: 200; then send
 
 ## A release of the packages
 
-With the pin moved in `package.json`, here from 0.9.0 to the next:
+With the pin moved in `package.json`, here from 0.10.0 to the next:
 
 ```sh
-pnpm add -D --save-exact h5p-mcp-app-0.9.0@npm:@missing-elements/h5p-mcp-app@0.9.0   # the release it replaces, kept among the earlier ones
+pnpm add -D --save-exact h5p-mcp-app-0.10.0@npm:@missing-elements/h5p-mcp-app@0.10.0 # the release it replaces, kept among the earlier ones
 pnpm test                                # each earlier release's files are held to be served still
 ```
 
