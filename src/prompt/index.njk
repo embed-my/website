@@ -1,0 +1,131 @@
+---
+layout: base.njk
+title: Make an H5P quiz with Copilot or any AI chat · Embed My
+description: For Microsoft 365 Copilot and other AI chats that cannot add apps. Paste your text, copy a message for your chat, and get an interactive quiz to play and a .h5p file for Moodle.
+# No script but the site's two: base.njk writes the policy first in <head>, and the color-scheme
+# script is added to script-src by its hash at build (eleventy.config.js). `data:` is for the
+# check and the warning on a step's marker, which the stylesheet holds as masks (site.css,
+# --icon-check).
+csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'"
+---
+{#- For a chat that cannot add the app, as where an organisation approves Microsoft 365 Copilot
+    alone: the person who asked for this had that (website#83). The chat writes a quiz's source
+    from a message this page composes (src/_data/prompt.js), and the build page builds it from a
+    link this page makes (src/assets/prompt.js). The page asks no one to know what JSON is, and is
+    for anyone with such a chat, a teacher or not. -#}
+{#- What a chat is asked with when its answer cannot be read. It names the mistakes chats make. -#}
+{% set again = "The JSON is not valid. Look for a double quote or a line break inside a text, a comma before a } or ], and a missing }. Then write the whole JSON again, in one code block and with no other text." %}
+{% include "topbar.njk" %}
+
+<main class="guide prompt wrap" id="main" data-prompt data-build="{{ site.app.build }}">
+  <header class="docs-header">
+    <h1>Make a quiz with Copilot, or any AI chat</h1>
+    <p class="lead">Is the AI chat you may use Microsoft 365 Copilot, or another that cannot add apps? You can still turn a text into an interactive quiz, in four steps. You get an H5P file, the kind Moodle and many learning platforms take. There is nothing to install and no sign-up here.</p>
+    <noscript>
+      <p>The page's buttons need scripts, which your browser does not run. Without them: open “See the instructions” in step 2, copy them, add your text at their end, and send that to your chat. Then paste the chat's answer on the <a href="{{ site.app.build }}">build page</a>, and press Build.</p>
+    </noscript>
+  </header>
+
+  <section class="step" aria-labelledby="lesson-heading">
+    <h2 id="lesson-heading"><span class="step-marker"><span class="step-number">1</span></span> Your text<span class="visually-hidden" data-step-state></span></h2>
+    <div class="field" data-prompt-scripted>
+      <label for="lesson">Paste the text your quiz is about</label>
+      {#- No spelling check: a browser's own may send what is in the box to its maker. -#}
+      <textarea id="lesson" rows="8" autocomplete="off" spellcheck="false" aria-describedby="lesson-hint"></textarea>
+    </div>
+    <p class="hint" id="lesson-hint" data-prompt-scripted>A lesson, a handout, a training text, an article. About a page is enough, and some chats cut off a longer message. This page sends it nowhere: the chat gets it in step 2, so leave out people's names and other personal data.</p>
+    <p data-prompt-scripted>
+      <button type="button" class="link-button" id="lesson-example">No text at hand? Try an example</button>
+    </p>
+    <template id="lesson-example-text">{{ prompt.example }}</template>
+    <p class="field prompt-count" data-prompt-scripted>
+      <label for="count">Number of questions</label>
+      <select id="count" autocomplete="off">
+        {%- for number in prompt.counts %}
+        <option value="{{ number }}"{% if number == prompt.count %} selected{% endif %}>{{ number }}</option>
+        {%- endfor %}
+      </select>
+    </p>
+  </section>
+
+  <section class="step" aria-labelledby="copy-heading">
+    <h2 id="copy-heading"><span class="step-marker"><span class="step-number">2</span></span> Copy it for your chat<span class="visually-hidden" data-step-state></span></h2>
+    <p>The button copies one message: instructions for the chat, with your text under them. It is long and looks technical. Paste it into a <strong>new chat</strong> and send it as it is. Keep this page open.</p>
+    <p data-prompt-scripted>
+      <button type="button" class="button button-solid button-large" id="copy-message">Copy for my chat</button>
+    </p>
+    {#- In the page from the start, and empty: a status is read out when text is written into it. -#}
+    <p class="prompt-state" id="copy-state" role="status"></p>
+    <details>
+      <summary>See the instructions</summary>
+      {#- The number of questions is in a span that the page writes the visitor's choice into. -#}
+      <pre class="language-text" id="instructions" tabindex="0" role="region" aria-label="Instructions for the chat" data-label="For the chat" data-copy-name="the instructions, without your text">{{ prompt.quiz | escape | replace("{count}", '<span data-prompt-count>' ~ prompt.count ~ '</span>') | safe }}</pre>
+    </details>
+  </section>
+
+  <section class="step" aria-labelledby="answer-heading">
+    <h2 id="answer-heading"><span class="step-marker"><span class="step-number">3</span></span> Paste the chat's answer<span class="visually-hidden" data-step-state></span></h2>
+    <div class="field" data-prompt-scripted>
+      <label for="answer">The chat's answer</label>
+      <textarea id="answer" rows="6" autocomplete="off" spellcheck="false" aria-describedby="answer-hint answer-state"></textarea>
+    </div>
+    <p class="hint" id="answer-hint" data-prompt-scripted>The chat answers with a block of code in curly brackets, <code>{ }</code>. You do not need to read it. Press the Copy button the chat shows on that block, or select its whole answer, and paste it here.</p>
+    <p data-prompt-scripted>
+      <button type="button" class="button button-solid button-large" id="build-quiz" aria-describedby="build-hint">Build my quiz</button>
+      <span class="hint prompt-beside" id="build-hint">It opens in a new tab.</span>
+    </p>
+    <p class="prompt-state" id="answer-state" role="status"></p>
+    <p><a id="quiz-link" target="_blank" rel="noopener" hidden>Open my quiz (new tab)</a></p>
+    <div id="answer-retry" hidden>
+      <p class="address">
+        <code>{{ again }}</code>
+        <button class="button button-large" type="button" data-copy="{{ again }}" hidden>
+          <span data-copy-state>Copy</span><span class="visually-hidden"> the sentence for the chat</span>
+        </button>
+      </p>
+      <p class="hint">The chat's next answer cannot be read either? <a id="answer-where" target="_blank" rel="noopener">Open this one on the build page (new tab)</a>. It shows where the mistake is, and its button “Copy the problems for the chat” tells the chat the exact place.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="play-heading">
+    <h2 id="play-heading"><span class="step-marker"><span class="step-number">4</span></span> Play it, check it, download it<span class="visually-hidden" data-step-state></span></h2>
+    <p>The new tab is our build page. It opens with your quiz's code, which you can leave alone. Further down, under “Play and download”, your quiz plays.</p>
+    <ul>
+      <li><strong>Check it.</strong> Work through every question, wrong answers too. An AI can get a fact wrong, and the quiz is yours to answer for.</li>
+      <li><strong>Download it.</strong> The first button there, “Download” with your quiz's name ending in <code>.h5p</code>, saves the file you upload to Moodle or another H5P site. If the site refuses the file, <a href="/support/#new-libraries">Support says what to do</a>.</li>
+      <li><strong>Change it.</strong> Ask the chat, for example “Make question 3 easier”, and paste its new answer in step 3. For one word, change it in the code box on the build page and press “Build” there.</li>
+      <li><strong>The build page lists problems?</strong> Press “Copy the problems for the chat” there, paste them into the chat, and paste its new answer in step 3.</li>
+      <li><strong>Tell us how it went.</strong> <a href="{{ site.app.feedback }}?from=prompt">Two lines are enough</a>: which chat you used, and whether it worked. It decides what we build next, and needs no sign-up.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="wrong">If it does not go as planned</h2>
+    <dl class="legal-list">
+      <dt>The chat builds an assistant or an agent, and writes no quiz</dt>
+      <dd>Copilot has done this when it got the instructions and no text. Start a new chat, and paste the message from step 2 as one message.</dd>
+      <dt>The chat says the message is too long, or answers about a part of your text only</dt>
+      <dd>Use a shorter text in step 1: a part of it, or its main points. Then copy again, and send it in a new chat.</dd>
+      <dt>The answer stops in the middle</dt>
+      <dd>Choose fewer questions in step 1, copy again, and send it in a new chat.</dd>
+      <dt>The quiz is in the wrong language</dt>
+      <dd>The chat is asked to write in the language of your text. For another, tell it, for example: “Write it in German, and set "language" to "de".”</dd>
+      <dt>You want another kind of activity</dt>
+      <dd>This page makes quizzes: multiple choice and true or false. A chat that can add the app makes {{ home.types.count }} kinds of activity: see <a href="/#apps">Add it to your chat</a>.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2 id="where">What goes where</h2>
+    <ul>
+      <li>This page sends your text and the chat's answer nowhere, and keeps neither: reload or close it and they are gone.</li>
+      <li>Your text goes to the AI chat you paste it into, under its maker's terms and your organisation's rules.</li>
+      <li>The quiz is built in your browser. It travels to the new tab in the address, after the <code>#</code>, a part a browser does not send to a server.</li>
+      <li>Two copies stay on your device until you remove them: the message on your clipboard, and the quiz in the new tab's address, which your browser's history keeps.</li>
+    </ul>
+    <p>More: <a href="/privacy/#site">Privacy</a>.</p>
+  </section>
+</main>
+
+<script type="module" src="/assets/prompt.js"></script>
+{% include "site-foot.njk" %}

@@ -176,6 +176,19 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       the controller of that data. The site sets no cookies and runs no analytics. If you choose a
       light or a dark theme, your browser remembers the choice for this site.
     </p>
+    {#- src/assets/prompt.js: the clipboard, and a link whose `#source=` holds the quiz. Nothing
+        is stored, and the text's box asks for no spelling check, which a browser may do online. -#}
+    <p>
+      On the <a href="/prompt/">prompt page</a> you paste a text, and later the answer your AI chat
+      gave. The page copies your text to your clipboard with instructions for the chat, and turns
+      the answer into a link to the build page, which builds the quiz in your browser, as
+      <a href="#play">Playing and saving the activity</a> says of that page. The prompt page sends
+      neither to us nor to anyone, and keeps neither: reload or close it and they are gone. Two
+      copies stay on your device until you remove them: the message on your clipboard, and the
+      quiz in the build page's address, which your browser's history keeps. What you paste into
+      your AI chat goes to that chat's maker under its own policy and, where your organisation
+      provides the chat, under your organisation's rules.
+    </p>
   </section>
 
   <section aria-labelledby="others">

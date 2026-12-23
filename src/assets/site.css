@@ -870,17 +870,82 @@ pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.9375re
 .linked .closing { padding-block-start: 0; }
 .feedback-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: auto; padding-block-start: 0.5rem; }
 
-/* H5P build page, /h5p/build/ */
-.build {
+/* H5P build page, /h5p/build/. The prompt page marks its steps with the same icons and colors. */
+.build, .prompt {
   --ok: var(--live);
   --bad: var(--t-tag);
   /* Masked, like the preview pane's icons, so they take a color like text does. */
   --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
   --icon-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v8.5M12 18.5v.01'/%3E%3C/svg%3E");
 }
+/* The prompt page: a text and a chat's answer, each in a field, on the steps' rail. A step is
+   marked done once its part is: a text is there, the message is copied, the answer reads. */
+.prompt .step > p, .prompt .step > ul { margin-block: 0 0.75rem; }
+.prompt label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+.prompt .field { margin: 0 0 0.5rem; }
+.prompt textarea {
+  display: block;
+  width: 100%;
+  min-height: 9rem;
+  resize: vertical;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+}
+/* The chat's answer is code, whatever the visitor calls it. */
+.prompt #answer { min-height: 7rem; font: 0.8125rem/1.6 var(--mono); }
+.prompt textarea:hover, .prompt select:hover { border-color: var(--text); }
+.prompt .step > .prompt-count { display: flex; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+.prompt .prompt-count label { margin: 0; }
+.prompt select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+}
+.prompt .hint { color: var(--muted); font-size: 0.875rem; }
+/* Beside a button: what its press does. */
+.prompt .prompt-beside { margin-inline-start: 0.6rem; }
+/* The sentence to ask the chat again with runs over lines: its Copy button keeps its own height. */
+.prompt .address { align-items: flex-start; }
+/* What a press or a paste did. The line is in the page while it is empty, and takes no room: a
+   screen reader reads out what is written into a status that was there before. */
+.prompt-state { font-weight: 600; }
+.prompt .step > .prompt-state:empty { margin: 0; }
+.prompt-state[data-state="error"] { color: var(--bad); }
+/* The outline of a button that is not filled, as dark as a field's: its word alone does not say
+   that it is one. */
+.prompt .button:not(.button-solid) { border-color: var(--control); }
+/* Where no script runs, what needs one is not shown: the page says there what to do by hand. */
+@media (scripting: none) {
+  .prompt .step [data-prompt-scripted] { display: none; }
+}
+.prompt details { margin-block: 0.75rem; }
+.prompt summary { cursor: pointer; color: var(--accent); }
+.prompt details pre { max-height: 22rem; overflow: auto; white-space: pre-wrap; }
+.prompt .step[data-state="done"] {
+  --step-fill: var(--accent);
+  --step-rail: var(--accent);
+  --step-marked: 1;
+  --step-icon: var(--icon-check);
+}
+.prompt .step[data-state="error"] {
+  --step-color: var(--bad);
+  --step-fill: var(--bad);
+  --step-marked: 1;
+  --step-icon: var(--icon-alert);
+}
+
 /* The steps are a timeline, on this page and the skill's: a marker for each, on a rail that runs on
    to the next. A step the page hides, as the files of a source that names none, is not on it, and
-   the rail ends at the last shown. How a step stands, done or wrong, is the build page's alone. */
+   the rail ends at the last shown. How a step stands, done or wrong, is said by the build page
+   and the prompt page alone. */
 .step {
   --marker: 2rem;
   --indent: calc(var(--marker) + 1rem);
@@ -1009,7 +1074,7 @@ pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.9375re
 .build #source-state { margin: 0.5rem 0 0.25rem; min-height: 1.5em; }
 @media (max-width: 700px) { .build #source-state { min-height: 3em; } }
 .build #source-state[data-state="error"] { color: var(--bad); }
-.build .link-button, .build .problems .jump {
+.build .link-button, .build .problems .jump, .prompt .link-button {
   padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer;
 }
 .build .problems .jump code { color: inherit; }
@@ -1605,10 +1670,12 @@ html[data-standalone] .play { padding: 1rem; }
 }
 
 /* Add it: the two ways in side by side, each with its one action at its foot, so the two actions
-   stand on one line. The connector's address is in a field of its own beside its Copy button. */
+   stand on one line. The connector's address is in a field of its own beside its Copy button.
+   The third, for a chat that takes no connector, runs under both. */
 .ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 @media (width >= 52rem) {
   .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .way-wide { grid-column: 1 / -1; }
 }
 .way { display: flex; flex-direction: column; gap: 0.5rem; padding: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--border); border-radius: 16px; background: var(--raised); scroll-margin-top: 1rem; }
 .way h3 { margin: 0; font-size: 1.25rem; }

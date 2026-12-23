@@ -74,6 +74,7 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
           </button>
         </p>
         <p class="hero-note">Using Claude or Grok? <a href="#connector">Add it as a connector</a>.</p>
+        <p class="hero-note">Copilot, or a chat that cannot add apps? <a href="/prompt/">Make a quiz without the app</a>.</p>
       </div>
       {#- The demo, a recording of EmbedMy Lesson in a chat, in Video.js's player. Nothing of the
           video or the player is fetched before it is played: until then the poster, its frame at
@@ -317,7 +318,7 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
     <div class="wrap">
       <header class="band-head">
         <h2 id="apps-heading">Add it to ChatGPT, Claude or another AI chat</h2>
-        <p>{{ site.app.name }} is a connector for AI chat apps, with no sign-in. It works in ChatGPT, Claude and Grok.</p>
+        <p>{{ site.app.name }} is a connector for AI chat apps, with no sign-in. It works in ChatGPT, Claude and Grok. For Microsoft 365 Copilot and other chats that cannot add it, there is a way without the app, below.</p>
       </header>
       <div class="ways">
         <article class="way">
@@ -336,6 +337,14 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
               {{ icon("copy") }}
               <span data-copy-state>Copy</span><span class="visually-hidden"> the connector's address</span>
             </button>
+          </p>
+        </article>
+        {#- For a chat that takes no connector, as Microsoft 365 Copilot where an organisation approves it alone (website#83). -#}
+        <article class="way way-wide" id="no-connector">
+          <h3>In Copilot, or a chat that cannot add apps</h3>
+          <p>Where the AI chat you may use is Microsoft 365 Copilot, or another that takes no connector: paste your text, copy a message for your chat, and get a quiz to play and download. Quizzes only, for now.</p>
+          <p class="way-action">
+            <a class="button button-large" href="/prompt/">Make a quiz without the app</a>
           </p>
         </article>
       </div>
