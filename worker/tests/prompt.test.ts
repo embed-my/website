@@ -9,7 +9,8 @@ import { OPTIONS } from '../src/options.mjs'
  * The site's prompt page (/prompt/) tells a chat that takes no connector how to write a quiz's
  * source. The example it shows the chat is held to the app this Worker pins: a release that
  * renames a field fails here, before a person's chat writes a quiz the build page refuses. The
- * rules it gives in words are not checked by anything here.
+ * rules it gives in words are held to that example by the names they use. What a chat makes of
+ * their sentences is checked by nothing here: that takes a chat.
  */
 
 let server: Awaited<ReturnType<typeof createApp>>
@@ -60,6 +61,16 @@ describe('the prompt page’s message for a chat', () => {
     expect(prompt.counts).toContain(prompt.count)
   })
 
+  it('names in its rules what its example shows, so that a field renamed in one is renamed in both', () => {
+    const rules = prompt.quiz.split('Rules of the shape')[1]!
+    const shown = prompt.quiz.split('```')[1]!
+    const named = [...rules.matchAll(/"([^"]+)"/g)].map((match) => match[1]!)
+    // What the example has no place for: a second language, the other truth, an answer not to write.
+    const beside = ['de', 'false', 'all of the above']
+    expect(named).toEqual(expect.arrayContaining(['passPercentage', 'H5P.TrueFalse', ...beside]))
+    expect(named.filter((name) => !beside.includes(name) && !shown.includes(`"${name}"`))).toEqual([])
+  })
+
   it('puts the text under the instructions, as one message', () => {
     expect(messageFor('Do this.\n\nThe text:\n', '  Plants make their own food.\n\n')).toBe('Do this.\n\nThe text:\n\nPlants make their own food.\n')
   })
@@ -70,11 +81,12 @@ describe('the prompt page’s reading of a chat’s answer', () => {
   const quiz = { type: 'H5P.TrueFalse', title: 'Über „Wasser“', language: 'de', license: 'U', authors: [{ name: 'Unknown', role: 'Author' }], params: { question: 'Wasser siedet bei 100\u00a0°C. {x}? } {', correct: 'true' } }
   const written = JSON.stringify(quiz, null, 2)
   const source = JSON.stringify(quiz)
-  /** As a chat app's Copy may write the block: curly quotes for the plain ones, no-break spaces for the indent. */
-  const copied = written
+  /** As a chat app's Copy may write a block: curly quotes for the plain ones, no-break spaces for the indent. */
+  const asCopied = (block: string): string => block
     .replace(/"(?=\s*[,:}\]]|$)/gm, '\u201d')
     .replace(/"/g, '\u201c')
     .replace(/^ +/gm, (indent) => '\u00a0'.repeat(indent.length))
+  const copied = asCopied(written)
 
   it.each([
     ['the block alone', written],
@@ -97,6 +109,33 @@ describe('the prompt page’s reading of a chat’s answer', () => {
   it('is given an answer that Copy really rewrote', () => {
     expect(copied).not.toContain('"')
     expect(copied).toContain('\u201cÜber „Wasser“\u201d')
+  })
+
+  it('leaves the text’s own curly quotes to the text where Copy made every quote curly, a comma or a colon after them or not', () => {
+    const said = {
+      type: 'H5P.MultiChoice',
+      title: 'Words “alike”, and not',
+      params: {
+        question: 'Are “big”, “large” and “huge” alike? She said “yes”: all three. And „groß“, „riesig“?',
+        answers: [{ text: 'Yes, “all”', correct: true }, { text: '“No”, none', correct: false }],
+        words: ['“one”, two', 'three “four”', '“five”: 6, true']
+      }
+    }
+    const block = asCopied(JSON.stringify(said, null, 2))
+    expect(block).not.toContain('"')
+    expect(answerSource(block)).toEqual({ source: JSON.stringify(said) })
+    // On one line too, as a chat writes a short one.
+    expect(answerSource(asCopied(JSON.stringify(said)))).toEqual({ source: JSON.stringify(said) })
+    // In a list alone nothing tells one text with two quoted words from two texts: read as two.
+    expect(answerSource(asCopied('{"type":"H5P.X","params":{"words":["“a”, “b”"]}}'))).toEqual({ source: '{"type":"H5P.X","params":{"words":["“a","b”"]}}' })
+  })
+
+  it('passes on a quiz whose type is misnamed: the build page says how it is named, which this page cannot', async () => {
+    const misnamed = { ...example(), type: 'QuestionSet' }
+    expect(answerSource(JSON.stringify(misnamed))).toEqual({ source: JSON.stringify(misnamed) })
+    const answer = await taken(misnamed)
+    expect(answer.wrong).toBe(true)
+    expect(answer.text).toContain('"H5P.QuestionSet"')
   })
 
   it.each([

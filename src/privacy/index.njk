@@ -177,13 +177,17 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       light or a dark theme, your browser remembers the choice for this site.
     </p>
     {#- src/assets/prompt.js: the clipboard, and a link whose `#source=` holds the quiz. Nothing
-        is stored, and the text's box asks for no spelling check, which a browser may do online. -#}
+        is stored, and the two boxes ask for no spelling check, which a browser may do online, and
+        with autocomplete="off" for no remembering. In Chromium both are empty after a reload and
+        on the way back to the page (measured 2026-12-24). Other browsers were not tried, so the
+        page says what it asks of a browser, and not what every browser does. -#}
     <p>
       On the <a href="/prompt/">prompt page</a> you paste a text, and later the answer your AI chat
       gave. The page copies your text to your clipboard with instructions for the chat, and turns
       the answer into a link to the build page, which builds the quiz in your browser, as
       <a href="#play">Playing and saving the activity</a> says of that page. The prompt page sends
-      neither to us nor to anyone, and keeps neither: reload or close it and they are gone. Two
+      neither to us nor to anyone, and saves neither. It asks your browser not to remember what
+      is in its two boxes either. Two
       copies stay on your device until you remove them: the message on your clipboard, and the
       quiz in the build page's address, which your browser's history keeps. What you paste into
       your AI chat goes to that chat's maker under its own policy and, where your organisation

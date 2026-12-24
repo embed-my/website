@@ -13,8 +13,29 @@ export const messageFor = (instructions, text) => `${instructions.trimEnd()}\n\n
 // curly quotes for the quotes, and spaces of other kinds for the indent.
 const CURLY = /[\u201c\u201d\u201e]/
 const SPACE = /[\u00a0\u2007\u202f\u200b\ufeff]/
+// What JSON goes on with after quoted text, by what the text is: a field's name, a field's value,
+// an item of a list. A curly quote ends the text it is in there alone, and anywhere else is the
+// text's own, a comma after it or not: “big”, “large” and “huge”. In a list that very text reads
+// as two items, since nothing tells them apart. Each is read from a place on.
+const QUOTE = '["\\u201c\\u201d\\u201e]'
+const AFTER = {
+  name: /\s*:/y,
+  value: new RegExp(`\\s*(?:\\}|$|,\\s*${QUOTE}[^"\\u201c\\u201d\\u201e\\\\]{0,80}${QUOTE}\\s*:)`, 'y'),
+  item: new RegExp(`\\s*(?:\\]|$|,\\s*(?:${QUOTE}|[\\[{\\d-]|true|false|null))`, 'y')
+}
 // How many braces of one answer are tried as a block's first, so that no text is read for long.
 const TRIES = 50
+
+/**
+ * @param {RegExp} after one of AFTER
+ * @param {string} text
+ * @param {number} at
+ * @returns {boolean} whether the text goes on that way from there
+ */
+function goesOn(after, text, at) {
+  after.lastIndex = at
+  return after.test(text)
+}
 
 /**
  * The block that opens at a brace: to the brace that closes it, read as JSON is, so that a brace
@@ -29,8 +50,10 @@ const TRIES = 50
 function blockFrom(text, from) {
   /** @type {string[]} */
   const open = []
-  /** @type {'' | 'plain' | 'curly'} */
+  /** @type {'' | 'plain' | keyof typeof AFTER} what a plain quote opened, or what a curly one did */
   let quoted = ''
+  // The last character outside quoted text that is no space: after a `:` comes a field's value.
+  let last = ''
   let fixed = ''
   for (let at = from; at < text.length; at++) {
     const char = text[at]
@@ -38,25 +61,26 @@ function blockFrom(text, from) {
       if (char === '\\' && at + 1 < text.length) {
         // An escaped quote that Copy made curly is a plain one again.
         const next = text[++at]
-        fixed += `\\${quoted === 'curly' && CURLY.test(next) ? '"' : next}`
-      } else if (quoted === 'plain' ? char === '"' : CURLY.test(char) && /^\s*(?:[,:}\]]|$)/.test(text.slice(at + 1, at + 40))) {
-        // A curly quote ends the text only where JSON goes on after it: others are the text's own.
+        fixed += `\\${quoted !== 'plain' && CURLY.test(next) ? '"' : next}`
+      } else if (quoted === 'plain' ? char === '"' : CURLY.test(char) && goesOn(AFTER[quoted], text, at + 1)) {
         quoted = ''
         fixed += '"'
-      } else fixed += quoted === 'curly' && char === '"' ? '\\"' : char
+      } else fixed += quoted !== 'plain' && char === '"' ? '\\"' : char
       continue
     }
     if (char === '"' || CURLY.test(char)) {
-      quoted = char === '"' ? 'plain' : 'curly'
+      quoted = char === '"' ? 'plain' : open[open.length - 1] !== '}' ? 'item' : last === ':' ? 'value' : 'name'
       fixed += '"'
-    } else if (char === '{' || char === '[') {
-      open.push(char === '{' ? '}' : ']')
-      fixed += char
-    } else if (char === '}' || char === ']') {
+      continue
+    }
+    const plain = SPACE.test(char) ? ' ' : char
+    fixed += plain
+    if (plain.trim()) last = plain
+    if (char === '{' || char === '[') open.push(char === '{' ? '}' : ']')
+    else if (char === '}' || char === ']') {
       open.pop()
-      fixed += char
       if (!open.length) return { raw: text.slice(from, at + 1), fixed }
-    } else fixed += SPACE.test(char) ? ' ' : char
+    }
   }
   // It ends before it closes. Cut off inside quoted text, nothing here can tell what is missing.
   if (quoted) return { raw: text.slice(from), fixed }
@@ -65,6 +89,9 @@ function blockFrom(text, from) {
 }
 
 /**
+ * An activity's source is known by its two fields alone, whatever they hold: a `type` the chat
+ * misnamed, as "QuestionSet", goes on to the build page, which says how it is named in words the
+ * chat can act on. Read here as no quiz, the visitor would be told to start again.
  * @param {string} text
  * @returns {{ source: string } | { other: true } | null} an activity's source, written again
  *   without spaces; that it is JSON of another kind; or null for what is no JSON
@@ -120,8 +147,9 @@ export function quizIn(source) {
 
 /**
  * The build page's address with a source in it, which that page builds as it opens: `#source=`
- * and the JSON's UTF-8 bytes in base64url, as that page reads one. A browser sends no part of an
- * address after its `#`.
+ * and the JSON's UTF-8 bytes in base64url. That page reads them so before it tries them as
+ * deflate, which its own links use (`sourceFromFragment` in h5p-mcp-app). A browser sends no part
+ * of an address after its `#`.
  * @param {string} build the build page's address
  * @param {string} source
  * @returns {string}
