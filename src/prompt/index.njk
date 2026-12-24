@@ -1,15 +1,16 @@
 ---
 layout: base.njk
-title: Make an H5P quiz with Copilot or any AI chat · Embed My
-description: For Microsoft 365 Copilot and other AI chats that cannot add apps. Paste your text, copy a message for your chat, and get an interactive quiz to play and a .h5p file for Moodle.
+title: Make an H5P quiz in any AI chat · Embed My
+description: For an AI chat that cannot add apps. Paste your text, copy a message for your chat, and get an interactive quiz to play and a .h5p file for Moodle.
 # No script but the site's two: base.njk writes the policy first in <head>, and the color-scheme
 # script is added to script-src by its hash at build (eleventy.config.js). `data:` is for the
 # check and the warning on a step's marker, which the stylesheet holds as masks (site.css,
 # --icon-check).
 csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'"
 ---
-{#- For a chat that cannot add the app, as where an organisation approves Microsoft 365 Copilot
-    alone: the person who asked for this had that (website#83). The chat writes a quiz's source
+{#- For a chat that cannot add the app, as where an organisation approves one chat alone: the
+    person who asked for this had that (website#83). No chat is named as one that cannot: which
+    can changes, and the page would then say what is no longer so. The chat writes a quiz's source
     from a message this page composes (src/_data/prompt.js), and the build page builds it from a
     link this page makes (src/assets/prompt.js). The page asks no one to know what JSON is, and is
     for anyone with such a chat, a teacher or not. -#}
@@ -19,8 +20,8 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' da
 
 <main class="guide prompt wrap" id="main" data-prompt data-build="{{ site.app.build }}">
   <header class="docs-header">
-    <h1>Make a quiz with Copilot, or any AI chat</h1>
-    <p class="lead">Is the AI chat you may use Microsoft 365 Copilot, or another that cannot add apps? You can still turn a text into an interactive quiz, in four steps. You get an H5P file, the kind Moodle and many learning platforms take. There is nothing to install and no sign-up here.</p>
+    <h1>Make a quiz in any AI chat</h1>
+    <p class="lead">Your AI chat cannot add apps, or you may not add one to it? You can still turn a text into an interactive quiz, in four steps. You get an H5P file, the kind Moodle and many learning platforms take. There is nothing to install and no sign-up here.</p>
     <noscript>
       <p>The page's buttons need scripts, which your browser does not run. Without them: open “See the instructions” in step 2, copy them, add your text at their end, and send that to your chat. Then paste the chat's answer on the <a href="{{ site.app.build }}">build page</a>, and press Build.</p>
     </noscript>
@@ -103,7 +104,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' da
     <h2 id="wrong">If it does not go as planned</h2>
     <dl class="legal-list">
       <dt>The chat builds an assistant or an agent, and writes no quiz</dt>
-      <dd>Copilot has done this when it got the instructions and no text. Start a new chat, and paste the message from step 2 as one message.</dd>
+      <dd>A chat can do this when it gets the instructions and no text. Start a new chat, and paste the message from step 2 as one message.</dd>
       <dt>The chat says the message is too long, or answers about a part of your text only</dt>
       <dd>Use a shorter text in step 1: a part of it, or its main points. Then copy again, and send it in a new chat.</dd>
       <dt>The answer stops in the middle</dt>

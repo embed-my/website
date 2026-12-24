@@ -1,9 +1,9 @@
-// The message the prompt page (/prompt/) writes for a chat that takes no connector, such as
-// Microsoft 365 Copilot: what to write, how to answer, and the shape of a quiz's source, as
-// h5p_types gives it for H5P.QuestionSet, H5P.MultiChoice and H5P.TrueFalse. The visitor's text
-// goes under its last line. `{count}` is the number of questions the visitor chose.
+// The message the prompt page (/prompt/) writes for a chat that takes no connector: what to
+// write, how to answer, and the shape of a quiz's source, as h5p_types gives it for
+// H5P.QuestionSet, H5P.MultiChoice and H5P.TrueFalse. The visitor's text goes under its last
+// line. `{count}` is the number of questions the visitor chose.
 //
-// Sent with no text, Copilot drafted an agent in place of a quiz (website#83): hence the first
+// Sent with no text, a chat drafted an agent in place of a quiz (website#83): hence the first
 // paragraph. The example is checked against the pinned h5p-mcp-app by
 // worker/tests/prompt.test.ts, so a release that changes a field fails there. What a chat copies
 // from it word for word, it copies into every quiz: its feedback says nothing of rivers alone.

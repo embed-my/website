@@ -22,7 +22,7 @@ ChatGPT, Claude and Grok (first seen 2026-11-25).
 | --- | --- | --- |
 | `/` | EmbedMy Lesson's landing page: what it makes, how to add it, and the toolkit it is built on | [src/index.njk](src/index.njk); the lists are in [src/_data/site.js](src/_data/site.js) |
 | `/h5p/play/` | Where the play page was: a link someone kept is sent on to the server's page, `https://mcp.embed-my.org/h5p/play/`, with what it carried. No page links to it | [src/h5p/play/](src/h5p/play/) |
-| `/prompt/` | For a chat that takes no connector, such as Microsoft 365 Copilot: a text goes to the chat with instructions, as one message to copy, and the chat's answer goes to the build page in a link. Quizzes only. The example source it shows the chat is checked against the pinned app by the Worker's tests | [src/prompt/](src/prompt/), [src/_data/prompt.js](src/_data/prompt.js), [src/assets/prompt.js](src/assets/prompt.js) |
+| `/prompt/` | For a chat that takes no connector: a text goes to the chat with instructions, as one message to copy, and the chat's answer goes to the build page in a link. Quizzes only. The example source it shows the chat is checked against the pinned app by the Worker's tests | [src/prompt/](src/prompt/), [src/_data/prompt.js](src/_data/prompt.js), [src/assets/prompt.js](src/assets/prompt.js) |
 | `/privacy/`, `/terms/`, `/support/` | The privacy policy, the terms and the support page of the site and of EmbedMy Lesson, which OpenAI's listing asks for. Not legal advice: a lawyer is to confirm the policy and the terms before the app is submitted | [src/privacy/](src/privacy/), [src/terms/](src/terms/), [src/support/](src/support/) |
 
 The play page EmbedMy Lesson's card frames is the server's own, from `@missing-elements/h5p-mcp-app`:
