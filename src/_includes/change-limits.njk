@@ -1,0 +1,31 @@
+{#- What stops a change to an .h5p file, and where the file goes, for the same two pages as
+    change-steps.njk. The limits are h5p-mcp-app 0.11.0's: its card gives the chat no file of over
+    60,000 characters, and its tab has no chat behind it, so a file opened there stays as it was.
+    ChatGPT saved 8 MB and refused 16 MB (2026-11-24). -#}
+  <section>
+    <h2 id="limits">When it does not work</h2>
+    <dl class="legal-list">
+      <dt>The card says “The activity opens in a new tab”</dt>
+      <dd>This chat does not play activities inside its replies, so it cannot read your file or change it. Use a chat where the activity plays in the reply.</dd>
+      <dt>Your chat cannot add apps</dt>
+      <dd>A file can be changed only with the app. Without it, you can still <a href="/prompt/">make a new quiz from a text</a>.</dd>
+      <dt>The file has a lot of text</dt>
+      <dd>Over 60,000 characters, it cannot be changed this way.</dd>
+      <dt>The file is big</dt>
+      <dd>Over about 8 MB, as with a video inside, the changed copy may not save from the chat.</dd>
+      <dt>The file is someone else's</dt>
+      <dd>Check its licence first. One with “ND” in its name, such as CC BY-ND, does not let you share a changed copy.</dd>
+      <dt>Something else</dt>
+      <dd><a href="/support/#change-a-file">Support</a> has more on changing a file, and how to reach us.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2 id="where">Where your file goes</h2>
+    <ul>
+      <li>It opens in your browser and never reaches our server. The original is not changed: you download a copy.</li>
+      <li>Its text goes to your AI chat, under its maker's terms and your organisation's rules. In ChatGPT, so does the file you attach. If it holds people's names or other personal data, check that you may share them.</li>
+      <li>Our server checks the changes the chat writes, which can quote your file, and keeps nothing of them.</li>
+    </ul>
+    <p>More: <a href="/privacy/#app">Privacy</a>.</p>
+  </section>

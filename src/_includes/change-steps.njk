@@ -1,0 +1,34 @@
+{#- The steps that change an .h5p file a person has, for the two pages about it: /translate-h5p/ and
+    /add-questions-to-h5p/. A page sets, before the include: `request`, the words to send with the
+    file; `requestNote`, what to put in their place; `copyIs`, what the second card plays; and
+    `checks`, what to look at before the download. What the steps say of the card is h5p-mcp-app
+    0.11.0's: the first call opens the file, and the card gives the chat its text for the next
+    message (support page, #change-a-file). -#}
+  <section class="step" aria-labelledby="add-heading">
+    <h2 id="add-heading"><span class="step-marker"><span class="step-number">1</span></span> Add the app to your chat</h2>
+    <p>{{ site.app.name }} is free, with no sign-up. In ChatGPT, add it from its page. In another chat, add it as a connector, by its address.</p>
+    <p class="hero-actions">
+      <a class="button button-solid button-large" href="{{ site.app.chatgpt }}">Add to ChatGPT</a>
+      <a class="button button-large" href="/#connector">Add to another chat</a>
+    </p>
+  </section>
+
+  <section class="step" aria-labelledby="give-heading">
+    <h2 id="give-heading"><span class="step-marker"><span class="step-number">2</span></span> Give it your file</h2>
+    <p>In ChatGPT, attach the <code>.h5p</code> file, choose {{ site.app.name }} for the message, and send:</p>
+    <pre class="language-text prompt" data-label="For the chat" data-copy-name="the request">{{ request }}</pre>
+    <p>{{ requestNote }}</p>
+    <p>In another chat, send the same words without the file. A card then asks you to choose the file from your computer, and asks again each time a new card opens.</p>
+    <p>No file at hand? Try it with <a href="/demo/water-cycle.h5p" download>our sample quiz</a> (1.3 MB).</p>
+  </section>
+
+  <section class="step" aria-labelledby="go-heading">
+    <h2 id="go-heading"><span class="step-marker"><span class="step-number">3</span></span> Reply “Go on”</h2>
+    <p>The first card plays your file as it is, and gives its text to the chat. The chat answers in one line, or asks what to change. Reply “Go on”, and a new card plays {{ copyIs }}.</p>
+  </section>
+
+  <section class="step" aria-labelledby="check-heading">
+    <h2 id="check-heading"><span class="step-marker"><span class="step-number">4</span></span> Check it, then download it</h2>
+    {{ checks | safe }}
+    <p>Then press “Download .h5p” under the activity. The copy has the same name as your file, so rename it if you keep both.</p>
+  </section>

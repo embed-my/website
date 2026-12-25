@@ -1,0 +1,59 @@
+---
+layout: base.njk
+title: Add questions to an H5P file with AI, free · Embed My
+description: Add questions to an .h5p quiz, interactive video or presentation you already have. Ask in your AI chat, play the copy and download it. Free, no sign-up.
+# No script but the site's: base.njk writes the policy first in <head>, and the color-scheme script
+# is added to script-src by its hash at build (eleventy.config.js).
+csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'"
+request: Open this H5P file with EmbedMy Lesson and add two multiple choice questions about where rain water goes, like the ones already in it.
+requestNote: Say how many questions you want, of which kind, and what about.
+copyIs: a copy with the new questions in it
+---
+{#- For someone who has an activity and wants more in it. The three kinds named are the ones tried in
+    the pinned app's play page on 2026-12-25, each with a question added to a file and played. In
+    the sample quiz, a true or false question was a kind the file had no library for: its copy
+    carried it only after "With current libraries". The steps and the limits are shared with
+    /translate-h5p/. -#}
+{% include "topbar.njk" %}
+
+<main class="guide legal wrap" id="main">
+  <header class="docs-header">
+    <h1>Add questions to an H5P file</h1>
+    <p class="lead">You have an activity that works, and want more questions in it. Give the <code>.h5p</code> file to your AI chat with {{ site.app.name }}, our free app, and say what to ask. The chat writes the questions and puts them in a copy for you to play and download.</p>
+  </header>
+
+  {% set checks %}
+    <p>Answer each new question, with a wrong answer too. The chat wrote them, and it can get a fact wrong. Ask for a fix in plain words, for example “Make the second new question easier”, and a new card plays the result.</p>
+  {% endset %}
+  {% include "change-steps.njk" %}
+
+  <section>
+    <h2 id="which">Where the questions can go</h2>
+    <dl class="legal-list">
+      <dt>In a quiz (Question Set)</dt>
+      <dd>At the end, or at the place you name: “Add a true or false question after question 3.”</dd>
+      <dt>In an Interactive Video</dt>
+      <dd>At the time you name: “At 1:20, pause the video and ask what condensation is, with three answers.” The chat does not watch the video, so tell it what is said there.</dd>
+      <dt>In a Course Presentation</dt>
+      <dd>On the slide you name: “On slide 4, add a question about the text on that slide.” Look at the slide afterwards: a full one has little room.</dd>
+      <dt>In a file that is one question, such as Multiple Choice</dt>
+      <dd>It has no room for a second. Ask the chat for a new question set that begins with your question. That is a new file, so add any pictures again.</dd>
+    </dl>
+    <p>You can also paste a text and ask for questions from it: “Add three questions from this text.”</p>
+  </section>
+
+  <section>
+    <h2 id="kind">The same kind of question, or a new one</h2>
+    <p>More questions of a kind the file already has: the copy plays wherever the original plays.</p>
+    <p>A kind the file does not have yet may need a part the file lacks. The card then says so. Press “With current libraries” before you download, and the copy includes that part. It needs an up-to-date H5P site: <a href="/support/#new-libraries">Support says what to do</a> if yours refuses the file.</p>
+  </section>
+
+  {% include "change-limits.njk" %}
+
+  <section>
+    <h2 id="more">Also</h2>
+    <p>Need it in another language too? <a href="/translate-h5p/">Translate an H5P file</a>. Starting from nothing? <a href="/">Make a new activity in your chat</a>.</p>
+  </section>
+</main>
+
+{% include "site-foot.njk" %}
