@@ -44,8 +44,9 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       <dd>The chat reads the file first: the card plays it and gives the chat its text. The chat may answer in one line, or ask what to change. Reply with the change, or “Go on” if you said it already. If an “Edit in chat” button shows under the activity, press it instead: it sends the text to the chat as a message. If the chat asks you to press it and there is no such button, say so in the chat, and it opens the file again. Outside ChatGPT, the card asks you to choose the file from your computer each time it opens: it stays in your browser. A very long activity, over 60,000 characters of text, cannot be changed this way.</dd>
       <dt>The card says “It does not play here” when you open a file</dt>
       <dd>The app plays the 55 H5P content types it knows, and this file is of another, or it is damaged: the card says why. Choose another file, or ask the chat to make the activity anew.</dd>
-      <dt>The card says some changes were not applied</dt>
-      <dd>The card says how many of the chat's changes it applied, and what is left to fix. The chat has been told: send it a message, and it fixes them. If the card says the chat does not know of them, press “Ask the chat to fix it”, or tell the chat.</dd>
+      {#- The card's words, in h5p-mcp-app 0.11.1: play/play-page.ts, findingsTold. -#}
+      <dt id="changes-not-made">The card says some changes could not be made yet</dt>
+      <dd>Write “Fix them” in the chat. The card has told the chat what went wrong, and a new card plays the file with those changes made. If the card says the chat does not know yet, press “Ask the chat to fix it”, or tell the chat.</dd>
       <dt id="changed-elsewhere">You changed the file yourself, outside the chat</dt>
       <dd>The chat cannot see changes made in another H5P editor or on the <a href="{{ site.app.build }}">build page</a>. Save the <code>.h5p</code>, attach it in the same chat (outside ChatGPT, choose it when the card asks), and ask there for the next change. The chat then starts afresh from that file, so your changes stay.</dd>
       <dt>“Your video could not be fetched from the chat”</dt>

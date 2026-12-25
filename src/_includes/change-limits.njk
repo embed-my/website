@@ -1,5 +1,5 @@
 {#- What stops a change to an .h5p file, and where the file goes, for the same two pages as
-    change-steps.njk. The limits are h5p-mcp-app 0.11.0's: its card gives the chat no file of over
+    change-steps.njk. The limits are h5p-mcp-app 0.11.1's: its card gives the chat no file of over
     60,000 characters, and its tab has no chat behind it, so a file opened there stays as it was.
     ChatGPT saved 8 MB and refused 16 MB (2026-11-24). -#}
   <section>
@@ -7,6 +7,8 @@
     <dl class="legal-list">
       <dt>The card says “The activity opens in a new tab”</dt>
       <dd>This chat does not play activities inside its replies, so it cannot read your file or change it. Use a chat where the activity plays in the reply.</dd>
+      <dt>The card says some changes could not be made yet</dt>
+      <dd>Write “Fix them” in the chat. The card has told the chat what went wrong, and a new card plays the file with those changes made. If the card says the chat does not know yet, press “Ask the chat to fix it”, or tell the chat.</dd>
       <dt>Your chat cannot add apps</dt>
       <dd>A file can be changed only with the app. Without it, you can still <a href="/prompt/">make a new quiz from a text</a>.</dd>
       <dt>The file has a lot of text</dt>
