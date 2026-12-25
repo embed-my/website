@@ -280,6 +280,10 @@ tbody th a:hover code { text-decoration: underline; }
   cursor: pointer;
 }
 .prompt select:hover { border-color: var(--text); }
+/* Forced colors leave a picture's colors as they are: the browser's own arrow takes the visitor's. */
+@media (forced-colors: active) {
+  .prompt select { appearance: auto; padding-inline-end: 0.75rem; background-image: none; }
+}
 
 /* Customizable select for mouse and trackpad. Touch keeps the native picker; other browsers keep the styled native select. */
 @media (pointer: fine) {
