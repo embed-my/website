@@ -265,13 +265,33 @@ tbody th a:hover code { text-decoration: underline; }
 }
 .playground select:hover, .playground input:not([type="checkbox"]):hover { border-color: var(--text); }
 
+/* The prompt page's select, with the arrow drawn here: the browser's own stands against the edge, and
+   differs in each. One grey, 3:1 or more on a field in both themes, since a background takes no
+   variable. Before the rules under it, which put a picker of the site's own in its place. */
+.prompt select {
+  appearance: none;
+  min-width: 5.5rem;
+  padding: 0.45rem 2.25rem 0.45rem 0.75rem;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%237a8392' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 0.75rem center / 0.75rem no-repeat;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.prompt select:hover { border-color: var(--text); }
+/* Forced colors leave a picture's colors as they are: the browser's own arrow takes the visitor's. */
+@media (forced-colors: active) {
+  .prompt select { appearance: auto; padding-inline-end: 0.75rem; background-image: none; }
+}
+
 /* Customizable select for mouse and trackpad. Touch keeps the native picker; other browsers keep the styled native select. */
 @media (pointer: fine) {
   @supports (appearance: base-select) {
-    .playground select,
-    .playground select::picker(select) { appearance: base-select; }
+    :is(.playground, .prompt) select,
+    :is(.playground, .prompt) select::picker(select) { appearance: base-select; }
 
-    .playground select {
+    :is(.playground, .prompt) select {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -279,8 +299,9 @@ tbody th a:hover code { text-decoration: underline; }
       cursor: pointer;
       transition: border-color 0.15s;
     }
-    .playground select:open { border-color: var(--focus); }
-    .playground select::picker-icon {
+    .prompt select { padding-inline-end: 0.75rem; background-image: none; }
+    :is(.playground, .prompt) select:open { border-color: var(--focus); }
+    :is(.playground, .prompt) select::picker-icon {
       content: "";
       width: 0.75rem;
       height: 0.75rem;
@@ -288,9 +309,9 @@ tbody th a:hover code { text-decoration: underline; }
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
       transition: rotate 0.2s ease-out;
     }
-    .playground select:open::picker-icon { rotate: 180deg; }
+    :is(.playground, .prompt) select:open::picker-icon { rotate: 180deg; }
 
-    .playground select::picker(select) {
+    :is(.playground, .prompt) select::picker(select) {
       margin-block: 0.25rem;
       padding: 0.25rem;
       border: 1px solid var(--border);
@@ -306,23 +327,23 @@ tbody th a:hover code { text-decoration: underline; }
         opacity 0.15s ease-out,
         translate 0.15s ease-out;
     }
-    .playground select:open::picker(select) { opacity: 1; translate: 0 0; }
+    :is(.playground, .prompt) select:open::picker(select) { opacity: 1; translate: 0 0; }
     @starting-style {
-      .playground select:open::picker(select) { opacity: 0; translate: 0 -0.25rem; }
+      :is(.playground, .prompt) select:open::picker(select) { opacity: 0; translate: 0 -0.25rem; }
     }
 
-    .playground option {
+    :is(.playground, .prompt) option {
       gap: 0.5rem;
       padding: 0.35rem 0.6rem 0.35rem 0.4rem;
       border-radius: 4px;
       font-size: 0.875rem;
       cursor: pointer;
     }
-    .playground option:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
-    .playground option:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+    :is(.playground, .prompt) option:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+    :is(.playground, .prompt) option:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
     /* Checked: checkmark, weight and background, so the state isn't carried by color alone. */
-    .playground option:checked { font-weight: 600; background: var(--tint); }
-    .playground option::checkmark { color: var(--focus); }
+    :is(.playground, .prompt) option:checked { font-weight: 600; background: var(--tint); }
+    :is(.playground, .prompt) option::checkmark { color: var(--focus); }
   }
 }
 
@@ -545,7 +566,7 @@ tbody th a:hover code { text-decoration: underline; }
 /* Forced colors paint transparent borders, so give the TOC marker system colors. */
 @media (forced-colors: active) {
   /* Masked icons paint with their background, which forced colors would turn into Canvas. */
-  .preview-title::before, .preview .code-lang::before, .playground select::picker-icon { forced-color-adjust: none; background: CanvasText; }
+  .preview-title::before, .preview .code-lang::before, :is(.playground, .prompt) select::picker-icon { forced-color-adjust: none; background: CanvasText; }
   .theme-switch-knob { border: 1px solid CanvasText; }
   .toc ol a { border-left-color: Canvas; }
   .toc ol a:is(:target-current, .\:target-current) { border-left-color: Highlight; }
@@ -553,7 +574,7 @@ tbody th a:hover code { text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) {
   .preview, .preview[data-open], .theme-switch-knob { transition: none; }
-  .playground select, .playground select::picker(select), .playground select::picker-icon { transition: none; }
+  :is(.playground, .prompt) select, :is(.playground, .prompt) select::picker(select), :is(.playground, .prompt) select::picker-icon { transition: none; }
   .flash { animation: none; }
 }
 
@@ -898,17 +919,9 @@ pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.9375re
 }
 /* The chat's answer is code, whatever the visitor calls it. */
 .prompt #answer { min-height: 7rem; font: 0.8125rem/1.6 var(--mono); }
-.prompt textarea:hover, .prompt select:hover { border-color: var(--text); }
+.prompt textarea:hover { border-color: var(--text); }
 .prompt .step > .prompt-count { display: flex; align-items: center; gap: 0.6rem; margin-top: 1rem; }
 .prompt .prompt-count label { margin: 0; }
-.prompt select {
-  padding: 0.35rem 0.5rem;
-  border: 1px solid var(--control);
-  border-radius: var(--radius);
-  background: var(--raised);
-  color: var(--text);
-  font: inherit;
-}
 .prompt .hint { color: var(--muted); font-size: 0.875rem; }
 /* Beside a button: what its press does. */
 .prompt .prompt-beside { margin-inline-start: 0.6rem; }
