@@ -1,0 +1,63 @@
+---
+layout: base.njk
+title: Translate an H5P file with AI, free · Embed My
+description: Translate an .h5p file you already have in your AI chat, with its questions, answers and buttons, and download the copy for Moodle. Free, no sign-up.
+# No script but the site's: base.njk writes the policy first in <head>, and the color-scheme script
+# is added to script-src by its hash at build (eleventy.config.js).
+csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'"
+request: Open this H5P file with EmbedMy Lesson and translate it into Spanish, including its buttons and messages.
+requestNote: Name your language in place of Spanish.
+copyIs: the translated copy
+---
+{#- For someone who has an activity and needs it in another language. The table's rows are the
+    sample quiz's own words (public/demo/water-cycle.h5p) and a translation of them, which the
+    pinned app's play page applied to that file on 2026-12-25; a chat may choose other words. The
+    steps and the limits are shared with /add-questions-to-h5p/. -#}
+{% include "topbar.njk" %}
+
+<main class="guide legal wrap" id="main">
+  <header class="docs-header">
+    <h1>Translate an H5P file</h1>
+    <p class="lead">You have an activity in one language and need it in another. Give the <code>.h5p</code> file to your AI chat with {{ site.app.name }}, our free app, and download a translated copy. There is no need to rebuild it by hand.</p>
+  </header>
+
+  {% set checks %}
+    <p>Work through every question in the new language. The chat wrote the translation, and it can get a word wrong. Ask for a fix in plain words, for example “Use the formal form of address”, and a new card plays the result.</p>
+  {% endset %}
+  {% include "change-steps.njk" %}
+
+  <section>
+    <h2 id="what">What is translated</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">Words of our sample quiz in English, and in Spanish</caption>
+        <thead>
+          <tr><th scope="col">In the file</th><th scope="col">English</th><th scope="col">Spanish</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Title</th><td>The water cycle</td><td lang="es">El ciclo del agua</td></tr>
+          <tr><th scope="row">Question</th><td>What gives the water cycle its energy?</td><td lang="es">¿Qué le da su energía al ciclo del agua?</td></tr>
+          <tr><th scope="row">Answer</th><td>The Sun</td><td lang="es">El Sol</td></tr>
+          <tr><th scope="row">Button</th><td>Check</td><td lang="es">Comprobar</td></tr>
+          <tr><th scope="row">Message</th><td>Wrong answer</td><td lang="es">Respuesta incorrecta</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>These stay as they are:</p>
+    <ul>
+      <li>Words inside pictures, speech in videos and recordings, and subtitle files. The chat gets only the activity's own text.</li>
+      <li>Buttons and messages, such as “Check” and “Wrong answer”, unless you ask for them. The request above does.</li>
+      <li>The content type, the pictures and the order of the questions. The copy keeps the parts your file came with, so it plays where the original plays.</li>
+    </ul>
+    <p>Need a second language? Start a new chat with the original file.</p>
+  </section>
+
+  {% include "change-limits.njk" %}
+
+  <section>
+    <h2 id="more">Also</h2>
+    <p>Need more questions in it too? <a href="/add-questions-to-h5p/">Add questions to an H5P file</a>. Starting from nothing? <a href="/">Make a new activity in your chat</a>, in any language you name.</p>
+  </section>
+</main>
+
+{% include "site-foot.njk" %}
