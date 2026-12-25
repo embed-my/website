@@ -35,9 +35,9 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
       <dt>The chat shows no activity</dt>
       <dd>Ask the chat to show it again. A card that says “No activity arrived” got nothing from the chat to play.</dd>
       <dt>The card says “The activity opens in a new tab”</dt>
-      <dd>Your chat does not play the activity inside a reply. Choose “Open the activity”: it is built and played in your browser all the same.</dd>
+      <dd>Your chat does not play the activity inside a reply. Choose “Open the activity”: it is built and played in your browser all the same. An <code>.h5p</code> file you have cannot be changed in that tab: the chat does not get its text from there.</dd>
       <dt>The chat shows no card</dt>
-      <dd>The chat hands you the activity's source instead. Paste it, or open it, on the <a href="{{ site.app.build }}">build page</a>, which builds and plays it in your browser. An <code>.h5p</code> file you have can be changed only in a chat that shows the card: in one without, the chat offers to make the activity anew.</dd>
+      <dd>The chat hands you the activity's source instead. Paste it, or open it, on the <a href="{{ site.app.build }}">build page</a>, which builds and plays it in your browser. An <code>.h5p</code> file you have can be changed only in a chat that plays the activity in its reply: in one with no card, the chat offers to make the activity anew.</dd>
       {#- h5p_edit, in h5p-mcp-app 0.8.1: the first call opens the file, and the card gives the chat its
           text for the next message; only ChatGPT is known to hand the card an attached file. -#}
       <dt id="change-a-file">You asked to change an <code>.h5p</code> file, and nothing changed yet</dt>
