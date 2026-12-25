@@ -15,8 +15,8 @@ importers:
         specifier: 1.2.0
         version: 1.2.0
       '@missing-elements/h5p-mcp-app':
-        specifier: 0.11.0
-        version: 0.11.0(@missing-elements/h5p-runtime@1.0.7)
+        specifier: 0.11.1
+        version: 0.11.1(@missing-elements/h5p-runtime@1.0.7)
     devDependencies:
       '@types/node':
         specifier: 26.6.12
@@ -24,6 +24,9 @@ importers:
       h5p-mcp-app-0.10.0:
         specifier: npm:@missing-elements/h5p-mcp-app@0.10.0
         version: '@missing-elements/h5p-mcp-app@0.10.0(@missing-elements/h5p-runtime@1.0.7)'
+      h5p-mcp-app-0.11.0:
+        specifier: npm:@missing-elements/h5p-mcp-app@0.11.0
+        version: '@missing-elements/h5p-mcp-app@0.11.0(@missing-elements/h5p-runtime@1.0.7)'
       h5p-mcp-app-0.5.5:
         specifier: npm:@missing-elements/h5p-mcp-app@0.5.5
         version: '@missing-elements/h5p-mcp-app@0.5.5(@missing-elements/h5p-runtime@1.0.7)'
@@ -481,6 +484,11 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
+  '@missing-elements/h5p-mcp-app@0.11.1':
+    resolution: {integrity: sha512-qM0l41lZXWhqbJIvZDGPDoQzWLp0Spu6gtV+jQ0Tdclk1DyaP809leCdkKpK6MSaqS42e8oCKL3zs7DVBgKTOA==}
+    engines: {node: '>=22'}
+    hasBin: true
+
   '@missing-elements/h5p-mcp-app@0.5.5':
     resolution: {integrity: sha512-XLmMCpq+QGpXl1AXKpya0J0Qqb7ETjt8MPziDxF+uJgG40fWge49ymGmKHfGn1s2u+P5jHsng91JfiJO7/P1kA==}
     engines: {node: '>=22'}
@@ -564,12 +572,12 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@modelcontextprotocol/core@2.5.0':
-    resolution: {integrity: sha512-rnEcZtyZm/TLb0jmeeHpq4vRGFqUWjwx/6Jrlp3Bd41xAIDD6V27h8E+551bI6NjRIBybN74dUA5rWdKlKeD4A==}
+  '@modelcontextprotocol/core@2.6.0':
+    resolution: {integrity: sha512-FQ6rdYfD52Nn+wQCUYi+QpHNvFfiBobEcWyUYsWCo4gbmwHoaDwaTTjRQccRW7d4MtfQgdG1JlNlkGh5OzR5bA==}
     engines: {node: '>=20'}
 
-  '@modelcontextprotocol/server@2.5.0':
-    resolution: {integrity: sha512-+dFfxiExDbgLF9rvHgEHbgXUwtl2aGjHNcnPZpnlakm8CSqGj6a47tOJhHAvyk2dwiwZurvtszEtmfrfn3iI5g==}
+  '@modelcontextprotocol/server@2.6.0':
+    resolution: {integrity: sha512-pNAHpwuJ7EhB70XxG3EQOiRSe7/LMA70OaHzK38xnoUaSl/tVxTlqE2OR3fHDcwJsPyS6wNqLMlT4pvWiG7iFg==}
     engines: {node: '>=20'}
 
   '@opentelemetry/api@1.9.1':
@@ -1634,7 +1642,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1643,7 +1651,16 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@missing-elements/h5p-runtime'
+
+  '@missing-elements/h5p-mcp-app@0.11.1(@missing-elements/h5p-runtime@1.0.7)':
+    dependencies:
+      '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
+      '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1652,7 +1669,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1661,7 +1678,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1670,7 +1687,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1679,7 +1696,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1688,7 +1705,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1697,7 +1714,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1706,7 +1723,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1715,7 +1732,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1724,7 +1741,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1733,7 +1750,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1742,7 +1759,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-mcp': 0.13.1(@missing-elements/h5p-runtime@1.0.7)
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1751,7 +1768,7 @@ snapshots:
     dependencies:
       '@missing-elements/h5p-author': 1.7.0(@missing-elements/h5p-runtime@1.0.7)
       '@missing-elements/h5p-verify': 2.0.2
-      '@modelcontextprotocol/server': 2.5.0
+      '@modelcontextprotocol/server': 2.6.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@missing-elements/h5p-runtime'
@@ -1774,13 +1791,13 @@ snapshots:
       '@missing-elements/h5p-runtime': 1.0.7
       playwright-core: 1.65.2
 
-  '@modelcontextprotocol/core@2.5.0':
+  '@modelcontextprotocol/core@2.6.0':
     dependencies:
       zod: 4.6.7
 
-  '@modelcontextprotocol/server@2.5.0':
+  '@modelcontextprotocol/server@2.6.0':
     dependencies:
-      '@modelcontextprotocol/core': 2.5.0
+      '@modelcontextprotocol/core': 2.6.0
       '@opentelemetry/api': 1.9.1
       zod: 4.6.7
 
