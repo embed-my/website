@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.embed-my/h5p-lesson",
+  "title": "EmbedMy Lesson",
+  "description": "Makes H5P activities in a chat: a quiz, an interactive video or another of 55 types, as .h5p files.",
+  "version": "0.11.1",
+  "websiteUrl": "https://embed-my.org/",
+  "repository": {
+    "url": "https://github.com/embed-my/website",
+    "source": "github",
+    "subfolder": "worker"
+  },
+  "icons": [
+    {
+      "src": "https://embed-my.org/assets/logo-embed-my.png",
+      "mimeType": "image/png",
+      "sizes": ["400x400"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.embed-my.org/mcp"
+    }
+  ]
+}
