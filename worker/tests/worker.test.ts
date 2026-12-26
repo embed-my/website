@@ -203,6 +203,17 @@ describe('the app server as a Worker', () => {
       expect(Array.isArray(bound) ? bound : Object.values((bound ?? {}) as object).flat(), store).toHaveLength(0)
     }
   })
+
+  it('is named in the MCP Registry by its address, its title and the release it is pinned to', () => {
+    const read = (file: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, file), 'utf8'))
+    const entry = read('../server.json')
+    expect(entry.remotes).toEqual([{ type: 'streamable-http', url: `${OPTIONS.site}/mcp` }])
+    expect(entry.title).toBe(OPTIONS.title)
+    // The version the server answers with, which the workflow asks it for before it publishes.
+    expect(entry.version).toBe(read('../package.json').dependencies['@missing-elements/h5p-mcp-app'])
+    // The registry refuses a longer one.
+    expect(entry.description.length).toBeLessThanOrEqual(100)
+  })
 })
 
 describe('the feedback form beside it', () => {

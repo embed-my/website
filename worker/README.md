@@ -113,6 +113,21 @@ pnpm test                                # each earlier release's files are held
 Then deploy, as above. A name that does not say the version it is pinned to stops the stage, so an
 update that moves an earlier release's pin does not pass unseen.
 
+## The entry in the MCP Registry
+
+[`server.json`](server.json) is how the [official MCP Registry](https://registry.modelcontextprotocol.io)
+lists the server, as `io.github.embed-my/h5p-lesson`: its address, title, a description of 100
+characters at most, and the version it answers with. Other lists of connectors are built from the
+registry. A published version cannot be changed, so each release is published once, after its
+deploy: move `version` with the pin (the test holds them equal), deploy, then
+
+```sh
+gh workflow run publish-mcp.yml --ref main   # asks the live server its version first, and stops if it is not the entry's
+```
+
+The workflow, [`publish-mcp.yml`](../.github/workflows/publish-mcp.yml), keeps no secret: the
+registry takes GitHub's token for the run as proof that the name is this organization's.
+
 Metrics: Dashboard → Workers & Pages → h5p-mcp. "Exceeded CPU Time Limits" under Invocation
 Statuses means a call needed more than the free plan's 10 ms. `pnpm exec wrangler tail` shows calls
 as they come and stores nothing. `pnpm exec wrangler rollback` goes back to the previous version.

@@ -1,0 +1,59 @@
+name: Publish to the MCP Registry
+
+# Publishes worker/server.json, the server's entry in the official MCP Registry
+# (registry.modelcontextprotocol.io), which other lists of connectors are built from. Run by hand,
+# from main, once the Worker of that version is deployed (worker/README.md): a published version
+# cannot be changed, so each is published once. No secret is kept: the registry takes GitHub's own
+# token for this run (OIDC) as proof that the name, io.github.embed-my/…, is this organization's.
+# Actions are pinned to a commit, with the tag in a comment for Dependabot to follow.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    # Only main's entry is published.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      # The registry's publisher, pinned to a release. Dependabot does not follow it: moved by hand.
+      MCP_PUBLISHER_VERSION: v1.8.44
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The entry names the version the server answers with: one not deployed yet is not published.
+      - name: Ask the live server its version
+        run: |
+          set -euo pipefail
+          url="$(jq -r '.remotes[0].url' worker/server.json)"
+          entry="$(jq -r '.version' worker/server.json)"
+          live="$(curl --fail --silent --show-error --max-time 30 "$url" \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"registry-publish","version":"1"}}}' \
+            | sed -n -E 's/^(data: )?(\{.*)$/\2/p' | jq -r '.result.serverInfo.version')"
+          if [ "$live" != "$entry" ]; then
+            echo "::error::worker/server.json says $entry and the server at $url answers $live: deploy the Worker first."
+            exit 1
+          fi
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      # The publisher is run only if its release's own workflow signed it.
+      - name: Download mcp-publisher and check its signature
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION"
+          curl --fail --location --silent --show-error --output "$archive" "$base/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish worker/server.json
