@@ -73,7 +73,7 @@
               "description": "An interactive video from a YouTube address",
               "prompt": "Make an Interactive Video from https://www.youtube.com/watch?v=jNQXAC9IVRw, which is 19 seconds long, with two True/False questions inside it.",
               "tools_triggered": "h5p_types, h5p_play",
-              "expected_behavior": "Calls h5p_types for Interactive Video, then h5p_play. The card plays the YouTube video and pauses it within its 19 seconds for each of the two True/False questions, about what is shown or said, with feedback on each answer. ChatGPT's reply lists the questions with their times."
+              "expected_behavior": "Calls h5p_types for Interactive Video, then h5p_play. The card first says \"This activity plays video from YouTube\", since YouTube will see the viewer's IP address: press \"Load the video\". It then plays the video and pauses it within its 19 seconds for each of the two True/False questions, about what is shown or said, with feedback on each answer. ChatGPT's reply lists the questions with their times."
             },
             {
               "description": "Listing what it can make",
@@ -97,7 +97,7 @@
             }
           ]
         },
-        "demo_recording_url": "https://embed-my.org/demo/EmbedMy_Lesson_Review_1.1.0.mp4",
+        "demo_recording_url": "https://embed-my.org/demo/EmbedMy_Lesson_Review_1.2.0.mp4",
         "commerce": false
       },
       "publication": {
