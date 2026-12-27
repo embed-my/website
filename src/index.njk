@@ -387,6 +387,7 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
       <header class="band-head">
         <h2 id="toolkit-heading">Built on an open&#8209;source toolkit</h2>
         <p>The apps are put together from Missing Elements' {{ site.toolkit.name }}. The player is one part of it, and you can host every part yourself.</p>
+        <p>{{ site.app.name }} is an MCP App: the card that plays an activity in a chat's reply is built on <a href="{{ site.toolkit.standard.href }}">{{ site.toolkit.standard.name }}</a>, the open standard for apps that run inside a chat.</p>
         {% include "art/parts.svg" %}
       </header>
       <article class="spec">
@@ -454,7 +455,7 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
         <details>
           <summary>Does it work in ChatGPT, Claude and other AI chats?</summary>
           <div class="faq-answer">
-            <p>Yes. It works in ChatGPT, Claude and Grok. ChatGPT lists it, so you <a href="{{ site.app.chatgpt }}">add it from its page there</a>. Another chat app takes it as a connector, <a href="#connector">by its address</a>.</p>
+            <p>Yes. It works in ChatGPT, Claude and Grok. ChatGPT lists it, so you <a href="{{ site.app.chatgpt }}">add it from its page there</a>. Another chat app takes it as a connector, <a href="#connector">by its address</a>. It is built on <a href="{{ site.toolkit.standard.href }}">{{ site.toolkit.standard.name }}</a>, the open standard for apps that run inside a chat, and not for one chat app.</p>
           </div>
         </details>
         <details>
