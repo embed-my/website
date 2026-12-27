@@ -76,11 +76,13 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
         worked back out of it. Anything you put in your request, and any text of the file, can be in
         the changes.
       </li>
+      {#- From h5p-mcp-app 0.12.0 no tool takes a file or a reference to one; ChatGPT's listing of an
+          earlier release may still send the reference, which the server does not read. -#}
       <li>
-        <strong>For a file you attached, the chat's reference to it, where the chat sends one:</strong>
-        an id, the file's name and type, and an address in the chat's file store. Our server reads
-        the id, the name and the type, and hands them to the app's card in your chat. It never opens
-        the address and never receives the file.
+        <strong>Never a file.</strong> The app takes none: you choose a file in the card, and it stays
+        in your browser. A chat that keeps an older description of the app may still send a reference
+        to a file you attached, which is an id, the file's name and type, and an address in the
+        chat's file store. Our server does not use it.
       </li>
       <li>
         <strong>Details the chat may add to each request,</strong> such as your language, an
@@ -105,15 +107,18 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
     <h2 id="play">Playing and saving the activity</h2>
     <p>The app's card in your chat shows the play page our server serves, at {{ site.app.server }}, or opens it in a new tab where the chat does not show it. The page builds the activity and plays it in your browser. Your browser asks Cloudflare for the page's files, as it asks any web host, so Cloudflare sees your IP address. The activity is not in that request: it travels in the part of the address that a browser never sends.</p>
     <ul>
-      <li>Where the chat sent a reference to a file you attached, your browser fetches the file straight from the chat's file store, and the file goes nowhere else. Of an <code>.h5p</code> file you change, the text goes to your chat, as below.</li>
+      <li>Where an activity uses a picture, a recording or a video of yours, the card asks you to choose it from your computer. The page builds the activity with it in your browser, and the file goes nowhere else. Of an <code>.h5p</code> file you change, the text goes to your chat, as below.</li>
+      {#- The copy (h5p-mcp-app 0.12.0, play/kept-files.ts): the browser's Cache, 30 days since a card
+          last used a file, 500 MB in all; the tick is `h5p-play-keep-files` in local storage. -#}
+      <li>Your browser keeps a copy of each file you choose this way, so that the next card can use it without asking you again. The copy is in its storage for {{ site.app.server }}, on your device, and nothing of it is sent to us. It is dropped 30 days after a card last used it, the next time a card looks, and sooner where the files kept come to more than 500 MB. To keep none, untick “Keep a copy in this browser” where the card asks for the file: what was kept is removed too. “Forget them”, under an activity, removes every file kept, as clearing that address's data does. Browsers today keep the copy apart for each chat app, so do it in each. On a computer you share, untick the box: another person who uses the same browser could be offered the file.</li>
       {#- h5p_edit, in h5p-mcp-app 0.8.1: its README, *What the server receives*, and the card's
-          tellModel (ui/update-model-context, else ChatGPT's setWidgetState), called once the file opens. -#}
-      <li>Where you ask the chat to change an <code>.h5p</code> file you have, the page opens the file in your browser and plays it: in ChatGPT, the file you attached; in another chat, one you choose in the card.
+          tellModel (ui/update-model-context), called once the file opens. -#}
+      <li>Where you ask the chat to change an <code>.h5p</code> file you have, the card asks you to choose the file, and the page opens it in your browser and plays it.
         <ul>
           <li><strong>Its text goes to your chat,</strong> so that the chat can write the changes: the activity's title, texts, questions and answers, with the file's name. Left out are the names of the people who made the file, their notes and technical details such as internal ids. Names or other personal data written in the activity itself stay in.</li>
           <li><strong>When:</strong> where your chat allows it, the page gives your chat the text as soon as the file opens, with no button to press, and the chat reads it with your next message. The page then says under the activity that your chat has it. Where your chat does not allow it, the page shows “Edit in chat” instead, which sends the text as a message in your name, marked as sent by the card. Either way your chat app's maker receives it, as anything in your conversation.</li>
           <li><strong>The changes:</strong> the chat writes them, and the page applies them to a copy of the file in your browser. It then tells the chat how they went, with the file's text again.</li>
-          <li><strong>Our server gets</strong> the chat's changes, with any words they quote from the file, the short code described above, and the chat's reference to the file. It never gets the file, or its pictures and videos.</li>
+          <li><strong>Our server gets</strong> the chat's changes, with any words they quote from the file, and the short code described above. It never gets the file, or its pictures and videos.</li>
           <li>A file with more than 60,000 characters of text is not given to the chat, and cannot be changed this way.</li>
         </ul>
       </li>
@@ -121,7 +126,7 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; o
           characters at most, in one message marked as the card's. -#}
       <li>Where the page finds a problem as it builds an activity, or could not apply a change, and your chat does not know of it, the page shows “Ask the chat to fix it”. Pressed, it sends what the page found as a message in your name, marked as sent by the card: where each problem is and what is wrong there, which can quote words of the activity. Your chat app's maker receives it, as anything in your conversation.</li>
       {#- ChatGPT saved 8 MB and silently refused 16 MB (2026-11-24). -#}
-      <li>To save an activity, the card hands its <code>.h5p</code> file to your chat app, which saves it to your device, up to a size the chat sets. The file holds the activity, with any pictures, recordings and videos built into it; one the activity names by web address stays on its site and is not in the file. What your chat app does with a file it is handed is under its maker's policy. For a bigger one whose file plays from the chat, Download opens a tab of that page, which fetches the file again, builds the <code>.h5p</code> and saves it to your computer. Where the file is already in the page, the page says how to open Download in a new tab, which saves it the same way. A changed copy of your own file opens no such tab: above that size, it may not save.</li>
+      <li>To save an activity, the card hands its <code>.h5p</code> file to your chat app, which saves it to your device, up to a size the chat sets. The file holds the activity, with any pictures, recordings and videos built into it; one the activity names by web address stays on its site and is not in the file. What your chat app does with a file it is handed is under its maker's policy. For a bigger one, the page says how to open Download in a new tab, which saves it to your computer. A changed copy of your own file opens no such tab: above that size, it may not save.</li>
       <li>Where a chat shows no card, it hands you the activity's source for the <a href="{{ site.app.build }}">build page</a> our server serves beside the play page. It builds and plays the activity in your browser in the same way: your browser asks Cloudflare for the page's files, and the source you paste, or that the link carries after its <code>#</code>, is not sent.</li>
       {#- The page's question before a video's host is asked anything (h5p-mcp-app 0.11.0,
           play/play-page.ts, hostsOk), and what it does not ask for (design/mcp.md). -#}
