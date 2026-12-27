@@ -19,7 +19,7 @@ export default {
   // Where the app stands, under "Roadmap": a row for each thing it does or will do, in the order
   // shown. `status` is one of `states`: `available` in the app as it is today, `progress` being
   // built, `planned` not begun. `paid: true` would mark what will cost money; no row has it for now. No row has a date: a plan
-  // changes. The SCORM package and the one HTML file were asked for by a reader (2026-12-14).
+  // changes. The SCORM package was asked for by a reader (2026-12-14).
   roadmap: {
     states: { available: "Available", progress: "In progress", planned: "Planned" },
     items: [
@@ -27,7 +27,6 @@ export default {
       { name: "Play it in the reply and download its .h5p file", status: "available" },
       { name: "Change an .h5p file you already have", status: "available" },
       { name: "Download a SCORM package for an LMS", status: "planned" },
-      { name: "Save one HTML file to share with learners, with no LMS", status: "planned" },
       { name: "Edit an activity by hand in its card", status: "planned" },
     ],
   },
