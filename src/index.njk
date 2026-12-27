@@ -202,7 +202,7 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
         </li>
         <li>
           <h3>Describe the lesson</h3>
-          <p>Give it a topic, your own text, a PDF or a video, and say which activity you want. Name none, and the chat asks which. Or attach an <code>.h5p</code> file you have and say what to change; outside ChatGPT, you choose it in the card.</p>
+          <p>Give it a topic, your own text, a PDF or a video, and say which activity you want. Name none, and the chat asks which. Or say what to change in an <code>.h5p</code> file you have, and choose the file when the card asks.</p>
         </li>
         <li>
           <h3>Play it, then take it with you</h3>
@@ -264,7 +264,7 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
       <dl class="ledger">
         <div>
           <dt>What you start from</dt>
-          <dd>A topic, a text you paste, a PDF or another document, or a video: one you attach, or its address on YouTube or Vimeo. Your own pictures and recordings can go into the activity too. Or an <code>.h5p</code> file you already have, to change.</dd>
+          <dd>A topic, a text you paste, a PDF or another document, or a video: one of yours, or its address on YouTube or Vimeo. Your own pictures, recordings and videos can go into the activity too: the card asks you to choose each from your computer. Or an <code>.h5p</code> file you already have, to change.</dd>
         </div>
         <div>
           <dt>Where it is built</dt>
@@ -272,7 +272,7 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
         </div>
         <div>
           <dt>Where your files go</dt>
-          <dd>Not to us. A file you add stays on your device and in your chat app. To change an <code>.h5p</code> file, the card gives its text to your chat. Our server checks the activity's text, or the changes the chat writes, which can quote your file, and keeps nothing of them: the <a href="/privacy/">privacy page</a> has it in full.</dd>
+          <dd>Not to us. A file you choose in the card stays in your browser; one you attach to a message goes to your chat app. To change an <code>.h5p</code> file, the card gives its text to your chat. Our server checks the activity's text, or the changes the chat writes, which can quote your file, and keeps nothing of them: the <a href="/privacy/">privacy page</a> has it in full.</dd>
         </div>
         <div>
           <dt>What you keep</dt>
@@ -291,7 +291,7 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
         </div>
         <div>
           <dt>A file you already have</dt>
-          <dd>Attach an <code>.h5p</code> file, made here or elsewhere, and say what to change; outside ChatGPT, the card asks you to choose it from your computer, each time a card opens. The chat may first answer in one line, or ask what to change: reply (“Go on” is enough if you said it), and a new card plays a changed copy for you to download. The copy keeps the file's pictures; the chat cannot add new ones from your computer. Changed the file yourself, in another H5P editor or on the <a href="{{ site.app.build }}">build page</a>? Give it to the same chat again: the chat sees your changes only in the file.</dd>
+          <dd>Say what to change in an <code>.h5p</code> file, made here or elsewhere, and the card asks you to choose it from your computer. Your browser can keep a copy, so that the next card need not ask. The chat may first answer in one line, or ask what to change: reply (“Go on” is enough if you said it), and a new card plays a changed copy for you to download. The copy keeps the file's pictures; the chat cannot add new ones from your computer. Changed the file yourself, in another H5P editor or on the <a href="{{ site.app.build }}">build page</a>? Tell the same chat that you have a new file, and choose it when the card asks: the chat sees your changes only in the file.</dd>
         </div>
         <div>
           <dt>What it costs</dt>
@@ -474,7 +474,7 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
         <details>
           <summary>Can it make an interactive video from a YouTube link?</summary>
           <div class="faq-answer">
-            <p>Yes, from a YouTube or Vimeo link or a video you attach. The chat does not watch the video, so tell it two things: how long the video is, and what it says, as a summary or a transcript. It then writes the questions and places each at a time inside the video. Play it through once to check that every question comes at the right moment.</p>
+            <p>Yes, from a YouTube or Vimeo link or a video of yours, which you choose from your computer when the card asks. The chat does not watch the video, so tell it two things: how long the video is, and what it says, as a summary or a transcript. It then writes the questions and places each at a time inside the video. Play it through once to check that every question comes at the right moment.</p>
           </div>
         </details>
         <details>
@@ -483,18 +483,18 @@ description: "Describe a lesson in ChatGPT or Claude and get any of 55 H5P conte
             <p>Check every activity before you use it with learners. The chat writes its questions and answers, and an AI chat can be wrong. Ask for a change, and a new card plays the changed activity.</p>
           </div>
         </details>
-        {#- h5p_edit, in h5p-mcp-app 0.8.1: only ChatGPT is known to hand the card an attached file
-            (toolkit design/mcp.md); elsewhere the card asks for it. Tried in ChatGPT on 2026-12-16. -#}
+        {#- h5p_edit, from h5p-mcp-app 0.12.0: no chat hands the card a file, so the card asks for it
+            in each (toolkit design/mcp.md, *Built on MCP Apps alone*). -#}
         <details>
           <summary>Can it change an <code>.h5p</code> file I already have?</summary>
           <div class="faq-answer">
-            <p>Yes, in a chat that plays the activity in its reply. In ChatGPT, attach the file and say what to change; in another chat, the card asks you to choose the file from your computer. A new card plays a changed copy for you to download. If you change the file yourself elsewhere, attach the new one. See how to <a href="/add-questions-to-h5p/">add questions to a file</a>; the <a href="/support/#change-a-file">support page</a> has more.</p>
+            <p>Yes, in a chat that plays the activity in its reply. Say what to change, and the card asks you to choose the file from your computer. A new card plays a changed copy for you to download. If you change the file yourself elsewhere, tell the chat you have a new one. See how to <a href="/add-questions-to-h5p/">add questions to a file</a>; the <a href="/support/#change-a-file">support page</a> has more.</p>
           </div>
         </details>
         <details>
           <summary>Can it make an activity in another language, or translate one?</summary>
           <div class="faq-answer">
-            <p>Yes. Ask in the language you want, or name it, and the chat writes the activity in it. The buttons and messages come in H5P's own translation where the content type has one; the rest stay in English. To translate an <code>.h5p</code> file you have, attach it and ask: say “including its buttons and messages” to have those translated too. <a href="/translate-h5p/">Translate an H5P file</a> has the steps.</p>
+            <p>Yes. Ask in the language you want, or name it, and the chat writes the activity in it. The buttons and messages come in H5P's own translation where the content type has one; the rest stay in English. To translate an <code>.h5p</code> file you have, ask for it and choose the file when the card asks: say “including its buttons and messages” to have those translated too. <a href="/translate-h5p/">Translate an H5P file</a> has the steps.</p>
           </div>
         </details>
         <details>
