@@ -5,6 +5,8 @@ const contact = "alekswebnet@proton.me";
 const chatgpt = "https://chatgpt.com/plugins/plugin_asdk_app_6b169c1925188191a988533a39b4f51e";
 // H5P Toolkit's repository, Missing Elements': what the apps are built on, and where a star goes.
 const toolkit = "https://github.com/missing-elements/h5p-toolkit";
+// MCP Apps, the open standard the card in a chat's reply is built on: its own page on it.
+const standard = "https://modelcontextprotocol.io/extensions/apps/overview";
 
 export default {
   name: "Embed My",
@@ -59,9 +61,11 @@ export default {
   toolkit: {
     name: "H5P Toolkit",
     href: toolkit,
+    // The standard the app's card is built on, named on the home page beside the toolkit.
+    standard: { name: "MCP Apps", href: standard },
     description: "Plays, builds, checks and packages H5P content in your browser, with no H5P server.",
     parts: [
-      { name: "h5p-mcp-app", folder: "mcp-app", does: "The server a chat app connects to. It plays an activity in the chat's reply." },
+      { name: "h5p-mcp-app", folder: "mcp-app", does: "The server a chat app connects to. It plays an activity in the chat's reply, as an MCP App." },
       { name: "h5p-author", folder: "author", does: "Builds a .h5p file from the short source a chat writes." },
       { name: "h5p-offline-player", folder: "player", does: "Plays a .h5p file from a URL or from disk, offline too.", demo: "https://h5p-offline-player.vercel.app/" },
       { name: "h5p-libraries", folder: "libraries", does: "The libraries of every content type the H5P hub serves." },
