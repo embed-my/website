@@ -3,7 +3,7 @@
   "name": "io.github.embed-my/h5p-lesson",
   "title": "EmbedMy Lesson",
   "description": "Makes H5P activities in a chat: a quiz, an interactive video or another of 55 types, as .h5p files.",
-  "version": "0.11.1",
+  "version": "0.12.0",
   "websiteUrl": "https://embed-my.org/",
   "repository": {
     "url": "https://github.com/embed-my/website",

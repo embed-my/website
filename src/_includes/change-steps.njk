@@ -2,7 +2,7 @@
     /add-questions-to-h5p/. A page sets, before the include: `request`, the words to send with the
     file; `requestNote`, what to put in their place; `copyIs`, what the second card plays; and
     `checks`, what to look at before the download. What the steps say of the card is h5p-mcp-app
-    0.11.1's: the first call opens the file, and the card gives the chat its text for the next
+    0.12.0's: the first call opens the file, and the card gives the chat its text for the next
     message (support page, #change-a-file). -#}
   <section class="step" aria-labelledby="add-heading">
     <h2 id="add-heading"><span class="step-marker"><span class="step-number">1</span></span> Add the app to your chat</h2>
@@ -15,10 +15,10 @@
 
   <section class="step" aria-labelledby="give-heading">
     <h2 id="give-heading"><span class="step-marker"><span class="step-number">2</span></span> Give it your file</h2>
-    <p>In ChatGPT, attach the <code>.h5p</code> file, choose {{ site.app.name }} for the message, and send:</p>
+    <p>Send this to your chat. In ChatGPT, choose {{ site.app.name }} for the message first.</p>
     <pre class="language-text prompt" data-label="For the chat" data-copy-name="the request">{{ request }}</pre>
     <p>{{ requestNote }}</p>
-    <p>In another chat, send the same words without the file. A card then asks you to choose the file from your computer, and asks again each time a new card opens.</p>
+    <p>A card then asks you to choose the <code>.h5p</code> file from your computer. There is no need to attach it to the message: no chat can pass it to the card. Your browser can keep a copy, so that the next card need not ask. If one does, choose the same file again.</p>
     <p>No file at hand? Try it with <a href="/demo/water-cycle.h5p" download>our sample quiz</a> (1.3 MB).</p>
   </section>
 
